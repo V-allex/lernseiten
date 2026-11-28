@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel-Lernwelt · 2. Klasse HLW</title>
+<link rel="icon" type="image/png" href="../bilder/favicon.png">
+<style>
+:root{
+  --g950:#0b2a1d; --g900:#0f3d2a; --g800:#145236; --g700:#17633f; --g600:#1d7a4e; --g500:#21a366; --g300:#7fd6a6; --g100:#e3f5ea; --g50:#f2faf5;
+  --ink:#16261e; --muted:#5b6d63; --paper:#fbfdf9; --bg:#eef3ef; --line:#d9e6dd;
+  --gold:#f5b301; --gold2:#ffd65a; --coral:#d9363e; --coral-bg:#fdecec; --blue:#2f6fde; --blue-bg:#e8f0fd;
+  --r:18px; --shadow:0 10px 30px rgba(10,40,25,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16.5px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+code,.mono{font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:.95em}
+code{background:var(--g100);color:var(--g800);padding:1px 6px;border-radius:6px;font-weight:600}
+kbd{display:inline-block;border:1px solid #c5d3c9;border-bottom-width:3px;border-radius:6px;padding:0 6px;background:#fff;font-family:inherit;font-size:.88em;font-weight:700;color:var(--g900);white-space:nowrap}
+
+/* ---------- Kopf ---------- */
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,var(--g900),var(--g700));color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.top-in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;white-space:nowrap}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:5px}
+.brand .logo i{background:var(--g300);border-radius:2px}.brand .logo i.h{background:var(--gold)}
+.brand small{display:block;font-size:12px;font-weight:600;color:var(--g300);letter-spacing:.06em}
+nav.tabs{display:flex;gap:6px;margin-left:auto;background:rgba(255,255,255,.1);padding:4px;border-radius:14px}
+nav.tabs button{border:0;background:transparent;color:#d8f0e2;padding:9px 16px;border-radius:10px;font-weight:700}
+nav.tabs button.on{background:#fff;color:var(--g800)}
+nav.tabs button .n{display:inline-block;margin-right:6px;opacity:.7}
+
+/* ---------- Layout Lernen ---------- */
+.wrap{max-width:1240px;margin:auto;padding:24px 20px 60px}
+.view{display:none}.view.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.learn{display:grid;grid-template-columns:280px minmax(0,1fr);gap:26px;align-items:start}
+#chapter{min-width:0}
+aside.toc{position:sticky;top:86px;background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;max-height:calc(100vh - 110px);overflow:auto}
+aside.toc h3{margin:6px 8px 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.toc button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:10px;color:var(--ink);font-weight:600;font-size:15px}
+.toc button:hover{background:var(--g50)}
+.toc button.on{background:var(--g100);color:var(--g800)}
+.toc .num{flex:none;width:26px;height:26px;border-radius:8px;background:#eef2ef;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--muted)}
+.toc button.on .num{background:var(--g700);color:#fff}
+.toc button.done .num{background:var(--g500);color:#fff}
+.toc .prog{margin:12px 8px 4px;font-size:13px;color:var(--muted)}
+.bar{height:8px;background:#e3ebe5;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g500),var(--gold2));transition:width .4s}
+.tocsel{display:none}
+
+article.chap{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.chap-head{background:linear-gradient(135deg,var(--g700),var(--g900));color:#fff;padding:28px 34px 26px;position:relative;overflow:hidden}
+.chap-head .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--g300);font-weight:800}
+.chap-head h2{margin:6px 0 6px;font-size:34px;line-height:1.15}
+.chap-head p{margin:0;color:#cfeedd;max-width:720px;font-size:17px}
+.chap-head .big{position:absolute;right:28px;top:14px;font-size:84px;opacity:.18}
+.chap-body{padding:26px 34px 30px}
+.chap-body h3{font-size:21px;margin:30px 0 10px;color:var(--g800);display:flex;align-items:center;gap:10px}
+.chap-body h3:first-child{margin-top:4px}
+.chap-body h3 .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--g100);color:var(--g700);padding:3px 9px;border-radius:99px}
+.chap-body p{margin:8px 0}
+.chap-body ul,.chap-body ol{margin:8px 0;padding-left:24px}.chap-body li{margin:4px 0}
+.box{border-radius:14px;padding:14px 18px;margin:16px 0;display:flex;gap:14px;align-items:flex-start}
+.box .ic{font-size:22px;flex:none;line-height:1.2}
+.box.merke{background:var(--g100);border-left:6px solid var(--g500)}
+.box.tipp{background:var(--blue-bg);border-left:6px solid var(--blue)}
+.box.achtung{background:var(--coral-bg);border-left:6px solid var(--coral)}
+.box b.t{display:block;margin-bottom:2px}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding:8px 12px 8px 50px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0!important}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:8px;width:26px;height:26px;border-radius:8px;background:var(--g700);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+table.info{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;border-radius:12px;overflow:hidden;font-size:15.5px}
+table.info th{background:var(--g700);color:#fff;text-align:left;padding:9px 12px}
+table.info td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.info tr:nth-child(even) td{background:var(--g50)}
+.chap-foot{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:18px 34px 28px;border-top:1px solid var(--line);background:#f7faf8}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:15.5px}
+.btn.pri{background:var(--g700);color:#fff;box-shadow:0 4px 0 var(--g900)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2b1d00;box-shadow:0 4px 0 #c48d00}
+.btn.ghost{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:.4;cursor:default}
+.spacer{flex:1}
+
+/* ---------- Mini-Excel ---------- */
+.demo{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+.demo-t{font-weight:800;color:var(--g800);margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.demo-t .tag{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--gold2);color:#4a3500;padding:2px 8px;border-radius:99px}
+.fxbar{display:flex;border:1px solid #c9d4cc;border-radius:6px;overflow:hidden;margin-bottom:8px;font-size:14.5px;max-width:640px}
+.fxbar .nb{width:74px;padding:5px 8px;border-right:1px solid #c9d4cc;font-weight:700;background:#fafcfb}
+.fxbar .fx{padding:5px 10px;color:#7a877f;border-right:1px solid #c9d4cc;font-style:italic}
+.fxbar .ct{padding:5px 10px;flex:1;font-family:Consolas,monospace;min-height:28px}
+.xl-scroll{overflow-x:auto}
+table.xl{border-collapse:collapse;font-size:14.5px;background:#fff}
+table.xl th{background:#eef1ef;color:#555;font-weight:600;border:1px solid #cfd6d1;padding:3px 6px;min-width:34px;font-size:13px}
+table.xl td{border:1px solid #dde3df;padding:4px 8px;min-width:76px;height:28px;white-space:nowrap;transition:background .25s}
+table.xl td.r{text-align:right}table.xl td.c{text-align:center}
+table.xl td.hl{background:rgba(33,163,102,.18);outline:2px solid var(--g600);outline-offset:-2px}
+table.xl td.act{outline:3px solid var(--g700);outline-offset:-3px}
+table.xl td.bad{background:var(--coral-bg);color:var(--coral);font-weight:700}
+table.xl td.new{background:#fff6d6;animation:pop .4s}
+table.xl td.b{font-weight:700}
+table.xl td.head{background:var(--g700);color:#fff;font-weight:700;text-align:center}
+table.xl td.sum{background:#e5e5e5;font-weight:700}
+table.xl td.note{position:relative}
+table.xl td.note::after{content:"";position:absolute;right:0;top:0;border-left:8px solid transparent;border-top:8px solid #d13438}
+@keyframes pop{from{transform:scale(.92)}to{transform:none}}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;font-weight:700;font-size:14px;color:var(--ink)}
+.chip.on{border-color:var(--g500);background:var(--g100);color:var(--g800)}
+.out{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--g50);border:1px dashed var(--g300);font-size:15px}
+.out b{color:var(--g800)}
+
+/* Excel-Fenster */
+.win{border:2px solid #b8c6bd;border-radius:12px;overflow:hidden;background:#fff;font-size:13.5px;max-width:760px}
+.win .z{position:relative;padding:7px 12px;border-bottom:1px solid #d5ddd8;transition:background .2s,box-shadow .2s}
+.win .z.on{background:#fff4cc;box-shadow:inset 0 0 0 3px var(--gold)}
+.win .z1{background:var(--g700);color:#fff;font-weight:700}
+.win .z2{background:#f3f6f4}
+.win .z2 .rib{display:flex;gap:14px;font-weight:700;color:var(--g800)}
+.win .z2 .rib span:first-child{border-bottom:3px solid var(--g600)}
+.win .z2 .grp{display:flex;gap:10px;margin-top:6px}
+.win .z2 .grp i{font-style:normal;border:1px solid #cdd7d0;background:#fff;border-radius:6px;padding:2px 8px;font-size:12px;color:#456}
+.win .row3{display:flex;gap:0;padding:0;border-bottom:1px solid #d5ddd8}
+.win .row3 .z{border:0}
+.win .zn{width:90px;border-right:1px solid #d5ddd8!important;font-weight:700}
+.win .zf{flex:1;font-family:Consolas,monospace;color:#555}
+.win .gridmock{display:grid;grid-template-columns:34px repeat(6,1fr);font-size:12px}
+.win .gridmock div{border-right:1px solid #e3e8e5;border-bottom:1px solid #e3e8e5;height:24px;display:grid;place-items:center}
+.win .gridmock .hd{background:#eef1ef;color:#666;font-weight:600}
+.win .gridmock .cur{outline:3px solid var(--g700);outline-offset:-3px}
+.win .zt{display:flex;gap:4px;background:#eef1ef;padding:0 12px}
+.win .zt span{padding:5px 12px;background:#fff;border:1px solid #d5ddd8;border-top:0;border-radius:0 0 6px 6px;font-weight:600}
+.win .zt span.inact{background:transparent;border-color:transparent;color:#667}
+.win .zs{background:#f3f6f4;color:#555;display:flex;justify-content:space-between}
+.badge-n{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--gold);color:#2b1d00;font-weight:800;font-size:12px;display:grid;place-items:center}
+.legend-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}
+.legend-list button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-size:14.5px}
+.legend-list button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);margin-right:8px;font-size:12px}
+.legend-list button.on{border-color:var(--gold);background:#fffbea}
+
+/* Sheet-Register-Demo */
+.tabsdemo{display:flex;gap:4px;align-items:flex-end;background:#eef1ef;padding:8px 10px 0;border-radius:10px 10px 0 0;flex-wrap:wrap;min-height:46px}
+.tabsdemo span{padding:7px 14px;background:#fff;border:1px solid #cfd8d2;border-bottom:0;border-radius:8px 8px 0 0;font-weight:600;font-size:14px;border-top:5px solid transparent}
+.tabsdemo span.plus{background:transparent;border:0;font-size:20px;color:#5b6d63;padding:2px 10px}
+
+/* ---------- Diagramm-Werkstatt ---------- */
+.lab{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.lab .panel{background:var(--g50);border:1px solid var(--line);border-radius:14px;padding:14px}
+.lab .panel h4{margin:12px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lab .panel h4:first-child{margin-top:0}
+.lab label.chk{display:flex;align-items:center;gap:8px;margin:5px 0;font-weight:600;font-size:15px}
+.lab input[type=text],.lab select{width:100%;padding:7px 10px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.lab input[type=checkbox]{width:18px;height:18px;accent-color:var(--g600)}
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
+.chartbox svg{width:100%;height:auto;display:block}
+.howto{margin-top:10px;background:#fffbea;border:1px solid #f1d98a;border-radius:12px;padding:10px 14px;font-size:15px}
+.howto b{color:#7a5600}
+
+/* Gestalten-Demo */
+.fmtsteps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+
+/* ---------- Karteikarten ---------- */
+.fc-wrap{max-width:820px;margin:auto}
+.fc-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.fc-top select{padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:600}
+.fc-stats{margin-left:auto;font-weight:700;color:var(--muted)}
+.card3d{perspective:1400px;height:340px;cursor:pointer;outline:none}
+.card3d .inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.card3d.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:30px 36px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}
+.face.front{background:linear-gradient(135deg,#fff,var(--g50));border:2px solid var(--line)}
+.face.back{background:linear-gradient(135deg,var(--g700),var(--g900));color:#fff;transform:rotateY(180deg)}
+.face .tp{position:absolute;top:18px;left:24px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g600)}
+.face.back .tp{color:var(--g300)}
+.face .q{font-size:25px;font-weight:750;line-height:1.3;text-align:center}
+.face .a{font-size:20px;line-height:1.45;text-align:center}
+.face .a code{background:rgba(255,255,255,.18);color:#fff}
+.face .hint{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:13px;color:var(--muted)}
+.face.back .hint{color:var(--g300)}
+.fc-btns{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.btn.know{background:var(--g500);color:#fff;box-shadow:0 4px 0 var(--g800)}
+.btn.again{background:#fff;color:var(--coral);border:2px solid #f3b4b6}
+.fc-done{text-align:center;padding:40px;background:var(--paper);border-radius:22px;box-shadow:var(--shadow)}
+.fc-done .e{font-size:64px}
+
+/* ---------- Quiz ---------- */
+.qz-wrap{max-width:860px;margin:auto}
+.qz-card{background:var(--paper);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.qz-head{background:linear-gradient(135deg,var(--g700),var(--g900));color:#fff;padding:22px 30px}
+.qz-head .row{display:flex;align-items:center;gap:14px}
+.qz-head .bar{flex:1;background:rgba(255,255,255,.16)}
+.qz-head .tp{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g300);margin-top:12px}
+.qz-head h3{margin:4px 0 0;font-size:24px;line-height:1.3}
+.qz-head .kind{display:inline-block;margin-top:8px;font-size:13px;background:rgba(255,255,255,.14);padding:3px 10px;border-radius:99px}
+.qz-body{padding:22px 30px 26px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px 16px;font-size:17px;font-weight:600;color:var(--ink);transition:border-color .2s,background .2s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--g500)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;background:var(--g100);color:var(--g700);display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.sel{border-color:var(--g600);background:var(--g50)}
+.opt.sel .k{background:var(--g600);color:#fff}
+.opt.ok{border-color:var(--g500);background:var(--g100)}.opt.ok .k{background:var(--g500);color:#fff}
+.opt.no{border-color:var(--coral);background:var(--coral-bg)}.opt.no .k{background:var(--coral);color:#fff}
+.opt:disabled{cursor:default}
+.qz-in{width:100%;font-size:19px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;font-family:Consolas,monospace}
+.qz-in.ok{border-color:var(--g500);background:var(--g100)}.qz-in.no{border-color:var(--coral);background:var(--coral-bg)}
+.fb{margin-top:16px;border-radius:14px;padding:14px 18px;display:none}
+.fb.on{display:block;animation:fade .3s}
+.fb.good{background:var(--g100);border:2px solid var(--g300)}.fb.bad{background:var(--coral-bg);border:2px solid #f3b4b6}
+.fb b{display:block;font-size:18px;margin-bottom:2px}
+.qz-actions{display:flex;gap:10px;margin-top:18px;align-items:center}
+.score-ring{width:180px;height:180px;position:relative;margin:auto}
+.score-ring svg{transform:rotate(-90deg);width:180px;height:180px}
+.score-ring circle{fill:none;stroke-width:14}
+.score-ring .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.score-ring .pct{font-size:44px;font-weight:900;color:var(--g800);line-height:1}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.res-grid div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.res-grid b{display:block;font-size:28px}
+.rv{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:34px 1fr;gap:12px}
+.rv .s{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}
+.rv .s.y{background:var(--g500)}.rv .s.n{background:var(--coral)}
+.rv .qq{font-weight:700}.rv .aa{font-size:14.5px;color:var(--muted);margin-top:3px}
+.topicbars{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:10px 0 6px}
+.topicbars .tb{font-size:14px}.topicbars .tb .bar{margin-top:3px}
+.start-q{padding:26px 30px;text-align:center}
+.start-q input{font-size:18px;padding:11px 16px;border:2px solid var(--line);border-radius:14px;width:min(380px,100%);margin:10px 0}
+
+footer{text-align:center;color:var(--muted);font-size:13.5px;padding:10px 20px 30px}
+
+@media (max-width:900px){
+  .learn{grid-template-columns:minmax(0,1fr)}
+  table.info{font-size:14px}table.info th,table.info td{padding:7px 8px}
+  .lab .panel{min-width:0}
+  aside.toc{display:none}
+  .tocsel{display:block;width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:14px;margin-bottom:14px;font-weight:700;background:#fff}
+  .lab{grid-template-columns:1fr}
+  .chap-head h2{font-size:27px}
+  .chap-head,.chap-body,.chap-foot{padding-left:18px;padding-right:18px}
+  .topicbars{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .top-in{flex-wrap:wrap;gap:8px;padding:10px 14px}
+  nav.tabs{margin-left:0;width:100%}
+  nav.tabs button{flex:1;padding:8px 6px;font-size:14px}
+  nav.tabs button .n{display:none}
+  .wrap{padding:16px 12px 40px}
+  .face .q{font-size:20px}.face .a{font-size:17px}.face{padding:26px 20px}
+  .card3d{height:320px}
+  .qz-body,.qz-head{padding-left:18px;padding-right:18px}
+  .res-grid{grid-template-columns:1fr}
+}
+@media print{
+  header.top,aside.toc,.chap-foot,.qz-actions,.tocsel{display:none!important}
+  body{background:#fff}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<style id="vallex-ci">
+/* Vallex Education – Corporate Design */
+@font-face{font-family:"Inter";src:url("../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap;}
+@font-face{font-family:"Gochi Hand";src:url("../fonts/gochi-hand.woff2") format("woff2");font-display:swap;}
+:root{ --g950:#140c0c; --g900:#251919; --g800:#33221f; --g700:#3f2b28; --g600:#4a3633; --g500:#251919;
+  --g300:#ffb347; --g100:#fff1dc; --g50:#fff8ef; --ink:#251919; --muted:#5c4b48; --paper:#fffdf9;
+  --bg:#fff8ef; --line:#ecdfd0; --gold:#ffb347; --gold2:#ffd08a; --blue:#251919; --blue-bg:#fff1dc; }
+@media (prefers-color-scheme: dark){ :root{ --g950:#140c0c; --g900:#251919; --g800:#33221f; --g700:#3f2b28; --g600:#4a3633; --g500:#251919;
+  --g300:#ffb347; --g100:#fff1dc; --g50:#fff8ef; --ink:#251919; --muted:#5c4b48; --paper:#fffdf9;
+  --bg:#fff8ef; --line:#ecdfd0; --gold:#ffb347; --gold2:#ffd08a; --blue:#251919; --blue-bg:#fff1dc; } }
+html{padding-top:60px;}
+body{height:auto !important;min-height:calc(100vh - 60px) !important;}
+body,button,input,select,textarea{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;}
+code,kbd,pre,samp,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace !important;}
+.vx-leiste{position:fixed;top:0;left:0;right:0;height:60px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1rem;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ecdfd0;font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#251919;}
+.vx-leiste a{color:#251919;text-decoration:none;}
+.vx-marke{display:flex;align-items:center;gap:.55rem;}
+.vx-marke img{width:38px;height:38px;}
+.vx-marke strong{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1;}
+.vx-marke span{display:block;font-family:"Gochi Hand",cursive;font-size:.85rem;letter-spacing:.12em;line-height:1;}
+.vx-zurueck{font-weight:700;font-size:.95rem;padding:.45rem .9rem;border:2px solid #251919;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #ffb347;white-space:nowrap;}
+.vx-zurueck:hover{box-shadow:4px 4px 0 #ffb347;}
+@media print{.vx-leiste{display:none} html{padding-top:0}}
+
+</style>
+</head>
+<body>
+<header class="vx-leiste" aria-label="Vallex Education">
+  <a class="vx-marke" href="../index.html" aria-label="Vallex Education – Startseite"><img src="../bilder/logo-icon.png" alt="" width="38" height="38"><span><strong>Vallex</strong><span>EDUCATION</span></span></a>
+  <a class="vx-zurueck" href="index.html">← Excel</a>
+</header>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><div class="logo"><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i></div>
+      <div>Excel-Lernwelt<small>2. KLASSE HLW</small></div></div>
+    <nav class="tabs">
+      <button data-v="learn" class="on"><span class="n">1</span>Lernen</button>
+      <button data-v="cards"><span class="n">2</span>Karteikarten</button>
+      <button data-v="quiz"><span class="n">3</span>Quiz</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="view on" id="v-learn">
+    <select class="tocsel" id="tocsel" aria-label="Kapitel wählen"></select>
+    <div class="learn">
+      <aside class="toc">
+        <h3>Kapitel</h3>
+        <div id="toc"></div>
+        <div class="prog"><span id="progtxt">0 von 13 Kapiteln erledigt</span><div class="bar" style="margin-top:6px"><i id="progbar"></i></div></div>
+      </aside>
+      <div id="chapter"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-cards">
+    <div class="fc-wrap">
+      <div class="fc-top">
+        <select id="fcTopic" aria-label="Thema"></select>
+        <button class="btn ghost" id="fcShuffle">🔀 Mischen</button>
+        <span class="fc-stats" id="fcStats"></span>
+      </div>
+      <div class="bar" style="margin-bottom:16px"><i id="fcBar"></i></div>
+      <div id="fcArea"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-quiz">
+    <div class="qz-wrap" id="qz"></div>
+  </section>
+</div>
+<footer>Excel-Lernwelt · 2. Klasse HLW · Tipp: Diese Datei funktioniert auch ohne Internet.</footer>
+
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const eur = n => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+const num = (n, d = 0) => n.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ==========================================================
+   Mini-Excel: Tabelle mit Spalten- und Zeilenköpfen
+   spec: { cols, rows, cells:{A1:[text, klassen]}, hl:[], act, name, fx }
+   ========================================================== */
+function grid(spec) {
+  const cols = spec.cols, rows = spec.rows, r0 = spec.r0 || 1;
+  let h = "";
+  if (spec.fx !== undefined) h += `<div class="fxbar"><div class="nb">${esc(spec.name || spec.act || "")}</div><div class="fx">fx</div><div class="ct">${esc(spec.fx)}</div></div>`;
+  h += `<div class="xl-scroll"><table class="xl"><tr><th></th>`;
+  for (let c = 0; c < cols; c++) h += `<th>${String.fromCharCode(65 + c)}</th>`;
+  h += `</tr>`;
+  for (let r = r0; r < r0 + rows; r++) {
+    h += `<tr><th>${r}</th>`;
+    for (let c = 0; c < cols; c++) {
+      const ref = String.fromCharCode(65 + c) + r, cell = (spec.cells || {})[ref] || ["", ""];
+      const cls = [cell[1] || "", (spec.hl || []).includes(ref) ? "hl" : "", spec.act === ref ? "act" : ""].join(" ");
+      h += `<td class="${cls}" data-ref="${ref}">${cell[0] === "" ? "" : esc(cell[0])}</td>`;
+    }
+    h += `</tr>`;
+  }
+  return h + `</table></div>`;
+}
+
+/* ==========================================================
+   KAPITEL
+   ========================================================== */
+const CH = [];
+const ch = (icon, title, lead, html, mount) => CH.push({ icon, title, lead, html, mount });
+
+/* 1 ---------------------------------------------------------- */
+ch("🪟", "Das Excel-Fenster", "Bevor du loslegst: Wo ist was? Wer die Bereiche beim Namen kennt, findet jeden Befehl schneller.", `
+<h3>Erklärung</h3>
+<p>Eine Excel-Datei heißt <b>Arbeitsmappe</b> (Endung <code>.xlsx</code>). Sie besteht aus einem oder mehreren <b>Tabellenblättern</b>. Jedes Tabellenblatt ist ein riesiges Raster aus <b>Spalten</b> (Buchstaben A, B, C …) und <b>Zeilen</b> (Zahlen 1, 2, 3 …). Wo sich eine Spalte und eine Zeile treffen, liegt eine <b>Zelle</b>.</p>
+<div class="demo"><div class="demo-t">Klicke auf einen Begriff – der Bereich leuchtet auf <span class="tag">interaktiv</span></div>
+<div class="win" id="win">
+  <div class="z z1" data-z="1">💾 ↶ ↷ &nbsp; Merch-Shop.xlsx – Excel<span class="badge-n">1</span></div>
+  <div class="z z2" data-z="2"><div class="rib"><span>Start</span><span>Einfügen</span><span>Seitenlayout</span><span>Formeln</span><span>Daten</span><span>Ansicht</span></div>
+    <div class="grp"><i>Zwischenablage</i><i>Schriftart</i><i>Ausrichtung</i><i>Zahl</i><i>Formatvorlagen</i></div><span class="badge-n">2</span></div>
+  <div class="row3"><div class="z zn" data-z="3">C3<span class="badge-n">3</span></div><div class="z zf" data-z="4">fx &nbsp; =C2*1,2<span class="badge-n">4</span></div></div>
+  <div class="z" data-z="5" style="padding:0"><div class="gridmock">
+    <div class="hd"></div><div class="hd">A</div><div class="hd">B</div><div class="hd">C</div><div class="hd">D</div><div class="hd">E</div><div class="hd">F</div>
+    <div class="hd">1</div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div class="hd">2</div><div></div><div></div><div>10</div><div></div><div></div><div></div>
+    <div class="hd">3</div><div></div><div></div><div class="cur">12</div><div></div><div></div><div></div>
+    <div class="hd">4</div><div></div><div></div><div></div><div></div><div></div><div></div>
+  </div><span class="badge-n" style="top:20px">5</span></div>
+  <div class="z zt" data-z="6"><span>Verkauf</span><span class="inact">Aktion</span><span class="inact">+</span><span class="badge-n">6</span></div>
+  <div class="z zs" data-z="7"><span>Bereit</span><span>Summe: 12 &nbsp; ━━●━━ 100 %</span><span class="badge-n" style="right:-2px;position:relative;transform:none">7</span></div>
+</div>
+<div class="legend-list" id="winlist"></div>
+<div class="out" id="winout">Wähle einen Bereich aus.</div>
+</div>
+<div class="box merke"><div class="ic">💡</div><div><b class="t">Merke</b>Namenfeld = <b>wo</b> bin ich (Adresse). Bearbeitungsleiste = <b>was</b> steht wirklich in der Zelle (Wert oder Formel).</div></div>
+<div class="box tipp"><div class="ic">⚡</div><div><b class="t">Praktisch</b>Markierst du mehrere Zahlen, zeigt die Statusleiste sofort Summe, Mittelwert und Anzahl – ganz ohne Formel.</div></div>
+`, () => {
+  const Z = [
+    ["Titelleiste mit Schnellzugriff", "Dateiname, Speichern, Rückgängig, Wiederholen."],
+    ["Menüband (Registerkarten)", "Alle Befehle, geordnet in Registerkarten (Start, Einfügen …) und Gruppen (Schriftart, Zahl …)."],
+    ["Namenfeld", "Zeigt die Adresse der aktiven Zelle (C3). Du kannst eine Adresse eintippen und mit Enter hinspringen."],
+    ["Bearbeitungsleiste", "Zeigt den echten Inhalt der Zelle – bei Formeln die Formel, nicht das Ergebnis."],
+    ["Arbeitsbereich mit Zellzeiger", "Der grüne Rahmen markiert die aktive Zelle. Hier landet deine Eingabe."],
+    ["Blattregister", "Hier wechselst du zwischen Tabellenblättern. Mit + fügst du ein neues ein."],
+    ["Statusleiste", "Zeigt Summe/Mittelwert/Anzahl markierter Zahlen und den Zoomregler."]];
+  const list = $("#winlist");
+  Z.forEach((z, i) => {
+    const b = document.createElement("button"); b.innerHTML = `<b>${i + 1}</b>${z[0]}`;
+    b.onclick = () => { $$("#win .z").forEach(e => e.classList.toggle("on", e.dataset.z == i + 1)); $$("button", list).forEach(x => x.classList.toggle("on", x === b));
+      $("#winout").innerHTML = `<b>${z[0]}:</b> ${z[1]}`; };
+    list.appendChild(b);
+  });
+});
+
+/* 2 ---------------------------------------------------------- */
+ch("📑", "Tabellenblätter verwalten", "Eine Arbeitsmappe ist wie ein Ordner – die Tabellenblätter sind die Blätter darin.", `
+<h3>Erklärung</h3>
+<table class="info"><tr><th>Was?</th><th>So geht's</th></tr>
+<tr><td><b>Einfügen</b></td><td>Klick auf <b>+</b> rechts neben den Registern (oder Rechtsklick auf ein Register → Einfügen).</td></tr>
+<tr><td><b>Umbenennen</b></td><td><b>Doppelklick</b> auf das Register, Namen tippen, <kbd>Enter</kbd> – oder Rechtsklick → Umbenennen.</td></tr>
+<tr><td><b>Löschen</b></td><td>Rechtsklick auf das Register → Löschen.</td></tr>
+<tr><td><b>Registerfarbe</b></td><td>Rechtsklick auf das Register → Registerfarbe → Farbe wählen.</td></tr>
+<tr><td><b>Verschieben</b></td><td>Register mit der Maus an die neue Stelle ziehen.</td></tr>
+<tr><td><b>Kopieren</b></td><td>Register mit gedrückter <kbd>Strg</kbd>-Taste ziehen.</td></tr>
+<tr><td><b>Wechseln</b></td><td>Klick auf das Register oder <kbd>Strg</kbd> + <kbd>Bild ↑</kbd> / <kbd>Bild ↓</kbd>.</td></tr></table>
+<div class="box achtung"><div class="ic">⚠️</div><div><b class="t">Achtung</b>Das Löschen eines Tabellenblatts kann man <b>nicht</b> mit <kbd>Strg</kbd> + <kbd>Z</kbd> rückgängig machen. Vorher speichern!</div></div>
+<h3>Praktisches Beispiel <span class="tag">wie in der Übung</span></h3>
+<div class="demo"><div class="demo-t">Bring die Arbeitsmappe des Merch-Shops in Ordnung – Schritt für Schritt</div>
+<div class="tabsdemo" id="tabs"></div>
+<div class="ctrls" id="tabbtns"></div>
+<div class="out" id="tabout">Ausgangslage: drei Blätter mit Standardnamen.</div></div>
+`, () => {
+  const start = () => [{ n: "Tabelle1", c: "" }, { n: "Tabelle2", c: "" }, { n: "Tabelle3", c: "" }];
+  let T = start();
+  const draw = () => { $("#tabs").innerHTML = T.map(t => `<span style="border-top-color:${t.c || "transparent"}">${t.n}</span>`).join("") + `<span class="plus">+</span>`; };
+  const S = [
+    ["1 · Umbenennen", "Doppelklick auf „Tabelle1“ → „Verkauf“, auf „Tabelle2“ → „Aktion“.", () => { T[0].n = "Verkauf"; T[1].n = "Aktion"; }],
+    ["2 · Löschen", "Rechtsklick auf „Tabelle3“ → Löschen. (Nicht rückgängig zu machen!)", () => { T = T.filter(t => t.n !== "Tabelle3"); }],
+    ["3 · Einfügen", "Klick auf + → neues Blatt, Doppelklick → „Info“.", () => { if (!T.find(t => t.n === "Info")) T.push({ n: "Info", c: "" }); }],
+    ["4 · Färben", "Rechtsklick → Registerfarbe: Verkauf grün, Aktion orange, Info blau.", () => { T.forEach(t => t.c = { Verkauf: "#21a366", Aktion: "#f5a623", Info: "#2f6fde" }[t.n] || ""); }],
+    ["5 · Verschieben", "Register „Info“ mit der Maus ganz nach vorne ziehen.", () => { const i = T.findIndex(t => t.n === "Info"); if (i > 0) T.unshift(T.splice(i, 1)[0]); }],
+    ["↺ Neu starten", "Ausgangslage: drei Blätter mit Standardnamen.", () => { T = start(); }]];
+  S.forEach(s => { const b = document.createElement("button"); b.className = "chip"; b.textContent = s[0];
+    b.onclick = () => { s[2](); draw(); $("#tabout").innerHTML = s[1]; }; $("#tabbtns").appendChild(b); });
+  draw();
+});
+
+/* 3 ---------------------------------------------------------- */
+ch("🎯", "Zelladressen und Markieren", "Jede Zelle hat eine Adresse – wie ein Feld beim „Schiffe versenken“.", `
+<h3>Erklärung</h3>
+<p>Die Adresse besteht aus <b>Spaltenbuchstabe + Zeilennummer</b>: <code>C4</code> = Spalte C, Zeile 4. Ein <b>Bereich</b> wird mit Doppelpunkt geschrieben: <code>B2:C4</code> heißt „von B2 bis C4“.</p>
+<table class="info"><tr><th>Markieren …</th><th>So geht's</th></tr>
+<tr><td>einen Bereich</td><td>Mit gedrückter Maustaste ziehen – oder erste Zelle anklicken, <kbd>Umschalt</kbd> halten, letzte Zelle anklicken.</td></tr>
+<tr><td>mehrere getrennte Bereiche</td><td><kbd>Strg</kbd> gedrückt halten und weitere Bereiche markieren.</td></tr>
+<tr><td>ganze Spalte / Zeile</td><td>Klick auf den Spaltenkopf (A, B …) bzw. Zeilenkopf (1, 2 …).</td></tr>
+<tr><td>ganze Tabelle</td><td><kbd>Strg</kbd> + <kbd>A</kbd> oder Klick auf das Feld links oben über dem Zeilenkopf.</td></tr></table>
+<h3>Praktisches Beispiel <span class="tag">interaktiv</span></h3>
+<div class="demo"><div class="demo-t">Wähle eine Markierung – Namenfeld und Zellen zeigen das Ergebnis</div>
+<div class="ctrls" id="selbtns"></div>
+<div id="selgrid"></div>
+<div class="out" id="selout"></div></div>
+<div class="box tipp"><div class="ic">⌨️</div><div><b class="t">Schnell springen</b><kbd>Strg</kbd> + <kbd>Pos1</kbd> → zu A1 · <kbd>Strg</kbd> + <kbd>Ende</kbd> → zur letzten benutzten Zelle · Adresse ins Namenfeld tippen + <kbd>Enter</kbd> → direkt hin.</div></div>
+`, () => {
+  const all = c => { const out = []; c.forEach(([a, b]) => { for (let col = a.charCodeAt(0); col <= b.charCodeAt(0); col++) for (let r = +a.slice(1); r <= +b.slice(1); r++) out.push(String.fromCharCode(col) + r); }); return out; };
+  const S = [
+    ["Zelle C4", [["C4", "C4"]], "C4", "Eine Zelle: Spalte C, Zeile 4."],
+    ["Bereich B2:C4", [["B2", "C4"]], "B2", "2 Spalten × 3 Zeilen = <b>6 Zellen</b>. Gezogen mit der Maus oder mit <kbd>Umschalt</kbd>."],
+    ["A1:A5 und D2:E3 (mit Strg)", [["A1", "A5"], ["D2", "E3"]], "D2", "Zwei getrennte Bereiche: den ersten markieren, <kbd>Strg</kbd> halten, den zweiten markieren."],
+    ["Ganze Spalte B", [["B1", "B6"]], "B1", "Klick auf den Spaltenkopf <b>B</b> – die ganze Spalte bis Zeile 1.048.576 ist markiert."],
+    ["Ganze Zeile 3", [["A3", "E3"]], "A3", "Klick auf den Zeilenkopf <b>3</b>."]];
+  const show = s => { $("#selgrid").innerHTML = grid({ cols: 5, rows: 6, hl: all(s[1]), act: s[2], fx: "", name: s[2] }); $("#selout").innerHTML = s[3];
+    $$("#selbtns .chip").forEach(b => b.classList.toggle("on", b.textContent === s[0])); };
+  S.forEach(s => { const b = document.createElement("button"); b.className = "chip"; b.textContent = s[0]; b.onclick = () => show(s); $("#selbtns").appendChild(b); });
+  show(S[1]);
+});
+
+/* 4 ---------------------------------------------------------- */
+ch("⌨️", "Eingeben, ändern, löschen", "Excel erkennt selbst, ob du eine Zahl oder einen Text eingibst – an der Ausrichtung siehst du, was es erkannt hat.", `
+<h3>Erklärung</h3>
+<table class="info"><tr><th></th><th>Text</th><th>Zahl</th></tr>
+<tr><td><b>Ausrichtung</b></td><td>links</td><td>rechts</td></tr>
+<tr><td><b>Beispiele</b></td><td>Hoodie · 1100 Wien · 3,5 kg</td><td>48 · 29,90 · 03.11.2026 · 20 %</td></tr>
+<tr><td><b>Rechnen?</b></td><td>nein</td><td>ja – auch ein Datum ist eine Zahl</td></tr></table>
+<div class="box achtung"><div class="ic">⚠️</div><div><b class="t">Typischer Fehler</b>„3,5 kg“ oder „2,49 Euro“ ist Text – damit kann Excel nicht rechnen. Tippe nur die Zahl und hänge Einheiten mit einem <b>Format</b> an (Kapitel 9).</div></div>
+<table class="info"><tr><th>Taste</th><th>Wirkung</th></tr>
+<tr><td><kbd>Enter</kbd> / <kbd>Tab</kbd></td><td>Bestätigen und nach unten / rechts springen</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Eingabe abbrechen</td></tr>
+<tr><td><kbd>F2</kbd></td><td>Zelle bearbeiten, ohne alles neu zu tippen (Cursor steht am Ende)</td></tr>
+<tr><td><kbd>Entf</kbd></td><td>Inhalt der markierten Zellen löschen</td></tr>
+<tr><td><kbd>Strg</kbd> + <kbd>Z</kbd></td><td>Rückgängig</td></tr>
+<tr><td><kbd>Alt</kbd> + <kbd>Enter</kbd></td><td>Zeilenumbruch innerhalb einer Zelle</td></tr></table>
+<h3>Praktisches Beispiel <span class="tag">interaktiv</span></h3>
+<div class="demo"><div class="demo-t">Tippe etwas ein – Excel entscheidet: Zahl oder Text?</div>
+<input class="qz-in" id="typein" placeholder="z. B. 29,90 oder 3,5 kg oder 03.11.2026" style="max-width:420px">
+<div id="typegrid" style="margin-top:10px"></div>
+<div class="out" id="typeout">Tippe oben etwas ein.</div></div>
+<div class="box merke"><div class="ic">💡</div><div><b class="t">Merke</b>In Österreich ist das <b>Komma</b> das Dezimalzeichen: <code>29,90</code>. Der Punkt trennt Tausender: <code>1.250</code>.</div></div>
+`, () => {
+  const inp = $("#typein");
+  const test = v => {
+    v = v.trim();
+    if (!v) return null;
+    if (/^\d{1,2}\.\d{1,2}\.(\d{2}|\d{4})$/.test(v)) return ["r", "Datum → für Excel eine <b>Zahl</b> (steht rechts)."];
+    if (/^\d{1,2}:\d{2}$/.test(v)) return ["r", "Uhrzeit → für Excel eine <b>Zahl</b> (steht rechts)."];
+    if (/^[+-]?(\d{1,3}(\.\d{3})+|\d+)(,\d+)?\s?%?$/.test(v)) return ["r", "<b>Zahl</b> – steht rechts, Excel kann damit rechnen."];
+    if (/^\d+\.\d+$/.test(v)) return ["l", "Achtung: In Österreich ist der Punkt kein Dezimalzeichen – das wird <b>Text</b> (oder ein Datum). Verwende das Komma!"];
+    return ["l", "<b>Text</b> – steht links, damit kann Excel nicht rechnen."];
+  };
+  const draw = () => { const r = test(inp.value);
+    $("#typegrid").innerHTML = grid({ cols: 3, rows: 2, cells: { A1: [inp.value.trim(), r ? r[0] + " new" : ""] }, act: "A1", fx: inp.value.trim(), name: "A1" });
+    $("#typeout").innerHTML = r ? r[1] : "Tippe oben etwas ein."; };
+  inp.oninput = draw; draw();
+});
+
+/* 5 ---------------------------------------------------------- */
+ch("✚", "Das Ausfüllkreuz", "Das kleine Quadrat rechts unten am Zellzeiger spart dir viel Tipparbeit.", `
+<h3>Erklärung</h3>
+<p>Fährst du mit der Maus auf das <b>Ausfüllkästchen</b> (rechts unten an der markierten Zelle), wird der Mauszeiger zum schwarzen <b>Ausfüllkreuz</b> ✚. Ziehst du es nach unten oder rechts, füllt Excel die Zellen aus.</p>
+<table class="info"><tr><th>Start</th><th>Ergebnis beim Ziehen</th></tr>
+<tr><td>1 und 2 (beide markiert)</td><td>3, 4, 5 … – Excel erkennt das Muster</td></tr>
+<tr><td>nur 1</td><td>1, 1, 1 … (kopiert) – mit <kbd>Strg</kbd> beim Ziehen: 1, 2, 3 …</td></tr>
+<tr><td>Montag</td><td>Dienstag, Mittwoch … (auch Monatsnamen)</td></tr>
+<tr><td>05.07.2027</td><td>06.07.2027, 07.07.2027 … (Rechtsklick-Ziehen: nur Wochentage, Monate …)</td></tr>
+<tr><td>Formel <code>=C4*D4</code></td><td><code>=C5*D5</code>, <code>=C6*D6</code> … – die Bezüge passen sich an (Kapitel 10)</td></tr></table>
+<h3>Praktisches Beispiel <span class="tag">interaktiv</span></h3>
+<div class="demo"><div class="demo-t">Wähle einen Startwert und ziehe das Ausfüllkreuz</div>
+<div class="ctrls" id="fillbtns"></div>
+<div id="fillgrid"></div>
+<div class="ctrls"><button class="btn gold" id="filldo">✚ Nach unten ziehen</button><button class="btn ghost" id="fillreset">↺ Zurück</button></div>
+<div class="out" id="fillout"></div></div>
+<div class="box tipp"><div class="ic">⚡</div><div><b class="t">Profi-Tipp</b>Doppelklick auf das Ausfüllkästchen füllt automatisch so weit nach unten, wie die Nachbarspalte Daten hat.</div></div>
+`, () => {
+  const D = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+  const S = [
+    ["1 und 2", ["1", "2"], i => String(i + 1), "r", "Excel erkennt <b>+1</b> und setzt die Reihe fort."],
+    ["5 und 10", ["5", "10"], i => String(5 * (i + 1)), "r", "Excel erkennt <b>+5</b>: 15, 20, 25 …"],
+    ["nur 1", ["1"], () => "1", "r", "Ein einzelner Wert wird <b>kopiert</b>. Mit <kbd>Strg</kbd> beim Ziehen entsteht 1, 2, 3 …"],
+    ["Montag", ["Montag"], i => D[i % 7], "l", "Wochentage kennt Excel als fertige Liste."],
+    ["05.07.2027", ["05.07.2027"], i => { const d = new Date(2027, 6, 5 + i); return d.toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit", year: "numeric" }); }, "r", "Ein Datum zählt jeden Tag um 1 weiter."],
+    ["=C4*D4", ["=C4*D4"], i => `=C${4 + i}*D${4 + i}`, "l", "Formeln passen beim Ausfüllen die Zeilennummer an (<b>relativer Bezug</b>)."]];
+  let cur = S[0], filled = false;
+  const draw = () => {
+    const cells = {};
+    for (let i = 0; i < 7; i++) {
+      const given = i < cur[1].length;
+      if (given || filled) cells["A" + (i + 1)] = [cur[2](i), cur[3] + (given ? " b" : " new")];
+    }
+    $("#fillgrid").innerHTML = grid({ cols: 2, rows: 7, cells, hl: cur[1].map((_, i) => "A" + (i + 1)) });
+    $("#fillout").innerHTML = filled ? cur[4] : "Startwert(e) sind markiert. Jetzt ziehen!";
+    $$("#fillbtns .chip").forEach(b => b.classList.toggle("on", b.textContent === cur[0]));
+  };
+  S.forEach(s => { const b = document.createElement("button"); b.className = "chip"; b.textContent = s[0]; b.onclick = () => { cur = s; filled = false; draw(); }; $("#fillbtns").appendChild(b); });
+  $("#filldo").onclick = () => { filled = true; draw(); };
+  $("#fillreset").onclick = () => { filled = false; draw(); };
+  draw();
+});
+
+/* 6 ---------------------------------------------------------- */
+ch("📝", "Notizen", "Eine Notiz ist ein kleiner gelber Zettel an einer Zelle – für Hinweise, Quellen oder Erinnerungen.", `
+<h3>Erklärung</h3>
+<ol class="steps">
+<li>Zelle markieren, <b>Rechtsklick → Neue Notiz</b> (oder <kbd>Umschalt</kbd> + <kbd>F2</kbd>).</li>
+<li>Text tippen, dann irgendwo in die Tabelle klicken.</li>
+<li>Die Zelle hat jetzt ein <b>rotes Dreieck</b> rechts oben. Fährst du mit der Maus darüber, erscheint die Notiz.</li></ol>
+<table class="info"><tr><th>Was?</th><th>So geht's</th></tr>
+<tr><td>Bearbeiten</td><td>Rechtsklick → Notiz bearbeiten</td></tr>
+<tr><td>Dauerhaft anzeigen</td><td>Rechtsklick → Notiz ein-/ausblenden</td></tr>
+<tr><td>Löschen</td><td>Rechtsklick → Notiz löschen</td></tr></table>
+<h3>Praktisches Beispiel <span class="tag">Merch-Shop</span></h3>
+<div class="demo"><div class="demo-t">Fahre mit der Maus über die Zelle C22</div>
+<div style="position:relative;display:inline-block" id="notewrap">
+${grid({ cols: 4, rows: 2, r0: 21, cells: { B22: ["USt-Satz:", "b"], C22: ["20 %", "r note"] } })}
+<div id="notepop" style="display:none;position:absolute;left:62%;top:-6px;background:#fff8c4;border:1px solid #d6c56a;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:8px 12px;border-radius:4px;font-size:14px;width:220px"><b>Lehrkraft:</b><br>Normalsatz der Umsatzsteuer in Österreich.</div>
+</div></div>
+<div class="box tipp"><div class="ic">ℹ️</div><div><b class="t">Notiz oder Kommentar?</b>In Excel 365 gibt es beides: Eine <b>Notiz</b> ist ein einfacher Hinweis (rotes Dreieck). Ein <b>Kommentar</b> ist für Unterhaltungen mit Antworten gedacht (violettes Symbol). Wir verwenden Notizen.</div></div>
+`, () => {
+  const c = $('#notewrap td[data-ref="C22"]'); c.style.cursor = "help";
+  c.onmouseenter = () => $("#notepop").style.display = "block"; c.onmouseleave = () => $("#notepop").style.display = "none";
+  c.onclick = () => { const p = $("#notepop"); p.style.display = p.style.display === "block" ? "none" : "block"; };
+});
+
+/* 7 ---------------------------------------------------------- */
+ch("🎨", "Tabellen gestalten", "Erst der Inhalt, dann die Form: Mit Überschrift, Rahmen und Schattierung wird aus Zahlen eine lesbare Tabelle.", `
+<h3>Erklärung</h3>
+<table class="info"><tr><th>Was?</th><th>Wo? (Registerkarte Start)</th></tr>
+<tr><td>Fett, Schriftgröße, Schriftfarbe</td><td>Gruppe <b>Schriftart</b></td></tr>
+<tr><td>Schattierung (Füllfarbe)</td><td>Gruppe Schriftart → <b>Farbeimer</b></td></tr>
+<tr><td>Rahmen</td><td>Gruppe Schriftart → Rahmen-Symbol: <b>Alle Rahmenlinien</b>, <b>Dicke Rahmenlinie außen</b></td></tr>
+<tr><td>Überschrift über mehrere Spalten</td><td>Gruppe Ausrichtung → <b>Verbinden und zentrieren</b></td></tr>
+<tr><td>Langer Text in der Zelle</td><td>Gruppe Ausrichtung → <b>Textumbruch</b></td></tr>
+<tr><td>Spaltenbreite optimal</td><td><b>Doppelklick</b> auf den rechten Rand des Spaltenkopfs</td></tr>
+<tr><td>Formatierung kopieren</td><td><b>Format übertragen</b> (Pinsel) – Doppelklick für mehrere Ziele</td></tr></table>
+<div class="box merke"><div class="ic">📏</div><div><b class="t">Die drei Gestaltungsregeln</b>1. Höchstens zwei Farben. &nbsp; 2. Kopfzeile hervorheben. &nbsp; 3. Zahlen einheitlich formatieren.</div></div>
+<h3>Praktisches Beispiel <span class="tag">interaktiv</span></h3>
+<div class="demo"><div class="demo-t">Gestalte die Tabelle Schritt für Schritt – klick die Schritte der Reihe nach an</div>
+<div class="fmtsteps" id="fmtbtns"></div>
+<div id="fmtgrid"></div>
+<div class="out" id="fmtout">Ausgangslage: nur Rohdaten.</div></div>
+<div class="box achtung"><div class="ic">⚠️</div><div><b class="t">„####“ ist kein Fehler</b>Die Spalte ist nur zu schmal für die Zahl. Doppelklick auf den Spaltenrand – fertig.</div></div>
+`, () => {
+  const data = [["Artikel", "Menge", "Netto"], ["Hoodie", "48", "1.435,20 €"], ["T-Shirt", "120", "1.500,00 €"], ["Kappe", "64", "633,60 €"], ["Summe", "232", "3.568,80 €"]];
+  const S = [["Überschrift", "A1:C1 verbinden und zentrieren, 16 pt, fett."], ["Kopfzeile schattieren", "A3:C3: fett, weiße Schrift, dunkelgrüne Füllfarbe."],
+    ["Summenzeile schattieren", "A7:C7: fett mit grauer Füllfarbe."], ["Alle Rahmenlinien", "A3:C7 markieren → Alle Rahmenlinien."], ["Dicke Rahmenlinie außen", "A3:C7 markieren → Dicke Rahmenlinie außen."]];
+  let n = 0;
+  const draw = () => {
+    let h = `<div class="xl-scroll"><table class="xl" style="border-collapse:collapse"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>`;
+    h += `<tr><th>1</th>` + (n >= 1 ? `<td colspan="3" style="text-align:center;font-weight:800;font-size:19px;color:#17633f">Merch-Verkauf</td>` : `<td>Merch-Verkauf</td><td></td><td></td>`) + `</tr><tr><th>2</th><td></td><td></td><td></td></tr>`;
+    data.forEach((row, i) => {
+      const r = i + 3, head = i === 0, sum = i === data.length - 1;
+      const bdr = n >= 4 ? "border:1px solid #333;" : "";
+      h += `<tr><th>${r}</th>` + row.map((v, j) => {
+        let st = bdr;
+        if (n >= 5) { if (head) st += "border-top:3px solid #111;"; if (sum) st += "border-bottom:3px solid #111;"; if (j === 0) st += "border-left:3px solid #111;"; if (j === 2) st += "border-right:3px solid #111;"; }
+        if (head && n >= 2) st += "background:#17633f;color:#fff;font-weight:700;text-align:center;";
+        if (sum && n >= 3) st += "background:#e0e0e0;font-weight:700;";
+        return `<td style="${st}" class="${j > 0 && !head ? "r" : ""}">${v}</td>`;
+      }).join("") + `</tr>`;
+    });
+    $("#fmtgrid").innerHTML = h + `</table></div>`;
+    $$("#fmtbtns .chip").forEach((b, i) => b.classList.toggle("on", i < n));
+  };
+  S.forEach((s, i) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = `${i + 1} · ${s[0]}`;
+    b.onclick = () => { n = i + 1; draw(); $("#fmtout").innerHTML = `<b>Schritt ${i + 1}:</b> ${s[1]}`; }; $("#fmtbtns").appendChild(b); });
+  const r = document.createElement("button"); r.className = "chip"; r.textContent = "↺ zurück"; r.onclick = () => { n = 0; draw(); $("#fmtout").textContent = "Ausgangslage: nur Rohdaten."; }; $("#fmtbtns").appendChild(r);
+  draw();
+});
+
+/* 8 ---------------------------------------------------------- */
+ch("💶", "Zellformate", "Ein Format ändert nur, wie eine Zahl aussieht – der Wert in der Zelle bleibt gleich.", `
+<h3>Erklärung</h3>
+<p>Die wichtigsten Formate findest du auf der Registerkarte <b>Start</b> in der Gruppe <b>Zahl</b>: Währung €, Prozent %, 1.000er-Trennzeichen und Dezimalstellen hinzufügen/entfernen. Alle Einstellungen gibt es im Dialog <b>Zellen formatieren</b>: <kbd>Strg</kbd> + <kbd>1</kbd> oder Rechtsklick → Zellen formatieren.</p>
+<table class="info"><tr><th>Kategorie</th><th>Beispiel</th><th>Wofür?</th></tr>
+<tr><td>Standard</td><td>1234,5</td><td>kein bestimmtes Format</td></tr>
+<tr><td>Zahl</td><td>1.234,50</td><td>Dezimalstellen, 1.000er-Trennzeichen</td></tr>
+<tr><td>Währung</td><td>1.234,50 € · <span style="color:#d9363e">-45,00 €</span></td><td>Preise; negative Zahlen rot möglich</td></tr>
+<tr><td>Datum</td><td>03.11.2026 · Dienstag, 3. November 2026</td><td>kurz oder lang</td></tr>
+<tr><td>Prozent</td><td>20 % · 18,5 %</td><td>Anteile, Rabatte, USt-Satz</td></tr>
+<tr><td>Text</td><td>06641234567</td><td>Zahl bleibt wie getippt (Null vorne bleibt)</td></tr></table>
+<h3>Praktisches Beispiel <span class="tag">interaktiv</span></h3>
+<div class="demo"><div class="demo-t">Gleicher Wert, andere Anzeige – schau in die Bearbeitungsleiste!</div>
+<div class="ctrls" id="valbtns"></div>
+<div class="ctrls" id="fmtbtns2"></div>
+<div id="fmtgrid2"></div>
+<div class="out" id="fmtout2"></div></div>
+<div class="box achtung"><div class="ic">⚠️</div><div><b class="t">Die Prozent-Falle</b>Tippst du <b>20</b> und klickst dann auf %, erscheint <b>2000 %</b> – Excel rechnet × 100. Richtig: <b>0,2</b> eingeben und dann % – oder gleich <b>20 %</b> tippen.</div></div>
+<div class="box merke"><div class="ic">💡</div><div><b class="t">Merke</b>Tippe nur Zahlen, nie „€“ oder „%“ als Text. Erst markieren, dann formatieren. Leere Zellen kann man auch schon vorher formatieren.</div></div>
+`, () => {
+  const V = [["1234,5", 1234.5], ["-45", -45], ["0,185", 0.185], ["46329 (Datum)", 46329]];
+  const F = [["Standard", v => String(v).replace(".", ",")], ["Zahl", v => num(v, 2)], ["Währung", v => eur(v)], ["Prozent", v => num(v * 100, 1) + " %"],
+    ["Datum kurz", v => dateOf(v).toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit", year: "numeric" })],
+    ["Datum lang", v => dateOf(v).toLocaleDateString("de-AT", { weekday: "long", day: "numeric", month: "long", year: "numeric" })]];
+  function dateOf(v) { return new Date(Date.UTC(1899, 11, 30) + v * 864e5); }
+  let v = V[0], f = F[0];
+  const draw = () => {
+    const disp = f[1](v[1]);
+    $("#fmtgrid2").innerHTML = grid({ cols: 3, rows: 2, cells: { B2: [disp, "r" + (v[1] < 0 && f[0] === "Währung" ? " bad" : "")] }, act: "B2", name: "B2", fx: String(v[1]).replace(".", ",") });
+    $("#fmtout2").innerHTML = `Anzeige: <b>${esc(disp)}</b> &nbsp;·&nbsp; Wert in der Bearbeitungsleiste: <b>${String(v[1]).replace(".", ",")}</b> – bleibt immer gleich!` + (f[0].startsWith("Datum") && v[1] < 1000 ? "<br>Hinweis: Diese Zahl ist als Datum nicht sinnvoll – probier „46329 (Datum)“." : "");
+    $$("#valbtns .chip").forEach(b => b.classList.toggle("on", b.textContent === "Wert: " + v[0]));
+    $$("#fmtbtns2 .chip").forEach(b => b.classList.toggle("on", b.textContent === f[0]));
+  };
+  V.forEach(x => { const b = document.createElement("button"); b.className = "chip"; b.textContent = "Wert: " + x[0]; b.onclick = () => { v = x; draw(); }; $("#valbtns").appendChild(b); });
+  F.forEach(x => { const b = document.createElement("button"); b.className = "chip"; b.textContent = x[0]; b.onclick = () => { f = x; draw(); }; $("#fmtbtns2").appendChild(b); });
+  draw();
+});
+
+/* 9 ---------------------------------------------------------- */
+ch("🏷️", "Eigene Formate", "Wenn keine Kategorie passt, schreibst du den Formatcode selbst – zum Beispiel für „48 Stk.“.", `
+<h3>Erklärung</h3>
+<ol class="steps"><li>Zellen markieren, <kbd>Strg</kbd> + <kbd>1</kbd>.</li><li>Links ganz unten die Kategorie <b>Benutzerdefiniert</b> wählen.</li><li>Im Feld <b>Typ</b> den Code eintippen → OK.</li></ol>
+<table class="info"><tr><th>Zeichen</th><th>Bedeutung</th></tr>
+<tr><td><code>0</code></td><td>eine Ziffer</td></tr>
+<tr><td><code>#.##0</code></td><td>Zahl mit Tausenderpunkt</td></tr>
+<tr><td><code>"Text"</code></td><td>Text in Anführungszeichen wird angezeigt</td></tr>
+<tr><td><code>TT · MM · JJJJ · TTTT</code></td><td>Tag · Monat (immer groß!) · Jahr · ganzer Wochentag</td></tr></table>
+<h3>Praktisches Beispiel <span class="tag">die drei Codes</span></h3>
+<div class="demo"><div class="demo-t">Wähle einen Code und ändere den Wert</div>
+<div class="ctrls" id="cfbtns"></div>
+<div class="ctrls"><label style="font-weight:700">Wert: <input type="number" id="cfval" style="width:120px;padding:6px 10px;border:2px solid var(--line);border-radius:10px"></label></div>
+<div id="cfgrid"></div>
+<div class="out" id="cfout"></div></div>
+<div class="box merke"><div class="ic">💡</div><div><b class="t">Warum nicht einfach „kg“ tippen?</b>Dann wäre der Inhalt <b>Text</b> und Excel könnte nicht mehr rechnen. Mit dem Format steht in der Zelle weiter nur die Zahl.</div></div>
+`, () => {
+  const C = [["0 \"Stk.\"", 48, v => num(Math.round(v)) .replace(/\./g, "") + " Stk."], ["#.##0 \"kg\"", 2600, v => num(Math.round(v)) + " kg"],
+    ["TTTT, TT.MM.JJJJ", 46329, v => { const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 864e5); return d.toLocaleDateString("de-AT", { weekday: "long", timeZone: "UTC" }) + ", " + d.toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }); }]];
+  let c = C[0];
+  const draw = () => { const v = parseFloat($("#cfval").value) || 0, d = c[2](v);
+    $("#cfgrid").innerHTML = grid({ cols: 3, rows: 2, cells: { B2: [d, "r"] }, act: "B2", name: "B2", fx: String(v).replace(".", ",") });
+    $("#cfout").innerHTML = `Code <code>${esc(c[0])}</code> → Anzeige <b>${esc(d)}</b>, in der Zelle steht <b>${String(v).replace(".", ",")}</b>.`;
+    $$("#cfbtns .chip").forEach(b => b.classList.toggle("on", b.textContent === c[0])); };
+  C.forEach(x => { const b = document.createElement("button"); b.className = "chip mono"; b.textContent = x[0]; b.onclick = () => { c = x; $("#cfval").value = x[1]; draw(); }; $("#cfbtns").appendChild(b); });
+  $("#cfval").value = c[1]; $("#cfval").oninput = draw; draw();
+});
+
+/* 10 --------------------------------------------------------- */
+ch("🧮", "Formeln, Bezüge und Prozent", "Eine Formel beginnt immer mit = und rechnet mit Zelladressen – so stimmt das Ergebnis auch, wenn sich Zahlen ändern.", `
+<h3>Erklärung</h3>
+<p>Rechenzeichen: <code>+</code> <code>-</code> <code>*</code> (mal) <code>/</code> (durch). Es gilt <b>Punkt vor Strich</b>, Klammern zuerst. Schreib immer Adressen statt Zahlen: <code>=C4*D4</code> statt <code>=48*29,9</code>.</p>
+<table class="info"><tr><th>Bezug</th><th>Schreibweise</th><th>Beim Ausfüllen …</th></tr>
+<tr><td><b>relativ</b></td><td><code>E4</code></td><td>passt sich an: E5, E6, E7 …</td></tr>
+<tr><td><b>absolut</b></td><td><code>$C$22</code></td><td>bleibt fest – für eine Zelle, die für <b>alle</b> Zeilen gilt (z. B. USt-Satz)</td></tr></table>
+<div class="box tipp"><div class="ic">⌨️</div><div><b class="t">Dollarzeichen setzen</b>Beim Eintippen der Formel nach <code>C22</code> die Taste <kbd>F4</kbd> drücken → <code>$C$22</code>.</div></div>
+<h3>Praktisches Beispiel <span class="tag">interaktiv</span></h3>
+<div class="demo"><div class="demo-t">USt berechnen und nach unten ausfüllen – mit und ohne $</div>
+<div class="ctrls"><button class="chip on" id="absBtn">mit $C$22 (absolut)</button><button class="chip" id="relBtn">ohne $ – nur C22 (relativ)</button><button class="btn gold" id="ustfill">✚ Formel ausfüllen</button></div>
+<div id="ustgrid"></div>
+<div class="out" id="ustout"></div></div>
+<h3>Prozentrechnen in Einzelschritten</h3>
+<table class="info"><tr><th>Aufgabe</th><th>Schritt 1 – Prozentwert</th><th>Schritt 2 – Ergebnis</th></tr>
+<tr><td><b>USt</b> (20 %)</td><td>USt = Netto × USt-Satz<br><code>=E4*$C$22</code> → 100 € × 20 % = 20 €</td><td>Brutto = Netto + USt<br><code>=E4+F4</code> → 120 €</td></tr>
+<tr><td><b>Rabatt</b></td><td>Rabattbetrag = Preis × Rabatt<br><code>=C4*D4</code> → 40 € × 25 % = 10 €</td><td>Aktionspreis = Preis − Rabattbetrag<br><code>=C4-E4</code> → 30 €</td></tr>
+<tr><td><b>Anteil</b></td><td colspan="2">Anteil = Teil ÷ Gesamt: <code>=E4/$E$20</code> → Prozentformat. Alle Anteile zusammen = 100 %.</td></tr></table>
+<div class="box merke"><div class="ic">💡</div><div><b class="t">Netto – USt – Brutto</b><b>Netto</b> = Preis ohne Umsatzsteuer · <b>USt</b> = Steuer (in Österreich meist 20 %) · <b>Brutto</b> = Netto + USt = was die Kundin oder der Kunde zahlt.</div></div>
+`, () => {
+  const rows = [["Hoodie", 1435.2], ["T-Shirt", 1500], ["Kappe", 633.6], ["Rucksack", 1035]];
+  let abs = true, filled = false;
+  const draw = () => {
+    const cells = { A3: ["Artikel", "head"], B3: ["Netto", "head"], C3: ["USt", "head"], D3: ["Formel in Spalte C", "head"], A8: ["USt-Satz:", "b"], B8: ["20 %", "r b"] };
+    rows.forEach(([a, n], i) => {
+      const r = 4 + i, ref = abs ? "$B$8" : "B" + (8 + i), f = `=B${r}*${ref}`;
+      cells["A" + r] = [a, ""]; cells["B" + r] = [eur(n), "r"];
+      if (i === 0 || filled) { const ok = abs || i === 0; cells["C" + r] = [ok ? eur(n * .2) : "0,00 €", "r " + (ok ? (i ? "new" : "") : "bad")]; cells["D" + r] = [f, "mono " + (ok ? "" : "bad")]; }
+    });
+    $("#ustgrid").innerHTML = grid({ cols: 4, rows: 6, r0: 3, cells, hl: ["B8"], fx: abs ? "=B4*$B$8" : "=B4*B8", name: "C4" });
+    $("#ustout").innerHTML = !filled ? "In C4 steht die Formel. Jetzt nach unten ausfüllen!" : abs
+      ? "✅ <b>Richtig:</b> B4 wird zu B5, B6 … (relativ), <b>$B$8</b> bleibt fest (absolut). Alle Ergebnisse stimmen."
+      : "❌ <b>Falsch:</b> Aus B8 wird B9, B10, B11 – dort steht nichts, also rechnet Excel mal 0. Der USt-Satz muss absolut sein: <b>$B$8</b>.";
+    $("#absBtn").classList.toggle("on", abs); $("#relBtn").classList.toggle("on", !abs);
+  };
+  $("#absBtn").onclick = () => { abs = true; filled = false; draw(); };
+  $("#relBtn").onclick = () => { abs = false; filled = false; draw(); };
+  $("#ustfill").onclick = () => { filled = true; draw(); };
+  draw();
+});
+
+/* 11 --------------------------------------------------------- */
+ch("∑", "Funktionen", "Funktionen sind fertige Rechenbefehle: Du sagst nur, welcher Bereich – Excel rechnet.", `
+<h3>Erklärung</h3>
+<p>Aufbau: <code>=FUNKTION(Bereich)</code>, zum Beispiel <code>=SUMME(E4:E19)</code>. Der Doppelpunkt heißt „bis“. Die Summe geht auch mit der Schaltfläche <b>AutoSumme Σ</b> (Registerkarte Start oder Formeln).</p>
+<table class="info"><tr><th>Funktion</th><th>liefert …</th><th>Beispiel</th></tr>
+<tr><td><code>SUMME</code></td><td>die Summe</td><td><code>=SUMME(E4:E19)</code></td></tr>
+<tr><td><code>MITTELWERT</code></td><td>den Durchschnitt</td><td><code>=MITTELWERT(E4:E19)</code></td></tr>
+<tr><td><code>MAX</code></td><td>den größten Wert</td><td><code>=MAX(E4:E19)</code></td></tr>
+<tr><td><code>MIN</code></td><td>den kleinsten Wert</td><td><code>=MIN(E4:E19)</code></td></tr>
+<tr><td><code>ANZAHL</code></td><td>wie viele Zellen eine <b>Zahl</b> enthalten</td><td><code>=ANZAHL(C4:C19)</code></td></tr></table>
+<h3>Praktisches Beispiel <span class="tag">interaktiv</span></h3>
+<div class="demo"><div class="demo-t">Wähle eine Funktion – die verwendeten Zellen leuchten auf</div>
+<div class="ctrls" id="fnbtns"></div>
+<div id="fngrid"></div>
+<div class="out" id="fnout"></div></div>
+<div class="box achtung"><div class="ic">⚠️</div><div><b class="t">Typischer Fehler</b>Bei MITTELWERT, MAX und MIN <b>nicht</b> die Summenzeile mitmarkieren! Sonst zählt die Summe wie ein weiterer Artikel und das Ergebnis ist falsch.</div></div>
+<div class="box tipp"><div class="ic">ℹ️</div><div><b class="t">ANZAHL oder ANZAHL2?</b><code>ANZAHL</code> zählt nur Zahlen. Willst du alle ausgefüllten Zellen zählen (auch Text), nimmst du <code>ANZAHL2</code>.</div></div>
+`, () => {
+  const D = [["Hoodie", 1435.2], ["T-Shirt", 1500], ["Kappe", 633.6], ["Turnbeutel", 544], ["Tasse", 417.6], ["Rucksack", 1035]];
+  const vals = D.map(d => d[1]);
+  const F = [["SUMME", () => vals.reduce((a, b) => a + b, 0), eur, null],
+    ["MITTELWERT", () => vals.reduce((a, b) => a + b, 0) / vals.length, eur, null],
+    ["MAX", () => Math.max(...vals), eur, "max"], ["MIN", () => Math.min(...vals), eur, "min"], ["ANZAHL", () => vals.length, v => String(v), null]];
+  const draw = f => {
+    const cells = { A1: ["Artikel", "head"], B1: ["Netto", "head"], A9: [f[0] + ":", "b"] };
+    const res = f[1]();
+    D.forEach(([a, n], i) => { cells["A" + (i + 2)] = [a, ""]; cells["B" + (i + 2)] = [eur(n), "r" + ((f[3] === "max" && n === res) || (f[3] === "min" && n === res) ? " new b" : "")]; });
+    cells.B9 = [f[2](res), "r b new"];
+    $("#fngrid").innerHTML = grid({ cols: 2, rows: 9, cells, hl: D.map((_, i) => "B" + (i + 2)), act: "B9", name: "B9", fx: `=${f[0]}(B2:B7)` });
+    $("#fnout").innerHTML = `<code>=${f[0]}(B2:B7)</code> → <b>${f[2](res)}</b>` + (f[0] === "MITTELWERT" ? " (Summe ÷ Anzahl = " + eur(vals.reduce((a, b) => a + b, 0)) + " ÷ 6)" : "");
+    $$("#fnbtns .chip").forEach(b => b.classList.toggle("on", b.textContent === f[0]));
+  };
+  F.forEach(f => { const b = document.createElement("button"); b.className = "chip"; b.textContent = f[0]; b.onclick = () => draw(f); $("#fnbtns").appendChild(b); });
+  draw(F[0]);
+});
+
+/* 12 --------------------------------------------------------- */
+ch("📊", "Diagramme", "Ein Diagramm zeigt auf einen Blick, was in vielen Zahlen steckt. Wichtig: der richtige Typ und eine klare Beschriftung.", `
+<h3>Welcher Diagrammtyp?</h3>
+<table class="info"><tr><th>Typ</th><th>Aussehen</th><th>Gut für …</th></tr>
+<tr><td><b>Säulen</b></td><td>senkrechte Säulen</td><td>Werte vergleichen (Umsatz pro Artikel)</td></tr>
+<tr><td><b>Balken</b></td><td>waagrechte Balken</td><td>Vergleich bei <b>langen Beschriftungen</b> oder vielen Kategorien</td></tr>
+<tr><td><b>Linie</b></td><td>verbundene Punkte</td><td>Entwicklung über die <b>Zeit</b> (Umsatz pro Tag)</td></tr>
+<tr><td><b>Kreis</b></td><td>Tortenstücke</td><td><b>Anteile eines Ganzen</b> – nur eine Datenreihe, wenige Teile</td></tr></table>
+<h3>Diagramm erstellen</h3>
+<ol class="steps">
+<li>Daten <b>mit Überschriften</b> markieren, z. B. <code>B3:B19</code>. Liegen die Spalten nicht nebeneinander: <kbd>Strg</kbd> halten und <code>E3:E19</code> dazumarkieren.</li>
+<li>Registerkarte <b>Einfügen</b> → Gruppe Diagramme → Typ wählen, z. B. <b>2D-Säule gruppiert</b>.</li>
+<li>Das Diagramm erscheint mitten in der Tabelle: an den Rand ziehen (verschieben) und an den Ecken größer ziehen.</li></ol>
+<h3>Einfache Einstellungen</h3>
+<table class="info"><tr><th>Was?</th><th>So geht's</th></tr>
+<tr><td>Diagrammtitel</td><td>In den Titel klicken und neuen Text tippen</td></tr>
+<tr><td>Elemente ein/aus</td><td>Schaltfläche <b>+</b> (Diagrammelemente) neben dem Diagramm: Achsentitel, Datenbeschriftungen, Gitternetzlinien, Legende</td></tr>
+<tr><td>Legende</td><td><b>+</b> → Legende → Rechts / Oben / Unten · bei nur einer Datenreihe löschen</td></tr>
+<tr><td>Farben und Stil</td><td>Schaltfläche <b>Pinsel</b> (Diagrammformatvorlagen) oder Registerkarte <b>Diagrammentwurf</b></td></tr>
+<tr><td>Typ ändern</td><td>Diagrammentwurf → <b>Diagrammtyp ändern</b> (z. B. Säulen → Balken)</td></tr>
+<tr><td>Auf eigenes Blatt</td><td>Diagrammentwurf → <b>Diagramm verschieben</b> → Neues Blatt</td></tr>
+<tr><td>Diagramm löschen</td><td>Rand des Diagramms anklicken → <kbd>Entf</kbd></td></tr></table>
+<h3>Diagramm-Werkstatt <span class="tag">ausprobieren</span></h3>
+<div class="demo"><div class="lab">
+<div class="panel">
+<h4>Daten</h4><select id="cData"></select>
+<h4>Diagrammtyp</h4><div class="ctrls" id="cType" style="margin:0"></div>
+<h4>Diagrammtitel</h4><label class="chk"><input type="checkbox" id="cTitleOn" checked> anzeigen</label><input type="text" id="cTitle">
+<h4>Elemente</h4>
+<label class="chk"><input type="checkbox" id="cAxis"> Achsentitel</label>
+<label class="chk"><input type="checkbox" id="cLabels"> Datenbeschriftungen</label>
+<label class="chk"><input type="checkbox" id="cGrid" checked> Gitternetzlinien</label>
+<h4>Legende</h4><select id="cLegend"><option value="none">keine</option><option value="right">rechts</option><option value="bottom" selected>unten</option><option value="top">oben</option></select>
+<h4>Farbe</h4><div class="ctrls" id="cColor" style="margin:0"></div>
+</div>
+<div><div class="chartbox"><svg id="chart" viewBox="0 0 720 440" role="img" aria-label="Diagramm"></svg></div>
+<div class="howto" id="howto"></div></div>
+</div></div>
+<div class="box merke"><div class="ic">💡</div><div><b class="t">Merke</b>Ein gutes Diagramm hat einen <b>aussagekräftigen Titel</b>, die passende Darstellung und nur so viele Elemente wie nötig. Änderst du die Zahlen in der Tabelle, passt sich das Diagramm automatisch an.</div></div>
+`, () => {
+  const DATA = [
+    { n: "Nettoumsatz pro Artikel", t: "Nettoumsatz pro Artikel", cats: ["Hoodie", "T-Shirt", "Kappe", "Rucksack", "Tasse", "Thermobecher"], ser: [{ n: "Netto", v: [1435.2, 1500, 633.6, 1035, 417.6, 604.8] }], unit: "€", x: "Artikel", y: "Euro", best: "col", tip: "Vergleich von Artikeln → <b>Säulen</b>. Eine Datenreihe → Legende weglassen." },
+    { n: "Preis und Aktionspreis", t: "Preis und Aktionspreis im Vergleich", cats: ["Hoodie", "T-Shirt", "Kappe", "Rucksack", "Tasse"], ser: [{ n: "Preis", v: [35.88, 15, 11.88, 41.4, 8.64] }, { n: "Aktionspreis", v: [26.91, 12, 10.1, 28.98, 7.78] }], unit: "€", x: "Artikel", y: "Euro", best: "col", tip: "Zwei Datenreihen → gruppierte Säulen <b>mit Legende</b>, sonst weiß niemand, welche Farbe was ist." },
+    { n: "Tagesumsatz einer Woche", t: "Umsatz pro Tag – erste Woche", cats: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], ser: [{ n: "Tagesumsatz", v: [853.1, 830.4, 949.6, 1021.1, 1304.8, 1776.8, 1680.4] }], unit: "€", x: "Wochentag", y: "Euro", best: "line", tip: "Entwicklung über die Zeit → <b>Linie</b>." },
+    { n: "Umsatz nach Kategorie (Anteile)", t: "Anteil am Umsatz nach Kategorie", cats: ["Kleidung", "Taschen", "Geschirr", "Kleinartikel"], ser: [{ n: "Netto", v: [5129.6, 1579, 1022.4, 2641.6] }], unit: "€", x: "Kategorie", y: "Euro", best: "pie", tip: "Teile eines Ganzen, wenige Stücke → <b>Kreis</b> mit Datenbeschriftung in %." }];
+  const TYPES = [["col", "Säulen"], ["bar", "Balken"], ["line", "Linie"], ["pie", "Kreis"]];
+  const COLORS = { "Grün": ["#1d7a4e", "#f5b301", "#7fd6a6", "#2f6fde", "#e5484d"], "Blau": ["#2f6fde", "#f5a623", "#8db4f2", "#1d7a4e", "#e5484d"], "Orange": ["#e8832a", "#2f6fde", "#f7c08a", "#1d7a4e", "#e5484d"], "Bunt": ["#2f6fde", "#e5484d", "#f5b301", "#21a366", "#8e5bd1"] };
+  const st = { d: 0, type: "col", color: "Grün" };
+  const HOW = {
+    data: "Daten mit Überschriften markieren (getrennte Spalten mit <kbd>Strg</kbd>) → <b>Einfügen</b> → Diagramm.",
+    col: "Einfügen → Säulen- oder Balkendiagramm → <b>2D-Säule gruppiert</b>. Typ ändern: Diagrammentwurf → Diagrammtyp ändern.",
+    bar: "Einfügen → Säulen- oder Balkendiagramm → <b>2D-Balken gruppiert</b>. Balken sind praktisch bei langen Beschriftungen.",
+    line: "Einfügen → Linien- oder Flächendiagramm → <b>Linie mit Datenpunkten</b>.",
+    pie: "Einfügen → Kreis- oder Ringdiagramm → <b>2D-Kreis</b>. Nur die erste Datenreihe wird gezeigt.",
+    title: "In den Diagrammtitel klicken, Text markieren und neu tippen.",
+    axis: "Schaltfläche <b>+</b> (Diagrammelemente) → <b>Achsentitel</b> anhaken, dann die Achsentitel anklicken und beschriften.",
+    labels: "Schaltfläche <b>+</b> → <b>Datenbeschriftungen</b>. Beim Kreis: Datenbeschriftungen → Weitere Optionen → Prozentsatz.",
+    grid: "Schaltfläche <b>+</b> → <b>Gitternetzlinien</b> an- oder abhaken.",
+    legend: "Schaltfläche <b>+</b> → <b>Legende</b> → Pfeil → Rechts / Oben / Unten. Bei nur einer Datenreihe kann sie weg (anklicken, <kbd>Entf</kbd>).",
+    color: "Schaltfläche <b>Pinsel</b> (Diagrammformatvorlagen) → <b>Farbe</b>, oder Diagrammentwurf → Farben ändern." };
+  let last = "data";
+  const sel = $("#cData"); DATA.forEach((d, i) => sel.add(new Option(d.n, i)));
+  TYPES.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = n; b.dataset.k = k; b.onclick = () => { st.type = k; last = k; draw(); }; $("#cType").appendChild(b); });
+  Object.keys(COLORS).forEach(c => { const b = document.createElement("button"); b.className = "chip"; b.textContent = c; b.onclick = () => { st.color = c; last = "color"; draw(); }; $("#cColor").appendChild(b); });
+  sel.onchange = () => { st.d = +sel.value; const d = DATA[st.d]; st.type = d.best; $("#cTitle").value = d.t; $("#cLegend").value = d.ser.length > 1 || d.best === "pie" ? "bottom" : "none"; $("#cLabels").checked = d.best === "pie"; last = "data"; draw(); };
+  $("#cTitle").oninput = () => { last = "title"; draw(); }; $("#cTitleOn").onchange = () => { last = "title"; draw(); };
+  $("#cAxis").onchange = () => { last = "axis"; draw(); }; $("#cLabels").onchange = () => { last = "labels"; draw(); };
+  $("#cGrid").onchange = () => { last = "grid"; draw(); }; $("#cLegend").onchange = () => { last = "legend"; draw(); };
+
+  const svgEl = (tag, a, txt) => { let s = `<${tag}`; for (const k in a) s += ` ${k}="${a[k]}"`; return s + (txt !== undefined ? `>${esc(txt)}</${tag}>` : "/>"); };
+  function nice(max) { const p = Math.pow(10, Math.floor(Math.log10(max))), f = max / p; const step = (f <= 2 ? .25 : f <= 5 ? .5 : 1) * p; return { step, top: Math.ceil(max / step) * step }; }
+  function fmtV(v, d) { return v >= 100 ? num(Math.round(v)) + " €" : num(v, 2) + " €"; }
+
+  function draw() {
+    const d = DATA[st.d], W = 720, H = 440, pal = COLORS[st.color];
+    const titleOn = $("#cTitleOn").checked, title = $("#cTitle").value, axis = $("#cAxis").checked, labels = $("#cLabels").checked, gridOn = $("#cGrid").checked, leg = $("#cLegend").value;
+    let s = svgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#ffffff" });
+    let top = 18, bottom = H - 16, left = 16, right = W - 16;
+    if (titleOn && title) { s += svgEl("text", { x: W / 2, y: 40, "text-anchor": "middle", "font-size": 22, "font-weight": 700, fill: "#16261e" }, title); top = 62; }
+    const series = st.type === "pie" ? [d.ser[0]] : d.ser;
+    // Legende
+    if (leg !== "none") {
+      const items = st.type === "pie" ? d.cats.map((c, i) => [c, pal[i % pal.length]]) : series.map((x, i) => [x.n, pal[i]]);
+      const widths = items.map(it => 30 + it[0].length * 8.2);
+      if (leg === "right") {
+        const lw = Math.max(...widths); let y = (top + bottom) / 2 - items.length * 13;
+        items.forEach(it => { s += svgEl("rect", { x: W - lw - 10, y: y - 10, width: 14, height: 14, rx: 3, fill: it[1] }) + svgEl("text", { x: W - lw + 10, y: y + 2, "font-size": 14, fill: "#333" }, it[0]); y += 26; });
+        right = W - lw - 24;
+      } else {
+        const total = widths.reduce((a, b) => a + b, 0) + (items.length - 1) * 14; let x = (W - total) / 2;
+        const y = leg === "top" ? top + 8 : H - 18;
+        items.forEach((it, i) => { s += svgEl("rect", { x, y: y - 11, width: 14, height: 14, rx: 3, fill: it[1] }) + svgEl("text", { x: x + 20, y: y + 1, "font-size": 14, fill: "#333" }, it[0]); x += widths[i] + 14; });
+        if (leg === "top") top += 30; else bottom -= 30;
+      }
+    }
+    if (st.type === "pie") {
+      const vals = series[0].v, sum = vals.reduce((a, b) => a + b, 0), cx = (left + right) / 2, cy = (top + bottom) / 2, R = Math.min(right - left, bottom - top) / 2 - 24;
+      let a0 = -Math.PI / 2;
+      vals.forEach((v, i) => {
+        const a1 = a0 + v / sum * 2 * Math.PI, large = a1 - a0 > Math.PI ? 1 : 0;
+        const p = `M${cx},${cy} L${cx + R * Math.cos(a0)},${cy + R * Math.sin(a0)} A${R},${R} 0 ${large} 1 ${cx + R * Math.cos(a1)},${cy + R * Math.sin(a1)} Z`;
+        s += svgEl("path", { d: p, fill: pal[i % pal.length], stroke: "#fff", "stroke-width": 2 });
+        if (labels) { const am = (a0 + a1) / 2, col = pal[i % pal.length], lum = (parseInt(col.slice(1, 3), 16) * 299 + parseInt(col.slice(3, 5), 16) * 587 + parseInt(col.slice(5, 7), 16) * 114) / 1000;
+          s += svgEl("text", { x: cx + R * .62 * Math.cos(am), y: cy + R * .62 * Math.sin(am) + 5, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: lum > 150 ? "#16261e" : "#fff" }, num(v / sum * 100, 1) + " %"); }
+        a0 = a1;
+      });
+      if (d.ser.length > 1) s += svgEl("text", { x: W / 2, y: bottom - 2, "text-anchor": "middle", "font-size": 13, fill: "#d9363e" }, "Kreis: nur die erste Datenreihe wird dargestellt!");
+    } else {
+      const horiz = st.type === "bar";
+      const maxV = Math.max(...series.flatMap(x => x.v)), sc = nice(maxV * (labels ? 1.12 : 1.0));
+      // Platz für Achsen
+      const valLabW = 70, catLabW = horiz ? 96 : 0;
+      if (axis) { if (horiz) bottom -= 26; else left += 26; }
+      if (axis) { if (horiz) left += 0; else bottom -= 26; }
+      let x0 = left + (horiz ? catLabW : valLabW), x1 = right - 10, y0 = top + 6, y1 = bottom - (horiz ? 26 : 30);
+      if (axis && horiz) { x0 += 24; }
+      // Gitter + Werteachse
+      for (let v = 0; v <= sc.top + 1e-9; v += sc.step) {
+        if (horiz) { const x = x0 + (x1 - x0) * v / sc.top;
+          if (gridOn) s += svgEl("line", { x1: x, y1: y0, x2: x, y2: y1, stroke: "#e3e8e5" });
+          s += svgEl("text", { x, y: y1 + 18, "text-anchor": "middle", "font-size": 12, fill: "#666" }, num(v) + " €");
+        } else { const y = y1 - (y1 - y0) * v / sc.top;
+          if (gridOn) s += svgEl("line", { x1: x0, y1: y, x2: x1, y2: y, stroke: "#e3e8e5" });
+          s += svgEl("text", { x: x0 - 8, y: y + 4, "text-anchor": "end", "font-size": 12, fill: "#666" }, num(v) + " €"); }
+      }
+      s += svgEl("line", horiz ? { x1: x0, y1: y0, x2: x0, y2: y1, stroke: "#888" } : { x1: x0, y1: y1, x2: x1, y2: y1, stroke: "#888" });
+      const n = d.cats.length, band = (horiz ? (y1 - y0) : (x1 - x0)) / n;
+      if (st.type === "line") {
+        series.forEach((ser, si) => {
+          const pts = ser.v.map((v, i) => [x0 + band * (i + .5), y1 - (y1 - y0) * v / sc.top]);
+          s += svgEl("polyline", { points: pts.map(p => p.join(",")).join(" "), fill: "none", stroke: pal[si], "stroke-width": 3.5, "stroke-linejoin": "round" });
+          pts.forEach((p, i) => { s += svgEl("circle", { cx: p[0], cy: p[1], r: 5.5, fill: "#fff", stroke: pal[si], "stroke-width": 3 });
+            if (labels) s += svgEl("text", { x: p[0], y: p[1] - 12, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#333" }, fmtV(ser.v[i])); });
+        });
+      } else {
+        const inner = band * .72, bw = inner / series.length;
+        series.forEach((ser, si) => ser.v.forEach((v, i) => {
+          const len = (horiz ? (x1 - x0) : (y1 - y0)) * v / sc.top, off = band * i + (band - inner) / 2 + bw * si;
+          if (horiz) { const y = y0 + off; s += svgEl("rect", { x: x0, y: y + 1, width: len, height: bw - 2, fill: pal[si], rx: 2 });
+            if (labels) s += svgEl("text", { x: x0 + len + 5, y: y + bw / 2 + 4, "font-size": 12, "font-weight": 700, fill: "#333" }, fmtV(v));
+          } else { const x = x0 + off; s += svgEl("rect", { x: x + 1, y: y1 - len, width: bw - 2, height: len, fill: pal[si], rx: 2 });
+            if (labels) s += svgEl("text", { x: x + bw / 2, y: y1 - len - 6, "text-anchor": "middle", "font-size": series.length > 1 ? 10.5 : 12, "font-weight": 700, fill: "#333" }, fmtV(v)); }
+        }));
+      }
+      d.cats.forEach((c, i) => {
+        if (horiz) s += svgEl("text", { x: x0 - 8, y: y0 + band * (i + .5) + 4, "text-anchor": "end", "font-size": 13, fill: "#333" }, c);
+        else s += svgEl("text", { x: x0 + band * (i + .5), y: y1 + 18, "text-anchor": "middle", "font-size": 13, fill: "#333" }, c);
+      });
+      if (axis) {
+        const catT = d.x, valT = d.y;
+        if (horiz) { s += svgEl("text", { x: (x0 + x1) / 2, y: y1 + 42, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#444" }, valT);
+          s += svgEl("text", { x: left + 12, y: (y0 + y1) / 2, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#444", transform: `rotate(-90 ${left + 12} ${(y0 + y1) / 2})` }, catT);
+        } else { s += svgEl("text", { x: (x0 + x1) / 2, y: y1 + 44, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#444" }, catT);
+          s += svgEl("text", { x: left - 6, y: (y0 + y1) / 2, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#444", transform: `rotate(-90 ${left - 6} ${(y0 + y1) / 2})` }, valT); }
+      }
+    }
+    $("#chart").innerHTML = s;
+    $$("#cType .chip").forEach(b => b.classList.toggle("on", b.dataset.k === st.type));
+    $$("#cColor .chip").forEach(b => b.classList.toggle("on", b.textContent === st.color));
+    const fit = st.type === d.best ? "✅ Passender Typ für diese Daten." : (st.type === "pie" && d.ser.length > 1) ? "⚠️ Für zwei Datenreihen ist ein Kreis ungeeignet." : (st.type === "line" && d.best !== "line") ? "⚠️ Eine Linie suggeriert eine zeitliche Entwicklung – hier sind es aber getrennte Artikel." : "";
+    $("#howto").innerHTML = `<b>So geht's in Excel:</b> ${HOW[last] || HOW.data}<br><b>Tipp zu den Daten:</b> ${d.tip} ${fit}`;
+  }
+  sel.value = 0; sel.onchange();
+});
+
+/* 13 --------------------------------------------------------- */
+ch("🖨️", "Kopf- und Fußzeile", "Für den Ausdruck: Name, Datum und Seitenzahl stehen auf jeder Seite – automatisch.", `
+<h3>Erklärung</h3>
+<ol class="steps">
+<li>Registerkarte <b>Einfügen</b> → <b>Kopf- und Fußzeile</b>. Excel wechselt in die Ansicht <b>Seitenlayout</b>.</li>
+<li>Oben gibt es drei Bereiche: <b>links, Mitte, rechts</b>. In einen Bereich klicken und tippen – z. B. deinen Namen links.</li>
+<li>Für die Fußzeile nach unten scrollen. Auf der Registerkarte <b>Kopf- und Fußzeile</b> gibt es fertige Elemente: <b>Seitenzahl</b>, <b>Anzahl der Seiten</b>, <b>Aktuelles Datum</b>, <b>Dateiname</b>, <b>Blattname</b>.</li>
+<li>Zurück zur normalen Ansicht: Ansicht → <b>Normal</b> (oder unten rechts in der Statusleiste).</li></ol>
+<div class="demo"><div class="demo-t">So sieht eine Seite in der Seitenlayout-Ansicht aus</div>
+<div style="max-width:560px;border:1px solid #ccd;box-shadow:0 6px 18px rgba(0,0,0,.1);background:#fff;padding:18px 22px;font-size:14px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;border:1px dashed #9ab;padding:6px 8px;color:#345"><span>Lena Huber</span><span style="text-align:center"></span><span style="text-align:right">2. Klasse HLW</span></div>
+<div style="height:120px;margin:12px 0;background:repeating-linear-gradient(#fff 0 22px,#eef1ef 22px 23px)"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;border:1px dashed #9ab;padding:6px 8px;color:#345"><span>Merch-Shop.xlsx</span><span style="text-align:center">13.11.2026</span><span style="text-align:right">Seite 1 von 2</span></div></div></div>
+<div class="box tipp"><div class="ic">🔎</div><div><b class="t">Kontrolle</b>Die Kopf- und Fußzeile siehst du nur in der Ansicht Seitenlayout und in der Druckvorschau (<kbd>Strg</kbd> + <kbd>P</kbd>) – nicht in der normalen Ansicht.</div></div>
+`, () => {});
+
+/* ==========================================================
+   Lernen: Navigation
+   ========================================================== */
+let curCh = 0, done = new Set(store.get("xl_done", []));
+function renderTOC() {
+  $("#toc").innerHTML = ""; $("#tocsel").innerHTML = "";
+  CH.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = (i === curCh ? "on " : "") + (done.has(i) ? "done" : "");
+    b.innerHTML = `<span class="num">${done.has(i) ? "✓" : i + 1}</span>${c.title}`;
+    b.onclick = () => openCh(i); $("#toc").appendChild(b);
+    $("#tocsel").add(new Option(`${i + 1}. ${c.title}${done.has(i) ? " ✓" : ""}`, i));
+  });
+  $("#tocsel").value = curCh;
+  $("#progtxt").textContent = `${done.size} von ${CH.length} Kapiteln erledigt`;
+  $("#progbar").style.width = (done.size / CH.length * 100) + "%";
+}
+$("#tocsel").onchange = e => openCh(+e.target.value);
+function openCh(i) {
+  curCh = i; const c = CH[i];
+  $("#chapter").innerHTML = `<article class="chap">
+    <div class="chap-head"><div class="big">${c.icon}</div><div class="eyebrow">Kapitel ${i + 1} von ${CH.length}</div><h2>${c.title}</h2><p>${c.lead}</p></div>
+    <div class="chap-body">${c.html}</div>
+    <div class="chap-foot">
+      <button class="btn ghost" id="prevCh" ${i === 0 ? "disabled" : ""}>← Zurück</button>
+      <button class="btn ghost" id="cardsCh">🃏 Karteikarten zu diesem Kapitel</button>
+      <span class="spacer"></span>
+      <button class="btn pri" id="nextCh">${i < CH.length - 1 ? "Verstanden – weiter →" : "Verstanden – zu den Karteikarten →"}</button>
+    </div></article>`;
+  try { c.mount(); } catch (e) { console.error(e); }
+  $("#prevCh").onclick = () => openCh(i - 1);
+  $("#cardsCh").onclick = () => { fcFilter = String(i); $("#fcTopic").value = String(i); fcStart(); showView("cards"); };
+  $("#nextCh").onclick = () => { done.add(i); store.set("xl_done", [...done]); if (i < CH.length - 1) openCh(i + 1); else { renderTOC(); showView("cards"); } };
+  renderTOC();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ==========================================================
+   KARTEIKARTEN (t = Kapitelindex)
+   ========================================================== */
+const CARDS = [
+ [0, "Wie heißt eine Excel-Datei?", "<b>Arbeitsmappe</b> (.xlsx). Sie enthält ein oder mehrere Tabellenblätter."],
+ [0, "Was zeigt das Namenfeld?", "Die <b>Adresse der aktiven Zelle</b>, z. B. C3."],
+ [0, "Was zeigt die Bearbeitungsleiste?", "Den <b>echten Inhalt</b> der aktiven Zelle – bei Formeln die Formel."],
+ [0, "Was zeigt die Statusleiste, wenn du Zahlen markierst?", "<b>Summe, Mittelwert und Anzahl</b> der markierten Zahlen."],
+ [1, "Wie benennst du ein Tabellenblatt um?", "<b>Doppelklick</b> auf das Blattregister (oder Rechtsklick → Umbenennen)."],
+ [1, "Kann man das Löschen eines Blatts rückgängig machen?", "<b>Nein!</b> Strg + Z funktioniert dabei nicht – vorher speichern."],
+ [1, "Wie färbst du ein Blattregister?", "Rechtsklick auf das Register → <b>Registerfarbe</b>."],
+ [1, "Wie kopierst du ein Tabellenblatt?", "Register mit gedrückter <b>Strg</b>-Taste ziehen."],
+ [2, "Woraus besteht eine Zelladresse?", "<b>Spaltenbuchstabe + Zeilennummer</b>, z. B. D7."],
+ [2, "Was bedeutet B2:C4?", "Den Bereich <b>von B2 bis C4</b> – 2 Spalten × 3 Zeilen = 6 Zellen."],
+ [2, "Wie markierst du getrennte Bereiche?", "Ersten Bereich markieren, <b>Strg</b> halten, weitere markieren."],
+ [2, "Wie springst du schnell zu A1?", "<b>Strg + Pos1</b>"],
+ [3, "Wo steht Text, wo eine Zahl?", "Text <b>links</b>, Zahlen (auch Datum) <b>rechts</b>."],
+ [3, "Wie änderst du eine Zelle, ohne alles neu zu tippen?", "Taste <b>F2</b> (oder Doppelklick in die Zelle)."],
+ [3, "Ist „3,5 kg“ eine Zahl?", "<b>Nein</b>, Text. Damit kann Excel nicht rechnen."],
+ [3, "Wie machst du einen Zeilenumbruch in einer Zelle?", "<b>Alt + Enter</b>"],
+ [4, "In A1 steht 1, in A2 steht 2. Beide markieren und ziehen?", "<b>3, 4, 5 …</b> – Excel setzt das Muster fort."],
+ [4, "Was passiert, wenn du nur die Zahl 1 ziehst?", "Sie wird <b>kopiert</b> (1, 1, 1). Mit <b>Strg</b> beim Ziehen: 1, 2, 3."],
+ [4, "Was entsteht, wenn du „Montag“ ziehst?", "<b>Dienstag, Mittwoch …</b> – Excel kennt Wochentage und Monate."],
+ [5, "Woran erkennst du eine Notiz?", "Am <b>roten Dreieck</b> rechts oben in der Zelle."],
+ [5, "Wie fügst du eine Notiz ein?", "Rechtsklick → <b>Neue Notiz</b> (oder Umschalt + F2)."],
+ [6, "Was bedeutet „####“ in einer Zelle?", "Die <b>Spalte ist zu schmal</b>. Doppelklick auf den Spaltenrand."],
+ [6, "Wie heißt der Befehl für eine Überschrift über mehrere Spalten?", "<b>Verbinden und zentrieren</b>"],
+ [6, "Unterschied: Alle Rahmenlinien – Dicke Rahmenlinie außen?", "Alle Rahmenlinien: dünne Linien um <b>jede</b> Zelle. Dicke außen: <b>eine</b> dicke Linie um den ganzen Bereich."],
+ [6, "Was ist eine Schattierung?", "Die <b>Füllfarbe</b> einer Zelle (Farbeimer), z. B. für Kopf- und Summenzeile."],
+ [6, "Die drei Gestaltungsregeln?", "Höchstens <b>zwei Farben</b> · <b>Kopfzeile</b> hervorheben · Zahlen <b>einheitlich</b> formatieren."],
+ [7, "Welche Tasten öffnen „Zellen formatieren“?", "<b>Strg + 1</b>"],
+ [7, "0,2 im Prozentformat zeigt …?", "<b>20 %</b>"],
+ [7, "Du tippst 20 und klickst %. Ergebnis?", "<b>2000 %</b> – Prozent rechnet × 100."],
+ [7, "Ändert ein Zahlenformat den Wert?", "<b>Nein</b> – nur die Anzeige. Der Wert steht in der Bearbeitungsleiste."],
+ [8, "Wo findest du eigene Formate?", "Strg + 1 → Kategorie <b>Benutzerdefiniert</b> → Feld Typ."],
+ [8, "Code für „48 Stk.“?", "<code>0 \"Stk.\"</code>"],
+ [8, "Code für „Dienstag, 03.11.2026“?", "<code>TTTT, TT.MM.JJJJ</code>"],
+ [8, "Wie schreibt man Text in einen Formatcode?", "In <b>Anführungszeichen</b>: <code>\"kg\"</code>"],
+ [9, "Womit beginnt jede Formel?", "Mit einem <b>Gleichheitszeichen =</b>"],
+ [9, "Was ist ein absoluter Bezug?", "Ein Bezug mit <b>$</b>, z. B. <code>$C$22</code> – er bleibt beim Ausfüllen fest."],
+ [9, "Mit welcher Taste setzt du die $-Zeichen?", "<b>F4</b>"],
+ [9, "Wie rechnest du den Bruttopreis in Einzelschritten?", "1. USt = Netto × USt-Satz · 2. <b>Brutto = Netto + USt</b>"],
+ [9, "Wie berechnest du den Anteil am Umsatz?", "Teil ÷ Gesamt: <code>=E4/$E$20</code>, dann Prozentformat."],
+ [10, "Welche Funktion liefert den Durchschnitt?", "<code>MITTELWERT</code>"],
+ [10, "Was zählt ANZAHL?", "Zellen, die eine <b>Zahl</b> enthalten (ANZAHL2 zählt alle ausgefüllten)."],
+ [10, "Größter und kleinster Wert?", "<code>MAX</code> und <code>MIN</code>"],
+ [10, "Warum Summenzeile nicht mitmarkieren?", "Sie würde wie ein weiterer Wert zählen – <b>MITTELWERT und MAX wären falsch</b>."],
+ [11, "Säulen oder Balken?", "Säulen = <b>senkrecht</b>, Balken = <b>waagrecht</b> (gut bei langen Beschriftungen)."],
+ [11, "Wofür passt ein Liniendiagramm?", "Für eine <b>Entwicklung über die Zeit</b>."],
+ [11, "Wann ein Kreisdiagramm?", "Für <b>Anteile eines Ganzen</b>: eine Datenreihe, wenige Teile."],
+ [11, "Wie blendest du Achsentitel oder Datenbeschriftungen ein?", "Schaltfläche <b>+</b> (Diagrammelemente) neben dem Diagramm."],
+ [11, "Wann brauchst du eine Legende?", "Bei <b>mehreren Datenreihen</b> – bei nur einer kann sie weg."],
+ [11, "Wie kommt ein Diagramm auf ein eigenes Blatt?", "Diagrammentwurf → <b>Diagramm verschieben</b> → Neues Blatt."],
+ [12, "Wie fügst du eine Kopf- und Fußzeile ein?", "Einfügen → <b>Kopf- und Fußzeile</b> (Ansicht Seitenlayout)."],
+ [12, "Wo siehst du die Kopf- und Fußzeile?", "In der Ansicht <b>Seitenlayout</b> und in der <b>Druckvorschau</b>."]
+];
+let fcFilter = "all", deck = [], fcIdx = 0, known = 0;
+const fcSel = $("#fcTopic");
+fcSel.add(new Option(`Alle Kapitel (${CARDS.length} Karten)`, "all"));
+CH.forEach((c, i) => fcSel.add(new Option(`${i + 1}. ${c.title} (${CARDS.filter(k => k[0] === i).length})`, String(i))));
+fcSel.onchange = () => { fcFilter = fcSel.value; fcStart(); };
+$("#fcShuffle").onclick = () => { deck = shuffle(deck); fcIdx = 0; fcDraw(); };
+function fcStart() { deck = CARDS.filter(k => fcFilter === "all" || k[0] === +fcFilter); fcIdx = 0; known = 0; fcDraw(); }
+function fcDraw() {
+  const total = known + deck.length;
+  $("#fcStats").textContent = `${known} von ${total} gewusst`;
+  $("#fcBar").style.width = (total ? known / total * 100 : 0) + "%";
+  if (!deck.length) {
+    $("#fcArea").innerHTML = `<div class="fc-done"><div class="e">🏆</div><h2>Alle Karten gewusst!</h2><p>Super – jetzt bist du bereit für das Quiz.</p>
+      <div class="fc-btns"><button class="btn ghost" id="fcAgain">↺ Nochmal von vorne</button><button class="btn gold" id="fcQuiz">Zum Quiz →</button></div></div>`;
+    $("#fcAgain").onclick = fcStart; $("#fcQuiz").onclick = () => showView("quiz"); return;
+  }
+  const k = deck[fcIdx];
+  $("#fcArea").innerHTML = `
+    <div class="card3d" id="fc" tabindex="0" aria-label="Karteikarte, zum Umdrehen klicken"><div class="inner">
+      <div class="face front"><div class="tp">${CH[k[0]].icon} ${CH[k[0]].title}</div><div class="q">${k[1]}</div><div class="hint">Klicken oder Leertaste zum Umdrehen · Karte ${fcIdx + 1} von ${deck.length}</div></div>
+      <div class="face back"><div class="tp">Antwort</div><div class="a">${k[2]}</div><div class="hint">Gewusst? Dann ✓ – sonst kommt die Karte wieder.</div></div>
+    </div></div>
+    <div class="fc-btns">
+      <button class="btn ghost" id="fcPrev">←</button>
+      <button class="btn again" id="fcNo">↺ Nochmal</button>
+      <button class="btn know" id="fcYes">✓ Gewusst</button>
+      <button class="btn ghost" id="fcNext">→</button>
+    </div>`;
+  const card = $("#fc");
+  card.onclick = () => card.classList.toggle("flip");
+  card.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); card.classList.toggle("flip"); } };
+  $("#fcPrev").onclick = () => { fcIdx = (fcIdx - 1 + deck.length) % deck.length; fcDraw(); };
+  $("#fcNext").onclick = () => { fcIdx = (fcIdx + 1) % deck.length; fcDraw(); };
+  $("#fcYes").onclick = () => { deck.splice(fcIdx, 1); known++; if (fcIdx >= deck.length) fcIdx = 0; fcDraw(); };
+  $("#fcNo").onclick = () => { const c = deck.splice(fcIdx, 1)[0]; deck.push(c); if (fcIdx >= deck.length) fcIdx = 0; fcDraw(); };
+}
+document.addEventListener("keydown", e => {
+  if (!$("#v-cards").classList.contains("on") || !$("#fc") || e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowRight") $("#fcNext").click(); if (e.key === "ArrowLeft") $("#fcPrev").click();
+});
+
+/* ==========================================================
+   QUIZ – 30 Fragen. a = richtiger Index (oder Liste), bei input: Liste gültiger Antworten
+   ========================================================== */
+const QUIZ = [
+ { t: 0, k: "tf", q: "Eine Excel-Datei nennt man Arbeitsmappe.", o: ["Wahr", "Falsch"], a: 0, e: "Die Datei ist die Arbeitsmappe, darin liegen die Tabellenblätter." },
+ { t: 0, k: "sc", q: "Wie heißt das Feld links oben, das die Adresse der aktiven Zelle zeigt?", o: ["Namenfeld", "Bearbeitungsleiste", "Statusleiste", "Menüband"], a: 0, e: "Im Namenfeld steht z. B. C3." },
+ { t: 1, k: "tf", q: "Das Löschen eines Tabellenblatts kann man mit Strg + Z rückgängig machen.", o: ["Wahr", "Falsch"], a: 1, e: "Ein gelöschtes Blatt ist weg – vorher speichern!" },
+ { t: 1, k: "mc", q: "Wie kannst du ein Tabellenblatt umbenennen? (mehrere richtig)", o: ["Doppelklick auf das Blattregister", "Rechtsklick auf das Register → Umbenennen", "Doppelklick in die Zelle A1", "Strg + N"], a: [0, 1], e: "Strg + N öffnet eine neue Arbeitsmappe." },
+ { t: 2, k: "in", q: "Welche Adresse hat die Zelle in Spalte F und Zeile 12?", a: ["F12"], e: "Zuerst die Spalte (Buchstabe), dann die Zeile (Zahl)." },
+ { t: 2, k: "sc", q: "Wie viele Zellen umfasst der Bereich B2:C4?", o: ["6", "4", "5", "8"], a: 0, e: "2 Spalten × 3 Zeilen = 6 Zellen." },
+ { t: 2, k: "sc", q: "Welche Taste hältst du gedrückt, um mehrere getrennte Bereiche zu markieren?", o: ["Strg", "Umschalt", "Alt", "Tab"], a: 0, e: "Mit Strg fügst du weitere Bereiche hinzu." },
+ { t: 3, k: "mc", q: "Welche Eingaben erkennt Excel als Zahl? (mehrere richtig)", o: ["03.11.2026", "29,90", "20 %", "3,5 kg", "1100 Wien"], a: [0, 1, 2], e: "Zahl, Datum und Prozent stehen rechts. Sobald Buchstaben dabei sind, ist es Text." },
+ { t: 3, k: "sc", q: "Mit welcher Taste bearbeitest du eine Zelle, ohne alles neu zu tippen?", o: ["F2", "F4", "Entf", "Esc"], a: 0, e: "F2 öffnet die Zelle zum Bearbeiten." },
+ { t: 4, k: "sc", q: "In A1 steht 5, in A2 steht 10. Du markierst beide und ziehst mit dem Ausfüllkreuz nach unten. Was steht in A3?", o: ["15", "10", "5", "20"], a: 0, e: "Excel erkennt das Muster +5." },
+ { t: 4, k: "tf", q: "Ziehst du eine einzelne Zahl ohne Strg-Taste nach unten, wird sie kopiert.", o: ["Wahr", "Falsch"], a: 0, e: "1, 1, 1 … – mit Strg entsteht 1, 2, 3 …" },
+ { t: 5, k: "sc", q: "Woran erkennst du, dass eine Zelle eine Notiz enthält?", o: ["Rotes Dreieck rechts oben", "Grüner Rahmen", "Fette Schrift", "Zeichen ####"], a: 0, e: "Fährst du mit der Maus darüber, erscheint die Notiz." },
+ { t: 6, k: "sc", q: "In einer Zelle steht „####“. Was bedeutet das?", o: ["Die Spalte ist zu schmal.", "Es gibt einen Rechenfehler.", "Die Zelle ist gesperrt.", "Die Datei ist beschädigt."], a: 0, e: "Spalte verbreitern – Doppelklick auf den rechten Spaltenrand." },
+ { t: 6, k: "sc", q: "Welcher Befehl zieht nur um den ganzen markierten Bereich eine dicke Linie?", o: ["Dicke Rahmenlinie außen", "Alle Rahmenlinien", "Rahmenlinie unten", "Kein Rahmen"], a: 0, e: "„Alle Rahmenlinien“ setzt dünne Linien um jede Zelle." },
+ { t: 6, k: "sc", q: "Wie heißt die Füllfarbe einer Zelle (Farbeimer) noch?", o: ["Schattierung", "Textumbruch", "Rahmen", "Formatvorlage"], a: 0, e: "Kopf- und Summenzeile bekommen oft eine Schattierung." },
+ { t: 6, k: "tf", q: "Für eine Überschrift über mehrere Spalten verwendest du „Verbinden und zentrieren“.", o: ["Wahr", "Falsch"], a: 0, e: "Aber nur für Überschriften, nicht mitten in Datentabellen." },
+ { t: 7, k: "sc", q: "Du tippst 20 in eine Zelle und klickst danach auf %. Was erscheint?", o: ["2000 %", "20 %", "0,2 %", "200 %"], a: 0, e: "Prozent rechnet × 100. Richtig: 0,2 eingeben oder gleich 20 % tippen." },
+ { t: 7, k: "tf", q: "Ein Zahlenformat ändert nur die Anzeige, nicht den Wert in der Zelle.", o: ["Wahr", "Falsch"], a: 0, e: "Der echte Wert steht in der Bearbeitungsleiste." },
+ { t: 7, k: "sc", q: "Mit welcher Tastenkombination öffnest du „Zellen formatieren“?", o: ["Strg + 1", "Strg + F", "Strg + P", "Alt + F4"], a: 0, e: "Alternativ: Rechtsklick → Zellen formatieren." },
+ { t: 8, k: "sc", q: "Welcher Code zeigt die Zahl 48 als „48 Stk.“ an?", o: ["0 \"Stk.\"", "0 Stk.", "\"0\" Stk.", "[Stk.] 0"], a: 0, e: "Text kommt im Formatcode in Anführungszeichen." },
+ { t: 8, k: "tf", q: "In einer Zelle mit dem Format 0 \"kg\" steht 2600. Excel kann mit dieser Zahl weiterrechnen.", o: ["Wahr", "Falsch"], a: 0, e: "„kg“ gehört nur zum Format – in der Zelle steht 2600." },
+ { t: 9, k: "sc", q: "Der USt-Satz steht in C22. Welche Formel in F4 kannst du richtig nach unten ausfüllen?", o: ["=E4*$C$22", "=E4*C22", "=$E$4*C22", "=E4+C22"], a: 0, e: "Der USt-Satz muss absolut sein, Netto (E4) relativ." },
+ { t: 9, k: "sc", q: "In F4 steht =E4*$C$22. Du füllst nach unten aus. Was steht in F10?", o: ["=E10*$C$22", "=E10*$C$28", "=E4*$C$22", "=E10*C28"], a: 0, e: "E4 passt sich an (relativ), $C$22 bleibt fest (absolut)." },
+ { t: 9, k: "sc", q: "Ein Artikel kostet 80 € netto, die USt beträgt 20 %. Wie hoch ist der Bruttopreis?", o: ["96 €", "100 €", "16 €", "64 €"], a: 0, e: "USt = 80 € × 20 % = 16 €, Brutto = 80 € + 16 € = 96 €." },
+ { t: 9, k: "sc", q: "Eine Jacke kostet 60 €, Rabatt 25 %. Wie hoch ist der Aktionspreis?", o: ["45 €", "15 €", "35 €", "75 €"], a: 0, e: "Rabattbetrag = 60 € × 25 % = 15 €, Aktionspreis = 60 € − 15 € = 45 €." },
+ { t: 9, k: "sc", q: "Mit welcher Taste setzt du beim Eingeben der Formel die Dollarzeichen ($)?", o: ["F4", "F2", "F12", "Strg"], a: 0, e: "F4 macht aus C22 den absoluten Bezug $C$22." },
+ { t: 10, k: "in", q: "Schreibe die Formel, die den Durchschnitt der Zellen E4 bis E19 berechnet.", a: ["=MITTELWERT(E4:E19)"], e: "MITTELWERT mit dem Bereich E4:E19 – der Doppelpunkt heißt „bis“." },
+ { t: 10, k: "sc", q: "Welche Funktion liefert den kleinsten Wert eines Bereichs?", o: ["MIN", "MAX", "ANZAHL", "MITTELWERT"], a: 0, e: "MIN = Minimum, MAX = Maximum." },
+ { t: 11, k: "sc", q: "Du willst den Tagesumsatz einer Woche als Entwicklung zeigen. Welcher Diagrammtyp passt am besten?", o: ["Linie", "Kreis", "Balken", "Säulen gestapelt"], a: 0, e: "Entwicklung über die Zeit → Liniendiagramm." },
+ { t: 11, k: "mc", q: "Was stellst du über die Schaltfläche „+“ (Diagrammelemente) ein? (mehrere richtig)", o: ["Achsentitel", "Datenbeschriftungen", "Legende", "Blattregister-Farbe"], a: [0, 1, 2], e: "Die Registerfarbe gehört zum Tabellenblatt, nicht zum Diagramm." }
+];
+const KIND = { tf: "Wahr oder falsch?", sc: "Eine Antwort ist richtig", mc: "Mehrere Antworten sind richtig", in: "Antwort eintippen" };
+let Q = null;
+const norm = s => s.replace(/\s+/g, "").replace(/;/g, ":").toUpperCase();
+function qzStart() {
+  $("#qz").innerHTML = `<div class="qz-card"><div class="qz-head"><div class="tp">Abschluss-Quiz</div><h3>30 Fragen zu allen Kapiteln</h3></div>
+    <div class="start-q"><p>Du bekommst nach jeder Frage sofort eine Rückmeldung mit Erklärung. Am Ende siehst du dein Ergebnis in Prozent und welche Themen du noch wiederholen solltest.</p>
+    <input id="qzName" placeholder="Dein Name (freiwillig)" maxlength="40"><br>
+    <button class="btn gold" id="qzGo" style="font-size:18px;padding:14px 26px">Quiz starten ▶</button></div></div>`;
+  $("#qzGo").onclick = () => {
+    Q = { name: $("#qzName").value.trim(), i: 0, ans: [], list: QUIZ.map(q => {
+      if (!q.o || q.k === "tf") return { ...q };
+      const idx = shuffle(q.o.map((_, i) => i));
+      return { ...q, o: idx.map(i => q.o[i]), a: Array.isArray(q.a) ? q.a.map(x => idx.indexOf(x)) : idx.indexOf(q.a) };
+    }) };
+    qzShow();
+  };
+}
+function qzShow() {
+  const q = Q.list[Q.i], n = Q.list.length;
+  let body = "";
+  if (q.k === "in") body = `<input class="qz-in" id="qzIn" placeholder="Antwort eintippen …" autocomplete="off">`;
+  else body = `<div class="opts">${q.o.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${q.k === "mc" ? "☐" : "ABCDE"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
+  $("#qz").innerHTML = `<div class="qz-card"><div class="qz-head">
+      <div class="row"><b>Frage ${Q.i + 1} / ${n}</b><div class="bar"><i style="width:${Q.i / n * 100}%"></i></div><b>✓ ${Q.ans.filter(a => a.ok).length}</b></div>
+      <div class="tp">${CH[q.t].icon} ${CH[q.t].title}</div><h3>${esc(q.q)}</h3><span class="kind">${KIND[q.k]}</span></div>
+    <div class="qz-body">${body}<div class="fb" id="qzFb"></div>
+      <div class="qz-actions"><span class="spacer"></span><button class="btn pri" id="qzCheck" disabled>Prüfen</button></div></div></div>`;
+  const check = $("#qzCheck");
+  if (q.k === "in") { const inp = $("#qzIn"); inp.focus(); inp.oninput = () => check.disabled = !inp.value.trim(); inp.onkeydown = e => { if (e.key === "Enter" && inp.value.trim()) check.click(); }; }
+  else $$(".opt").forEach(b => b.onclick = () => {
+    if (q.k === "mc") { b.classList.toggle("sel"); b.querySelector(".k").textContent = b.classList.contains("sel") ? "☑" : "☐"; }
+    else { $$(".opt").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); }
+    check.disabled = !$$(".opt.sel").length;
+  });
+  check.onclick = () => {
+    if (check.dataset.done) { Q.i++; Q.i < n ? qzShow() : qzEnd(); return; }
+    let ok, yours, right;
+    if (q.k === "in") {
+      const v = $("#qzIn").value.trim(); yours = v;
+      ok = q.a.some(x => norm(x) === norm(v)); right = q.a[0];
+      $("#qzIn").classList.add(ok ? "ok" : "no"); $("#qzIn").disabled = true;
+    } else {
+      const sel = $$(".opt").map((b, i) => b.classList.contains("sel") ? i : -1).filter(i => i >= 0);
+      const corr = Array.isArray(q.a) ? q.a : [q.a];
+      ok = sel.length === corr.length && sel.every(i => corr.includes(i));
+      yours = sel.map(i => q.o[i]).join(", "); right = corr.map(i => q.o[i]).join(", ");
+      $$(".opt").forEach((b, i) => { b.disabled = true; if (corr.includes(i)) b.classList.add("ok"); else if (sel.includes(i)) b.classList.add("no"); });
+    }
+    Q.ans.push({ t: q.t, q: q.q, ok, yours, right, e: q.e });
+    const fb = $("#qzFb"); fb.className = "fb on " + (ok ? "good" : "bad");
+    fb.innerHTML = `<b>${ok ? "✅ Richtig!" : "❌ Leider falsch."}</b>${ok ? "" : "Richtig ist: <b>" + esc(right) + "</b><br>"}${esc(q.e)}`;
+    check.textContent = Q.i < n - 1 ? "Weiter →" : "Zum Ergebnis 🏁"; check.dataset.done = "1"; check.focus();
+  };
+}
+function qzEnd() {
+  const n = Q.ans.length, ok = Q.ans.filter(a => a.ok).length, pct = Math.round(ok / n * 100);
+  const R = 2 * Math.PI * 76, note = pct >= 90 ? "Hervorragend – du bist Excel-Profi! 🏆" : pct >= 75 ? "Sehr gut – nur noch Kleinigkeiten wiederholen. 🥇" : pct >= 50 ? "Gut gemacht – schau dir die markierten Themen noch einmal an. 📊" : "Dranbleiben! Wiederhole die Kapitel und die Karteikarten. 🌱";
+  const topics = [...new Set(QUIZ.map(q => q.t))];
+  $("#qz").innerHTML = `<div class="qz-card"><div class="qz-head"><div class="tp">Ergebnis${Q.name ? " · " + esc(Q.name) : ""}</div><h3>${note}</h3></div>
+    <div class="qz-body">
+      <div class="score-ring"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="76" stroke="#e3ebe5"/><circle cx="90" cy="90" r="76" stroke="#21a366" stroke-linecap="round" stroke-dasharray="${R}" stroke-dashoffset="${R * (1 - pct / 100)}"/></svg>
+        <div class="in"><div><div class="pct">${pct} %</div><div style="color:var(--muted);font-weight:700">richtig</div></div></div></div>
+      <div class="res-grid"><div><b style="color:var(--g700)">${ok}</b>richtig</div><div><b style="color:var(--coral)">${n - ok}</b>falsch</div><div><b>${n}</b>Fragen</div></div>
+      <h3 style="margin:18px 0 6px;color:var(--g800)">Ergebnis nach Kapiteln</h3>
+      <div class="topicbars">${topics.map(t => { const l = Q.ans.filter(a => a.t === t), k = l.filter(a => a.ok).length; return `<div class="tb">${CH[t].icon} ${CH[t].title} <b style="float:right">${k}/${l.length}</b><div class="bar"><i style="width:${k / l.length * 100}%;${k < l.length ? "background:var(--gold)" : ""}"></i></div></div>`; }).join("")}</div>
+      <h3 style="margin:22px 0 6px;color:var(--g800)">Alle Fragen</h3>
+      ${Q.ans.map((a, i) => `<div class="rv"><div class="s ${a.ok ? "y" : "n"}">${a.ok ? "✓" : "✗"}</div><div><div class="qq">${i + 1}. ${esc(a.q)}</div><div class="aa">${a.ok ? "✓ " + esc(a.right) : "Deine Antwort: " + esc(a.yours || "–") + " · Richtig: <b>" + esc(a.right) + "</b>"}<br>${esc(a.e)}</div></div></div>`).join("")}
+      <div class="qz-actions"><button class="btn ghost" onclick="window.print()">🖨️ Ergebnis drucken</button><span class="spacer"></span><button class="btn gold" id="qzAgain">↺ Nochmal</button></div>
+    </div></div>`;
+  $("#qzAgain").onclick = qzStart;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ==========================================================
+   Ansichten
+   ========================================================== */
+function showView(v) {
+  $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  window.scrollTo({ top: 0 });
+}
+$$("nav.tabs button").forEach(b => b.onclick = () => showView(b.dataset.v));
+openCh(0);
+fcStart();
+qzStart();
+</script>
+</body>
+</html>
