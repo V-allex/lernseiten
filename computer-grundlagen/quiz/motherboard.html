@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motherboard-Quiz</title>
+<link rel="icon" type="image/png" href="../../bilder/favicon.png">
+<style>
+:root {
+  --bg:#f3f5fa; --card:#ffffff; --ink:#0f172a; --mut:#566178; --line:#d3d9e6;
+  --pri:#1e3a8a; --pri-ink:#ffffff; --soft:#e6ecfb;
+  --ok:#15803d; --okbg:#dcfce7; --bad:#b91c1c; --badbg:#fee2e2; --warn:#92400e; --warnbg:#fef3c7;
+  --font:"Segoe UI","Helvetica Neue",Verdana,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0d1322; --card:#162036; --ink:#eef2fb; --mut:#a0abc3; --line:#2b3753;
+    --pri:#5b82f0; --pri-ink:#0a1020; --soft:#1d2a4d;
+    --ok:#5fe08a; --okbg:#12341f; --bad:#ff8f8f; --badbg:#43181b; --warn:#f2b560; --warnbg:#3b2d12;
+    color-scheme: dark;
+  }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:19px; line-height:1.45; }
+.wrap { max-width:780px; margin:0 auto; padding:20px 16px 48px; }
+h1,h2,h3 { margin:0; line-height:1.15; }
+p { margin:0; }
+button { font:inherit; color:inherit; cursor:pointer; }
+button:focus-visible, input:focus-visible { outline:3px solid var(--pri); outline-offset:2px; }
+.card { background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:22px; }
+
+/* Start */
+.hero h1 { font-size:clamp(2rem,7vw,2.8rem); color:var(--pri); }
+.lead { color:var(--mut); margin:8px 0 18px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+.chips span { background:var(--soft); border-radius:999px; padding:4px 14px; font-size:.9rem; font-weight:600; }
+label.f { display:block; font-weight:700; font-size:.95rem; margin-bottom:5px; }
+input[type=text] { width:100%; padding:12px 14px; border-radius:12px; border:2px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; margin-bottom:16px; }
+.sw { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px dashed var(--line); font-size:1rem; }
+.sw input { width:24px; height:24px; accent-color:var(--pri); flex:none; }
+.sw small { display:block; color:var(--mut); font-size:.85rem; }
+.btn { display:block; width:100%; border:0; border-radius:12px; background:var(--pri); color:var(--pri-ink); font-weight:700; padding:14px 18px; font-size:1.05rem; margin-top:16px; }
+.btn:hover { filter:brightness(1.1); }
+.btn.ghost { background:transparent; color:var(--ink); border:2px solid var(--line); }
+.keys { color:var(--mut); font-size:.85rem; text-align:center; margin-top:12px; }
+
+/* Spiel */
+.top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; font-weight:700; }
+.pts { background:var(--soft); border-radius:999px; padding:3px 14px; font-variant-numeric:tabular-nums; font-size:.95rem; }
+.timer { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.timer .bar { flex:1; height:12px; border-radius:99px; background:var(--line); overflow:hidden; }
+.timer .bar i { display:block; height:100%; width:100%; background:var(--pri); }
+.timer .bar i.low { background:var(--bad); }
+.timer b { min-width:3.2em; text-align:right; font-variant-numeric:tabular-nums; }
+.q { font-size:clamp(1.3rem,4.2vw,1.7rem); font-weight:700; line-height:1.3; margin-bottom:16px; }
+.fig { background:var(--soft); border-radius:12px; padding:10px; margin-bottom:16px; }
+.fig svg { display:block; width:100%; height:auto; }
+.fig p { font-size:.82rem; color:var(--mut); text-align:center; margin-top:4px; }
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.opt { display:flex; align-items:center; gap:12px; text-align:left; padding:14px; min-height:68px; border-radius:12px; border:2px solid var(--line); background:var(--card); font-weight:600; touch-action:manipulation; }
+.opt .l { flex:none; width:36px; height:36px; border-radius:10px; background:var(--pri); color:var(--pri-ink); display:grid; place-items:center; font-weight:800; }
+.opt:not(:disabled):hover { border-color:var(--pri); background:var(--soft); }
+.opt:disabled { cursor:default; }
+.opt.right { border-color:var(--ok); background:var(--okbg); }
+.opt.wrong { border-color:var(--bad); background:var(--badbg); }
+.opt.dim { opacity:.55; }
+.fb { margin-top:16px; border-radius:12px; padding:14px 16px; border:2px solid; }
+.fb.ok { background:var(--okbg); border-color:var(--ok); }
+.fb.no { background:var(--badbg); border-color:var(--bad); }
+.fb.to { background:var(--warnbg); border-color:var(--warn); }
+.fb strong { display:block; font-size:1.15rem; margin-bottom:2px; }
+
+/* Ergebnis */
+.score { text-align:center; padding:6px 0 10px; }
+.score .big { font-size:4.2rem; font-weight:800; line-height:1; color:var(--pri); font-variant-numeric:tabular-nums; }
+.score .big small { font-size:1.6rem; color:var(--mut); }
+.score .lvl { font-size:1.5rem; font-weight:800; margin-top:6px; }
+.score .pp { color:var(--mut); margin-top:4px; }
+.who { text-align:center; color:var(--mut); font-size:.92rem; margin-bottom:14px; }
+.rev { display:grid; gap:10px; margin-top:10px; }
+.it { border:2px solid var(--line); border-left-width:6px; border-radius:12px; padding:10px 14px; font-size:.95rem; }
+.it.ok { border-left-color:var(--ok); } .it.no { border-left-color:var(--bad); }
+.it b { display:block; }
+.it span { color:var(--mut); }
+
+@media (max-width:560px) { .opts { grid-template-columns:1fr; } body { font-size:18px; } }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+@media print {
+  body { background:#fff; color:#000; }
+  #start, #game, .noprint { display:none !important; }
+  .card { border:none; padding:0; }
+  .it { break-inside:avoid; }
+}
+</style>
+
+<style id="vallex-ci">
+/* Vallex Education – Corporate Design */
+@font-face{font-family:"Inter";src:url("../../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap;}
+@font-face{font-family:"Gochi Hand";src:url("../../fonts/gochi-hand.woff2") format("woff2");font-display:swap;}
+:root{ --bg:#fff8ef; --card:#ffffff; --ink:#251919; --mut:#5c4b48; --line:#ecdfd0;
+  --pri:#251919; --pri-ink:#ffffff; --soft:#fff1dc; --ok:#2e7d32; --okbg:#e3f3e4;
+  --bad:#c62828; --badbg:#fde4e4; --warn:#8a4b0f; --warnbg:#fff1dc; --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color-scheme: light; }
+@media (prefers-color-scheme: dark){ :root{ --bg:#fff8ef; --card:#ffffff; --ink:#251919; --mut:#5c4b48; --line:#ecdfd0;
+  --pri:#251919; --pri-ink:#ffffff; --soft:#fff1dc; --ok:#2e7d32; --okbg:#e3f3e4;
+  --bad:#c62828; --badbg:#fde4e4; --warn:#8a4b0f; --warnbg:#fff1dc; --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color-scheme: light; } }
+html{padding-top:60px;}
+body{height:auto !important;min-height:calc(100vh - 60px) !important;}
+body,button,input,select,textarea{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;}
+code,kbd,pre,samp,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace !important;}
+.vx-leiste{position:fixed;top:0;left:0;right:0;height:60px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1rem;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ecdfd0;font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#251919;}
+.vx-leiste a{color:#251919;text-decoration:none;}
+.vx-marke{display:flex;align-items:center;gap:.55rem;}
+.vx-marke img{width:38px;height:38px;}
+.vx-marke strong{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1;}
+.vx-marke span{display:block;font-family:"Gochi Hand",cursive;font-size:.85rem;letter-spacing:.12em;line-height:1;}
+.vx-zurueck{font-weight:700;font-size:.95rem;padding:.45rem .9rem;border:2px solid #251919;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #ffb347;white-space:nowrap;}
+.vx-zurueck:hover{box-shadow:4px 4px 0 #ffb347;}
+@media print{.vx-leiste{display:none} html{padding-top:0}}
+
+</style>
+</head>
+<body>
+<header class="vx-leiste" aria-label="Vallex Education">
+  <a class="vx-marke" href="../../index.html" aria-label="Vallex Education – Startseite"><img src="../../bilder/logo-icon.png" alt="" width="38" height="38"><span><strong>Vallex</strong><span>EDUCATION</span></span></a>
+  <a class="vx-zurueck" href="../index.html">← Computer-Grundlagen</a>
+</header>
+
+<main class="wrap">
+
+<section id="start" class="card hero">
+  <h1>Motherboard-Quiz</h1>
+  <p class="lead">Wie gut kennst du das Motherboard und seine Anschlüsse? Du bekommst 10 Fragen. Nach jeder Frage siehst du sofort, was richtig ist.</p>
+  <div class="chips"><span>10 Fragen</span><span>je 1 richtige Antwort</span><span>bis 10 000 Punkte</span><span>mit Zeitlimit</span></div>
+  <label class="f" for="nm">Dein Name (freiwillig)</label>
+  <input id="nm" type="text" autocomplete="off" placeholder="z. B. Anna">
+  <button id="go" class="btn" type="button">Quiz starten</button>
+  <p class="keys">Tipp: Du kannst auch die Tasten A, B, C, D oder 1 bis 4 drücken.</p>
+</section>
+
+<section id="game" hidden>
+  <div class="top"><span id="count">Frage 1 von 10</span><span class="pts" id="pts">0 Punkte</span></div>
+  <div class="timer" id="timer"><div class="bar"><i id="tbar"></i></div><b id="tsec">20 s</b></div>
+  <div class="card" id="stage"></div>
+</section>
+
+<section id="end" class="card" hidden></section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // Schema der Anschlüsse an der Rückseite (ohne Beschriftung)
+  var FIG = '<div class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="Schema der Anschlüsse an der Rückseite eines PCs: Videoanschlüsse, Netzwerk, USB-Anschlüsse in Blau, Schwarz und Rot, ein ovaler USB-C-Anschluss und sechs farbige Audio-Buchsen">' +
+    '<rect x="4" y="4" width="592" height="182" rx="14" fill="#cfd5e0" stroke="#9aa4b8" stroke-width="2"/>' +
+    '<rect x="24" y="24" width="84" height="30" rx="4" fill="#1f2937"/><rect x="24" y="64" width="84" height="30" rx="4" fill="#1f2937"/>' +
+    '<rect x="24" y="106" width="84" height="62" rx="4" fill="#1f2937"/><rect x="34" y="116" width="64" height="40" rx="3" fill="#9ca3af"/><rect x="38" y="120" width="8" height="8" fill="#22c55e"/><rect x="86" y="120" width="8" height="8" fill="#f59e0b"/>' +
+    '<g stroke="#4b5563" stroke-width="2">' +
+    '<rect x="140" y="24" width="72" height="30" rx="3" fill="#9ca3af"/><rect x="146" y="31" width="60" height="16" fill="#2563eb"/>' +
+    '<rect x="140" y="64" width="72" height="30" rx="3" fill="#9ca3af"/><rect x="146" y="71" width="60" height="16" fill="#2563eb"/>' +
+    '<rect x="226" y="24" width="72" height="30" rx="3" fill="#9ca3af"/><rect x="232" y="31" width="60" height="16" fill="#111827"/>' +
+    '<rect x="226" y="64" width="72" height="30" rx="3" fill="#9ca3af"/><rect x="232" y="71" width="60" height="16" fill="#111827"/>' +
+    '<rect x="140" y="108" width="72" height="30" rx="3" fill="#9ca3af"/><rect x="146" y="115" width="60" height="16" fill="#dc2626"/></g>' +
+    '<text x="176" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">10</text>' +
+    '<rect x="236" y="112" width="48" height="22" rx="11" fill="#1f2937"/><rect x="244" y="119" width="32" height="8" rx="4" fill="#9ca3af"/>' +
+    '<g stroke="#4b5563" stroke-width="2">' +
+    '<circle cx="372" cy="52" r="22" fill="#f9a8d4"/><circle cx="444" cy="52" r="22" fill="#7dd3fc"/><circle cx="516" cy="52" r="22" fill="#86d37b"/>' +
+    '<circle cx="372" cy="128" r="22" fill="#fdba74"/><circle cx="444" cy="128" r="22" fill="#111827"/><circle cx="516" cy="128" r="22" fill="#9ca3af"/></g>' +
+    '<g fill="#1f2937"><circle cx="372" cy="52" r="8"/><circle cx="444" cy="52" r="8"/><circle cx="516" cy="52" r="8"/><circle cx="372" cy="128" r="8"/><circle cx="444" cy="128" r="8" fill="#6b7280"/><circle cx="516" cy="128" r="8"/></g>' +
+    '</svg><p>Schema der Anschlüsse an der Rückseite. Echte Mainboards sehen etwas anders aus.</p></div>';
+
+  var Q = [
+    { q:"Was ist das Motherboard?", time:10, correct:0, opts:[
+        "Die große Platine, die alle Bauteile verbindet","Der Bildschirm des PCs","Ein Programm auf dem PC","Das Kabel vom Netzteil"],
+      why:"Das Motherboard (Hauptplatine) ist die große Platine im Gehäuse. Alle Bauteile stecken darauf oder sind damit verbunden." },
+    { q:"Wo sitzt der Prozessor auf dem Motherboard?", time:20, correct:2, opts:[
+        "Im RAM-Slot","Im SATA-Anschluss","Im CPU-Sockel","Im M.2-Slot"],
+      why:"Der Prozessor (CPU) sitzt im CPU-Sockel. Darauf kommt der Kühler." },
+    { q:"Wofür sind die RAM-Slots da?", time:20, correct:1, opts:[
+        "Für die Grafikkarte","Für den Arbeitsspeicher","Für das Netzteil","Für die Maus"],
+      why:"In die RAM-Slots (Steckplätze) kommen die RAM-Riegel. Das ist der Arbeitsspeicher." },
+    { q:"Was steckt man in den langen PCIe-Steckplatz?", time:20, correct:3, opts:[
+        "Den Prozessor","Den Arbeitsspeicher","Die CMOS-Batterie","Die Grafikkarte"],
+      why:"Der lange PCIe-Steckplatz ist für die Grafikkarte." },
+    { q:"Was macht die CMOS-Batterie?", time:20, correct:1, opts:[
+        "Sie lädt den Laptop auf","Sie merkt sich Uhrzeit und Einstellungen","Sie kühlt den Prozessor","Sie versorgt den Monitor mit Strom"],
+      why:"Die CMOS-Batterie ist eine kleine Knopfzelle. Sie hält Uhrzeit und Einstellungen, auch wenn der PC ausgeschaltet ist." },
+    { q:"Welcher Anschluss ist klein, oval und von beiden Seiten steckbar?", time:20, correct:0, opts:[
+        "USB-C","USB-A","HDMI","LAN"],
+      why:"USB-C ist klein und oval. Du kannst den Stecker in beide Richtungen einstecken." },
+    { q:"Wo steckst du das Internetkabel vom Router an?", time:20, correct:3, opts:[
+        "HDMI","USB-C","Rosa Audio-Buchse","LAN"],
+      why:"Das Netzwerkkabel vom Router kommt in den LAN-Anschluss." },
+    { q:"Du willst Kopfhörer anstecken. Welche Buchse nimmst du?", time:20, correct:2, fig:true, opts:[
+        "Die rosa","Die orange","Die grüne","Die hellblaue"],
+      why:"Kopfhörer und Lautsprecher kommen an die grüne Buchse. Rosa ist für das Mikrofon, hellblau für Geräte, die Ton in den PC schicken." },
+    { q:"Welcher USB-A-Anschluss ist schneller?", time:20, correct:1, fig:true, opts:[
+        "Der blaue","Der rote mit der „10“","Der schwarze","Alle sind gleich schnell"],
+      why:"Der rote USB-A-Anschluss mit der „10“ schafft bis zu 10 Gbit/s. Blau (USB 3) ist langsamer, Schwarz (USB 2) am langsamsten." },
+    { q:"Wahr oder falsch: Hat ein PC eine Grafikkarte, kommt der Monitor an die Grafikkarte.", time:20, correct:0, fixed:true, opts:[
+        "Wahr","Falsch"],
+      why:"Mit eigener Grafikkarte kommt der Monitor an die Grafikkarte. Der Videoanschluss am Mainboard gehört zur eingebauten Grafik und ist dann ohne Funktion." }
+  ];
+  var LET = ["A","B","C","D"];
+  var $ = function (id) { return document.getElementById(id); };
+  var st = null;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function shuffle(a) { var b = a.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+
+  function start() {
+    st = { i: 0, pts: 0, ok: 0, log: [], locked: false, timer: null,
+           name: ($("nm").value || "").trim(), useTime: true, useShuffle: true };
+    $("start").hidden = true; $("end").hidden = true; $("game").hidden = false;
+    show();
+  }
+
+  function show() {
+    var q = Q[st.i];
+    st.locked = false;
+    var idx = q.opts.map(function (_, k) { return k; });
+    st.order = (st.useShuffle && !q.fixed) ? shuffle(idx) : idx;
+    st.correctPos = st.order.indexOf(q.correct);
+    $("count").textContent = "Frage " + (st.i + 1) + " von " + Q.length;
+    $("pts").textContent = st.pts + " Punkte";
+    var h = '<p class="q">' + esc(q.q) + '</p>' + (q.fig ? FIG : '') + '<div class="opts" id="opts">';
+    st.order.forEach(function (k, pos) {
+      h += '<button type="button" class="opt" data-pos="' + pos + '"><span class="l">' + LET[pos] + '</span><span>' + esc(q.opts[k]) + '</span></button>';
+    });
+    h += '</div><div id="fb"></div>';
+    $("stage").innerHTML = h;
+    [].forEach.call($("stage").querySelectorAll(".opt"), function (b) {
+      b.onclick = function () { answer(parseInt(b.getAttribute("data-pos"), 10)); };
+    });
+    startTimer(q.time);
+    window.scrollTo(0, 0);
+  }
+
+  function startTimer(limit) {
+    clearInterval(st.timer);
+    $("timer").hidden = !st.useTime;
+    if (!st.useTime) return;
+    st.limit = limit; st.t0 = performance.now();
+    $("tbar").style.width = "100%"; $("tbar").className = ""; $("tsec").textContent = limit + " s";
+    st.timer = setInterval(function () {
+      var left = st.limit - (performance.now() - st.t0) / 1000;
+      if (left <= 0) { answer(-1); return; }
+      $("tbar").style.width = (left / st.limit * 100) + "%";
+      $("tbar").className = left < st.limit * 0.25 ? "low" : "";
+      $("tsec").textContent = Math.ceil(left) + " s";
+    }, 100);
+  }
+
+  function answer(pos) {
+    if (st.locked) return;
+    st.locked = true; clearInterval(st.timer);
+    var q = Q[st.i], ok = pos === st.correctPos, timeout = pos === -1;
+    var elapsed = st.useTime ? Math.min(st.limit, (performance.now() - st.t0) / 1000) : 0;
+    var gain = ok ? Math.round(500 + (st.useTime ? 500 * (1 - elapsed / st.limit) : 500)) : 0;
+    st.pts += gain; if (ok) st.ok++;
+    [].forEach.call($("stage").querySelectorAll(".opt"), function (b) {
+      var p = parseInt(b.getAttribute("data-pos"), 10); b.disabled = true;
+      if (p === st.correctPos) b.classList.add("right");
+      else if (p === pos) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    var right = q.opts[q.correct];
+    st.log.push({ q: q.q, ok: ok, timeout: timeout, right: right, mine: pos >= 0 ? q.opts[st.order[pos]] : null, why: q.why, gain: gain });
+    var last = st.i === Q.length - 1;
+    var head = ok ? "Richtig! +" + gain + " Punkte" : (timeout ? "Zeit abgelaufen." : "Nicht ganz.");
+    var cls = ok ? "ok" : (timeout ? "to" : "no");
+    $("fb").innerHTML = '<div class="fb ' + cls + '" role="status"><strong>' + head + '</strong>' +
+      (ok ? '' : 'Richtig ist: ' + esc(right) + '. ') + esc(q.why) + '</div>' +
+      '<button type="button" class="btn" id="next">' + (last ? "Ergebnis ansehen" : "Weiter") + '</button>';
+    $("pts").textContent = st.pts + " Punkte";
+    $("next").onclick = next; $("next").focus();
+  }
+
+  function next() {
+    st.i++;
+    if (st.i >= Q.length) finish(); else show();
+  }
+
+  function level(n) {
+    if (n >= 9) return "Motherboard-Profi";
+    if (n >= 7) return "Gut unterwegs";
+    if (n >= 5) return "Fast geschafft";
+    return "Noch einmal ansehen und üben";
+  }
+
+  function finish() {
+    $("game").hidden = true;
+    var e = $("end"); e.hidden = false;
+    var d = new Date().toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit", year: "numeric" });
+    var h = '<p style="text-align:center;font-weight:700;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem">Dein Ergebnis</p>' +
+      '<div class="score"><div class="big">' + st.ok + '<small> / ' + Q.length + '</small></div><div class="lvl">' + level(st.ok) + '</div><div class="pp">' + st.pts + ' Punkte</div></div>' +
+      '<div class="who">' + (st.name ? esc(st.name) + ' · ' : '') + d + '</div>' +
+      '<h2 style="font-size:1.2rem">Auswertung</h2><div class="rev">';
+    st.log.forEach(function (x, i) {
+      h += '<div class="it ' + (x.ok ? 'ok' : 'no') + '"><b>' + (i + 1) + '. ' + esc(x.q) + '</b>' +
+        (x.ok ? 'Richtig: ' + esc(x.right) : (x.timeout ? 'Keine Antwort (Zeit abgelaufen). ' : 'Deine Antwort: ' + esc(x.mine) + '. ') + (x.ok ? '' : 'Richtig: ' + esc(x.right))) +
+        (x.ok ? '' : '<br><span>' + esc(x.why) + '</span>') + '</div>';
+    });
+    h += '</div><button type="button" class="btn noprint" id="again">Noch einmal spielen</button>' +
+         '<button type="button" class="btn ghost noprint" id="print">Ergebnis drucken oder als PDF speichern</button>';
+    e.innerHTML = h;
+    $("again").onclick = function () { e.hidden = true; $("start").hidden = false; window.scrollTo(0, 0); };
+    $("print").onclick = function () { window.print(); };
+    window.scrollTo(0, 0);
+  }
+
+  $("go").onclick = start;
+  $("nm").addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); start(); } });
+  document.addEventListener("keydown", function (ev) {
+    if (!st || $("game").hidden || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var k = ev.key.toLowerCase();
+    if (!st.locked) {
+      var pos = "abcd".indexOf(k); if (pos < 0) pos = "1234".indexOf(k);
+      if (pos >= 0 && pos < Q[st.i].opts.length) answer(pos);
+    } else if ((ev.key === "Enter" || ev.key === " " || ev.key === "ArrowRight") && ev.target.tagName !== "BUTTON") {
+      ev.preventDefault(); next();
+    }
+  });
+})();
+</script>
+</body>
+</html>
