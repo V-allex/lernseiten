@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel-Quiz · 2. Klasse HLW</title>
+<link rel="icon" type="image/png" href="../../bilder/favicon.png">
+<style>
+:root{
+  --g950:#0b2a1d; --g900:#0f3d2a; --g800:#145236; --g700:#17633f; --g500:#21a366; --g300:#7fd6a6; --g100:#e3f5ea;
+  --ink:#16261e; --muted:#5b6d63; --paper:#fbfdf9; --line:#d9e6dd;
+  --gold:#f5b301; --gold2:#ffd65a; --coral:#e5484d; --coral-bg:#fdecec; --blue:#2f6fde;
+  --r:22px; --shadow:0 18px 50px rgba(5,30,18,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/48px 32px,
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/48px 32px,
+    radial-gradient(1200px 700px at 15% -10%,#4a3633 0%,transparent 60%),
+    radial-gradient(900px 600px at 110% 110%,#33221f 0%,transparent 55%),
+    var(--g950);
+  min-height:100vh;
+  display:flex;
+  padding:24px 16px;
+}
+button{font:inherit;cursor:pointer}
+.screen{width:100%;max-width:900px;display:none;margin:auto}
+.screen.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+
+/* ---------- Start ---------- */
+.hero{background:linear-gradient(135deg,var(--g700),var(--g900));color:#fff;padding:36px 40px 30px;position:relative;overflow:hidden}
+.hero .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:13px;font-weight:700;color:var(--g300)}
+.hero h1{font-size:54px;line-height:1;margin:10px 0 8px;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:var(--gold2)}
+.hero p{margin:0;font-size:18px;color:#cfeedd;max-width:470px}
+.logo{position:absolute;right:34px;top:26px;display:grid;grid-template-columns:repeat(5,34px);gap:6px;transform:rotate(-6deg)}
+.logo i{height:24px;border-radius:5px;background:rgba(255,255,255,.12)}
+.logo i.hot{background:var(--gold);box-shadow:0 0 0 3px #fff,0 0 24px rgba(245,179,1,.8);animation:blink 1.6s ease-in-out infinite}
+.logo i.mid{background:rgba(127,214,166,.45)}
+@keyframes blink{50%{transform:scale(1.08)}}
+.start-body{padding:30px 40px 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px}
+label.lbl{display:block;font-weight:700;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.name{width:100%;font:inherit;font-size:22px;padding:14px 18px;border:2px solid var(--line);border-radius:14px;background:#fff;outline:none;transition:.2s}
+.name:focus{border-color:var(--g500);box-shadow:0 0 0 5px rgba(33,163,102,.15)}
+.err{color:var(--coral);font-size:14px;min-height:20px;margin-top:6px;font-weight:600}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 20px}
+.mode{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;text-align:left;transition:.2s}
+.mode b{display:block;font-size:19px}
+.mode small{color:var(--muted);font-size:14px}
+.mode.sel{border-color:var(--g500);background:var(--g100);box-shadow:inset 0 0 0 1px var(--g500)}
+.go{width:100%;border:0;border-radius:16px;padding:18px;font-size:21px;font-weight:800;color:#2b1d00;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 6px 0 #c48d00,0 14px 30px rgba(245,179,1,.35);transition:transform .1s}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #c48d00}
+.rules{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.rules h3{margin:0 0 12px;font-size:16px;text-transform:uppercase;letter-spacing:.08em;color:var(--g700)}
+.rule{display:flex;gap:12px;align-items:flex-start;margin:11px 0;font-size:15.5px;line-height:1.35}
+.rule .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--g100);font-size:18px}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--g100);color:var(--g700)}
+.best{margin-top:12px;font-size:14px;color:var(--muted)}
+.sound{position:absolute;right:18px;bottom:16px;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 14px;font-size:14px}
+
+/* ---------- Quiz ---------- */
+.topbar{display:flex;align-items:center;gap:14px;color:#fff;margin-bottom:14px}
+.who{font-weight:700;display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{width:38px;height:38px;border-radius:12px;background:var(--gold);color:#2b1d00;display:grid;place-items:center;font-weight:800;flex:none}
+.who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{flex:1;height:12px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g300),var(--gold2));border-radius:999px;transition:width .5s ease}
+.stat{background:rgba(255,255,255,.1);border-radius:12px;padding:6px 12px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat.fire{background:rgba(245,179,1,.18);color:var(--gold2)}
+.stat.fire.big{animation:pulse .5s}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.qcard{position:relative}
+.qhead{display:flex;align-items:flex-start;gap:20px;padding:28px 32px 6px}
+.qmeta{flex:1}
+.qnum{font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.qtopic{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--g100);color:var(--g700);vertical-align:1px;text-transform:none;letter-spacing:0}
+.qtext{font-size:27px;line-height:1.28;font-weight:750;margin:10px 0 0}
+.timer{flex:none;position:relative;width:96px;height:96px}
+.timer svg{width:96px;height:96px;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:9}
+.timer .bg{stroke:#e4ede7}
+.timer .fg{stroke:var(--g500);stroke-linecap:round;transition:stroke .3s}
+.timer .num{position:absolute;inset:0;display:grid;place-items:center;font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer.warn .fg{stroke:var(--gold)} .timer.danger .fg{stroke:var(--coral)}
+.timer.danger .num{color:var(--coral);animation:pulse .5s infinite}
+.grid-wrap{padding:6px 32px 0}
+table.xl{border-collapse:collapse;font-size:15px;margin:10px 0 2px;background:#fff;box-shadow:0 2px 0 var(--line)}
+table.xl th{background:#eef2ef;color:#5a6b61;font-weight:600;border:1px solid #cfd9d2;width:62px;height:28px;font-size:13px}
+table.xl th.rh{width:34px}
+table.xl td{border:1px solid #d6dfd9;width:62px;height:30px;padding:0 6px;font-variant-numeric:tabular-nums}
+table.xl td.hl{background:rgba(33,163,102,.22);outline:2.5px solid var(--g700);outline-offset:-2px}
+table.xl td.q{background:#fff4cc;color:#8a6200;font-weight:800;text-align:center}
+table.xl td.r{text-align:right} table.xl td.l{text-align:left}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px 32px 24px}
+.opt{position:relative;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px 18px 16px 62px;font-size:18px;line-height:1.3;min-height:72px;transition:transform .12s,border-color .2s,background .2s;font-weight:600;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--g500);transform:translateY(-2px);box-shadow:0 8px 18px rgba(23,99,63,.12)}
+.opt .k{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:10px;background:var(--g100);color:var(--g700);display:grid;place-items:center;font-weight:800;font-size:15px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--g500);background:var(--g100)} .opt.ok .k{background:var(--g500);color:#fff}
+.opt.bad{border-color:var(--coral);background:var(--coral-bg)} .opt.bad .k{background:var(--coral);color:#fff}
+.opt.gone{opacity:.25;filter:grayscale(1)}
+.opt.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.foot{display:flex;align-items:center;gap:10px;padding:0 32px 24px}
+.joker{border:2px dashed #c9d8ce;background:#fff;border-radius:999px;padding:9px 16px;font-weight:800;color:var(--g700);font-size:15px}
+.joker:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.mult{margin-left:auto;font-weight:800;color:var(--muted);font-size:15px}
+.feedback{display:none;margin:0 32px 26px;border-radius:18px;padding:16px 20px;align-items:center;gap:16px}
+.feedback.on{display:flex;animation:pop .3s}
+.feedback.good{background:var(--g100);border:2px solid var(--g300)}
+.feedback.bad{background:var(--coral-bg);border:2px solid #f3b4b6}
+.feedback .big{font-size:34px;flex:none}
+.feedback .txt{flex:1;font-size:16px;line-height:1.4}
+.feedback .txt b{display:block;font-size:19px;margin-bottom:2px}
+.next{flex:none;border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:17px;background:var(--g700);color:#fff;box-shadow:0 5px 0 var(--g900)}
+.next:active{transform:translateY(3px);box-shadow:0 2px 0 var(--g900)}
+.floater{position:absolute;right:150px;top:34px;font-weight:900;font-size:30px;color:var(--g500);pointer-events:none;animation:float 1.1s ease-out forwards;text-shadow:0 2px 0 #fff}
+@keyframes float{from{opacity:0;transform:translateY(10px) scale(.8)}20%{opacity:1;transform:none}to{opacity:0;transform:translateY(-60px)}}
+
+/* ---------- Ergebnis ---------- */
+.res-hero{background:linear-gradient(135deg,var(--g700),var(--g900));color:#fff;padding:30px 36px;display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{width:200px;height:200px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:16}
+.ring .bg{stroke:rgba(255,255,255,.14)} .ring .fg{stroke:var(--gold2);stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .pct{font-size:52px;font-weight:900;line-height:1}
+.ring .pl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--g300);font-weight:700}
+.res-hero .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:13px;font-weight:700;color:var(--g300)}
+.res-hero h2{font-size:40px;margin:6px 0 4px;line-height:1.05}
+.rank{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);padding:8px 16px;border-radius:999px;font-weight:800;font-size:18px;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:22px 36px 6px}
+.kpi{border:2px solid var(--line);border-radius:18px;padding:14px 16px;background:#fff}
+.kpi .v{font-size:32px;font-weight:900;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kpi.ok .v{color:var(--g700)} .kpi.no .v{color:var(--coral)} .kpi.pt .v{color:#b07f00}
+.badges{display:flex;flex-wrap:wrap;gap:10px;padding:16px 36px 4px}
+.badge{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 14px;background:#fff;border:2px solid var(--line);font-size:14px}
+.badge .e{font-size:24px}
+.badge b{display:block;font-size:15px}
+.badge.off{opacity:.38;filter:grayscale(1)}
+.sec-t{padding:18px 36px 6px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--g700);display:flex;align-items:center;gap:12px}
+.filters{margin-left:auto;display:flex;gap:6px}
+.filters button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;color:var(--muted);text-transform:none;letter-spacing:0}
+.filters button.sel{border-color:var(--g500);color:var(--g700);background:var(--g100)}
+.list{padding:4px 36px 10px;max-height:420px;overflow:auto}
+.row{display:grid;grid-template-columns:38px 1fr 34px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .n{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px;background:#eef2ef;color:var(--muted)}
+.row .qq{font-weight:700;font-size:15.5px;line-height:1.3}
+.row .aa{font-size:14px;color:var(--muted);margin-top:4px}
+.row .aa .yours.wrong{color:var(--coral);text-decoration:line-through}
+.row .aa .right{color:var(--g700);font-weight:700}
+.row .st{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff}
+.row .st.y{background:var(--g500)} .row .st.n{background:var(--coral)}
+.actions{display:flex;gap:12px;padding:18px 36px 30px;flex-wrap:wrap}
+.btn{border:0;border-radius:16px;padding:16px 22px;font-weight:800;font-size:17px}
+.btn.pdf{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2b1d00;box-shadow:0 5px 0 #c48d00}
+.btn.again{background:var(--g700);color:#fff;box-shadow:0 5px 0 var(--g900)}
+.btn.ghost{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.btn:active{transform:translateY(3px)}
+.best2{margin-left:auto;align-self:center;color:var(--muted);font-size:14px}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+
+@media (max-width:720px){
+  .hero h1{font-size:40px}.logo{display:none}
+  .start-body{grid-template-columns:1fr;padding:22px}
+  .hero{padding:26px 22px}
+  .qhead{padding:20px 18px 4px}.qtext{font-size:21px}
+  .timer,.timer svg{width:74px;height:74px}.timer .num{font-size:26px}
+  .opts{grid-template-columns:1fr;padding:16px 18px}
+  .foot{padding:0 18px 18px;flex-wrap:wrap}.feedback{margin:0 18px 18px;flex-wrap:wrap}
+  .grid-wrap{padding:6px 18px 0;overflow:auto}
+  .res-hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .kpis{grid-template-columns:1fr 1fr;padding:18px}
+  .badges,.list,.actions,.sec-t{padding-left:18px;padding-right:18px}
+  .feedback .txt{flex:1 1 70%}.next{width:100%}
+  .floater{right:24px;top:112px;font-size:24px}
+  .prog{min-width:50px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<style id="vallex-ci">
+/* Vallex Education – Corporate Design */
+@font-face{font-family:"Inter";src:url("../../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap;}
+@font-face{font-family:"Gochi Hand";src:url("../../fonts/gochi-hand.woff2") format("woff2");font-display:swap;}
+:root{ --g950:#140c0c; --g900:#251919; --g800:#33221f; --g700:#3f2b28; --g600:#4a3633; --g500:#251919;
+  --g300:#ffb347; --g100:#fff1dc; --g50:#fff8ef; --ink:#251919; --muted:#5c4b48; --paper:#fffdf9;
+  --bg:#fff8ef; --line:#ecdfd0; --gold:#ffb347; --gold2:#ffd08a; --blue:#251919; --blue-bg:#fff1dc; }
+@media (prefers-color-scheme: dark){ :root{ --g950:#140c0c; --g900:#251919; --g800:#33221f; --g700:#3f2b28; --g600:#4a3633; --g500:#251919;
+  --g300:#ffb347; --g100:#fff1dc; --g50:#fff8ef; --ink:#251919; --muted:#5c4b48; --paper:#fffdf9;
+  --bg:#fff8ef; --line:#ecdfd0; --gold:#ffb347; --gold2:#ffd08a; --blue:#251919; --blue-bg:#fff1dc; } }
+html{padding-top:60px;}
+body{height:auto !important;min-height:calc(100vh - 60px) !important;}
+body,button,input,select,textarea{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;}
+code,kbd,pre,samp,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace !important;}
+.vx-leiste{position:fixed;top:0;left:0;right:0;height:60px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1rem;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ecdfd0;font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#251919;}
+.vx-leiste a{color:#251919;text-decoration:none;}
+.vx-marke{display:flex;align-items:center;gap:.55rem;}
+.vx-marke img{width:38px;height:38px;}
+.vx-marke strong{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1;}
+.vx-marke span{display:block;font-family:"Gochi Hand",cursive;font-size:.85rem;letter-spacing:.12em;line-height:1;}
+.vx-zurueck{font-weight:700;font-size:.95rem;padding:.45rem .9rem;border:2px solid #251919;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #ffb347;white-space:nowrap;}
+.vx-zurueck:hover{box-shadow:4px 4px 0 #ffb347;}
+@media print{.vx-leiste{display:none} html{padding-top:0}}
+
+</style>
+</head>
+<body>
+<header class="vx-leiste" aria-label="Vallex Education">
+  <a class="vx-marke" href="../../index.html" aria-label="Vallex Education – Startseite"><img src="../../bilder/logo-icon.png" alt="" width="38" height="38"><span><strong>Vallex</strong><span>EDUCATION</span></span></a>
+  <a class="vx-zurueck" href="../index.html">← Excel</a>
+</header>
+
+<canvas id="confetti"></canvas>
+
+<!-- ================= START ================= -->
+<section class="screen on" id="s-start">
+  <div class="card">
+    <div class="hero">
+      <div class="eyebrow">2. Klasse HLW · Excel-Grundlagen</div>
+      <h1>Excel-<span>Quiz</span></h1>
+      <p>Alles, was du bisher gelernt hast: vom Excel-Fenster bis zu den Zahlenformaten. Wie schnell bist du?</p>
+      <div class="logo" aria-hidden="true">
+        <i></i><i class="mid"></i><i></i><i></i><i class="mid"></i>
+        <i class="mid"></i><i></i><i class="hot"></i><i></i><i></i>
+        <i></i><i></i><i class="mid"></i><i></i><i class="mid"></i>
+      </div>
+      <button class="sound" id="soundBtn" type="button">🔊 Ton an</button>
+    </div>
+    <div class="start-body">
+      <div>
+        <label class="lbl" for="nameIn">Dein Name</label>
+        <input class="name" id="nameIn" maxlength="40" placeholder="Vorname Nachname" autocomplete="off">
+        <div class="err" id="nameErr"></div>
+        <label class="lbl" style="margin-top:6px">Spielmodus</label>
+        <div class="modes">
+          <button type="button" class="mode sel" data-n="2"><b>Kurz</b><small>16 Fragen · ca. 5 Min.</small></button>
+          <button type="button" class="mode" data-n="4"><b>Komplett</b><small>32 Fragen · ca. 10 Min.</small></button>
+        </div>
+        <button class="go" id="goBtn" type="button">Quiz starten ▶</button>
+        <div class="best" id="bestStart"></div>
+      </div>
+      <div class="rules">
+        <h3>So funktioniert’s</h3>
+        <div class="rule"><div class="ic">⏱️</div><div><b>15 Sekunden</b> pro Frage. Läuft die Zeit ab, zählt die Frage als falsch.</div></div>
+        <div class="rule"><div class="ic">⚡</div><div><b>Zeitbonus:</b> Je schneller du richtig antwortest, desto mehr Punkte.</div></div>
+        <div class="rule"><div class="ic">🔥</div><div><b>Serie:</b> Ab 3 richtigen Antworten in Folge ×1,5, ab 5 sogar ×2.</div></div>
+        <div class="rule"><div class="ic">🃏</div><div><b>Zwei Joker:</b> 50:50 und +10 Sekunden, jeder einmal.</div></div>
+        <div class="topics" id="topicChips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="screen" id="s-quiz">
+  <div class="topbar">
+    <div class="who"><div class="avatar" id="av">?</div><span id="whoName"></span></div>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="stat fire" id="streakStat" title="Serie">🔥 0</div>
+    <div class="stat" id="ptsStat" title="Punkte">⭐ 0</div>
+  </div>
+  <div class="card qcard" id="qcard">
+    <div class="qhead">
+      <div class="qmeta">
+        <div class="qnum"><span id="qNum">Frage 1 / 16</span><span class="qtopic" id="qTopic"></span></div>
+        <p class="qtext" id="qText"></p>
+      </div>
+      <div class="timer" id="timer">
+        <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="tRing" cx="50" cy="50" r="42"/></svg>
+        <div class="num" id="tNum">15</div>
+      </div>
+    </div>
+    <div class="grid-wrap" id="gridWrap"></div>
+    <div class="opts" id="opts"></div>
+    <div class="foot">
+      <button class="joker" id="j50" type="button">🃏 50:50</button>
+      <button class="joker" id="jTime" type="button">⏱️ +10 s</button>
+      <div class="mult" id="multInfo"></div>
+    </div>
+    <div class="feedback" id="fb">
+      <div class="big" id="fbIcon"></div>
+      <div class="txt" id="fbTxt"></div>
+      <button class="next" id="nextBtn" type="button">Weiter ➜</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ERGEBNIS ================= -->
+<section class="screen" id="s-end">
+  <div class="card">
+    <div class="res-hero">
+      <div class="ring">
+        <svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="84"/><circle class="fg" id="resRing" cx="100" cy="100" r="84"/></svg>
+        <div class="in"><div><div class="pct" id="resPct">0 %</div><div class="pl">richtig</div></div></div>
+      </div>
+      <div>
+        <div class="eyebrow">Dein Ergebnis</div>
+        <h2 id="resTitle">Gut gemacht!</h2>
+        <div id="resSub" style="color:#cfeedd;font-size:17px"></div>
+        <div class="rank" id="resRank"></div>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi ok"><div class="v" id="kOk">0</div><div class="l">Richtig</div></div>
+      <div class="kpi no"><div class="v" id="kNo">0</div><div class="l">Falsch</div></div>
+      <div class="kpi pt"><div class="v" id="kPts">0</div><div class="l">Punkte</div></div>
+      <div class="kpi"><div class="v" id="kStreak">0</div><div class="l">Beste Serie</div></div>
+    </div>
+    <div class="sec-t">Abzeichen</div>
+    <div class="badges" id="badges"></div>
+    <div class="sec-t">Alle Fragen
+      <div class="filters">
+        <button type="button" class="sel" data-f="all">Alle</button>
+        <button type="button" data-f="ok">Richtig</button>
+        <button type="button" data-f="no">Falsch</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="actions">
+      <button class="btn pdf" id="pdfBtn" type="button">📄 Ergebnis als PDF herunterladen</button>
+      <button class="btn again" id="againBtn" type="button">↻ Nochmal spielen</button>
+      <div class="best2" id="bestEnd"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+"use strict";
+/* ============================================================
+   FRAGENPOOL – 8 Themen × 4 Fragen. Die erste Option ist richtig
+   (sie wird beim Anzeigen gemischt).
+   g = Mini-Tabelle: cols, rows, hl (markiert), v (Werte), q (?-Zellen)
+   ============================================================ */
+const TOPICS = ["Excel-Fenster","Zelladressen","Eingeben","Markieren & Ändern","Autoausfüllen","Notizen","Formatieren","Zahlenformate"];
+const POOL = [
+ // 1 Excel-Fenster & Arbeitsmappe
+ {t:0,q:"Wie heißt das Feld links oben, das die Adresse der aktiven Zelle anzeigt?",o:["Namenfeld","Bearbeitungsleiste","Statusleiste","Menüband"],e:"Das Namenfeld zeigt die Adresse, z. B. C3. Du kannst dort auch eine Adresse eintippen und mit Enter hinspringen."},
+ {t:0,q:"Wo siehst und bearbeitest du den Inhalt der aktiven Zelle?",o:["Bearbeitungsleiste","Namenfeld","Blattregister","Statusleiste"],e:"Die Bearbeitungsleiste (fx) zeigt immer den echten Inhalt der Zelle."},
+ {t:0,q:"Wie nennt man eine ganze Excel-Datei?",o:["Arbeitsmappe","Tabellenblatt","Zellbereich","Register"],e:"Die Datei ist die Arbeitsmappe. Darin liegen die Tabellenblätter, die du unten über die Register wechselst."},
+ {t:0,q:"Wie benennst du ein Tabellenblatt am schnellsten um?",o:["Doppelklick auf das Blattregister","Doppelklick in Zelle A1","Taste F2 im Namenfeld","Strg + N"],e:"Doppelklick auf den Blattnamen unten, neuen Namen tippen, Enter."},
+ // 2 Zelladressen
+ {t:1,q:"Welche Adresse hat die markierte Zelle?",o:["C4","4C","D3","C3"],e:"Zuerst die Spalte (Buchstabe), dann die Zeile (Zahl): C4.",g:{cols:5,rows:5,hl:["C4"]}},
+ {t:1,q:"Welche Adresse hat die Zelle in Spalte F und Zeile 9?",o:["F9","9F","F-9","Z9F"],e:"Spaltenbuchstabe vorne, Zeilennummer hinten: F9."},
+ {t:1,q:"Wie viele Zellen umfasst der markierte Bereich B2:C4?",o:["6","4","5","8"],e:"2 Spalten (B, C) mal 3 Zeilen (2, 3, 4) = 6 Zellen.",g:{cols:4,rows:5,hl:["B2","C2","B3","C3","B4","C4"]}},
+ {t:1,q:"Mit welcher Tastenkombination springst du zurück zur Zelle A1?",o:["Strg + Pos1","Strg + Ende","Alt + A","Umschalt + Enter"],e:"Strg + Pos1 führt zu A1, Strg + Ende zur letzten benutzten Zelle."},
+ // 3 Eingeben
+ {t:2,q:"Du tippst „1100 Wien“. Wie erkennt Excel diesen Inhalt?",o:["Als Text (steht links)","Als Zahl (steht rechts)","Als Datum","Als Formel"],e:"Zahl und Wort gemischt ergibt Text. Text steht linksbündig.",g:{cols:2,rows:2,v:{A1:["1100 Wien","l"],A2:["1100","r"]}}},
+ {t:2,q:"Wo steht eine Zahl, die du eintippst, in der Zelle?",o:["Rechts","Links","In der Mitte","Oben"],e:"Zahlen stehen rechtsbündig, Text linksbündig. So erkennst du sofort, was Excel erkannt hat."},
+ {t:2,q:"Mit welcher Taste bestätigst du eine Eingabe und springst nach rechts?",o:["Tab","Enter","Esc","Entf"],e:"Tab springt nach rechts, Enter nach unten, Esc bricht die Eingabe ab."},
+ {t:2,q:"Wie schreibst du in Österreich die Dezimalzahl eins Komma fünf in Excel?",o:["1,5","1.5","1;5","1:5"],e:"In österreichischen Einstellungen ist das Komma das Dezimalzeichen."},
+ // 4 Markieren & Ändern
+ {t:3,q:"Welche Taste hältst du gedrückt, um mehrere getrennte Bereiche zu markieren?",o:["Strg","Umschalt","Alt","Tab"],e:"Mit Strg fügst du getrennte Bereiche hinzu. Umschalt markiert alles zwischen zwei Zellen."},
+ {t:3,q:"Wie markierst du eine ganze Spalte?",o:["Klick auf den Spaltenkopf","Doppelklick in die Zelle","Klick auf das Namenfeld","Rechtsklick auf das Register"],e:"Ein Klick auf den Buchstaben oben markiert die ganze Spalte."},
+ {t:3,q:"Mit welcher Taste änderst du einen Zellinhalt, ohne alles neu zu tippen?",o:["F2","Entf","Esc","F12"],e:"F2 öffnet die Zelle zum Bearbeiten, der Cursor steht am Ende des Inhalts."},
+ {t:3,q:"Wie machst du den letzten Schritt rückgängig?",o:["Strg + Z","Strg + Y","Strg + X","Strg + R"],e:"Strg + Z ist Rückgängig. Das klappt in fast allen Programmen."},
+ // 5 Autoausfüllen
+ {t:4,q:"Wie heißt das kleine Quadrat unten rechts am Zellzeiger?",o:["Ausfüllkästchen","Ziehpunkt","Zellanker","Füllpinsel"],e:"Mit dem Ausfüllkästchen ziehst du Reihen und Kopien."},
+ {t:4,q:"A1 = 5, A2 = 10. Du markierst beide und ziehst nach unten. Was steht in A3 bis A5?",o:["15, 20, 25","5, 10, 5","10, 10, 10","11, 12, 13"],e:"Excel erkennt das Muster +5 und setzt es fort.",g:{cols:2,rows:5,v:{A1:["5","r"],A2:["10","r"]},q:["A3","A4","A5"]}},
+ {t:4,q:"In einer Zelle steht „Montag“. Was entsteht beim Ziehen nach unten?",o:["Dienstag, Mittwoch, Donnerstag …","Montag, Montag, Montag …","Montag1, Montag2 …","Eine Fehlermeldung"],e:"Wochentage und Monate kennt Excel als fertige Listen."},
+ {t:4,q:"Du ziehst ein Datum mit der rechten Maustaste und wählst „Wochentage ausfüllen“. Was passiert?",o:["Samstag und Sonntag werden übersprungen","Nur Sonntage werden eingetragen","Das Datum wird kopiert","Es entstehen Monatsnamen"],e:"„Wochentage ausfüllen“ trägt nur Montag bis Freitag ein."},
+ // 6 Notizen
+ {t:5,q:"Woran erkennst du, dass eine Zelle eine Notiz enthält?",o:["Rotes Dreieck oben rechts","Grüner Rahmen","Fette Schrift","Zeichen „####“"],e:"Das kleine rote Dreieck zeigt eine Notiz. Fahr mit der Maus darüber, dann erscheint sie."},
+ {t:5,q:"Wie fügst du eine neue Notiz ein?",o:["Rechtsklick auf die Zelle, „Neue Notiz“","Doppelklick auf das Register","Strg + N","Taste Entf"],e:"Rechtsklick, Neue Notiz (oder Umschalt + F2)."},
+ {t:5,q:"Wie zeigst du eine Notiz dauerhaft an?",o:["Rechtsklick, „Notiz ein-/ausblenden“","Zelle fett formatieren","Spalte verbreitern","Strg + 1"],e:"Mit „Notiz ein-/ausblenden“ bleibt sie sichtbar, bis du sie wieder ausblendest."},
+ {t:5,q:"Wofür ist eine Notiz gedacht?",o:["Für einen Hinweis zu einer Zelle","Zum Rechnen","Zum Färben der Zelle","Zum Speichern der Datei"],e:"Eine Notiz erklärt eine Zelle, z. B. mit einer Quelle oder Erinnerung."},
+ // 7 Formatieren
+ {t:6,q:"In einer Zelle steht „####“. Was bedeutet das?",o:["Die Spalte ist zu schmal","Es gibt einen Rechenfehler","Die Zelle ist gesperrt","Die Datei ist beschädigt"],e:"Kein Fehler! Die Zahl passt nicht in die Spalte. Spalte verbreitern."},
+ {t:6,q:"Wie stellst du die optimale Spaltenbreite am schnellsten ein?",o:["Doppelklick auf den rechten Rand des Spaltenkopfs","Doppelklick in die Zelle","Strg + B","Rechtsklick auf das Namenfeld"],e:"Der Doppelklick auf die Trennlinie im Spaltenkopf passt die Breite an den längsten Inhalt an."},
+ {t:6,q:"Mit welchem Befehl stellst du eine Überschrift mittig über mehrere Spalten?",o:["Verbinden und zentrieren","Textumbruch","Format übertragen","Zellen löschen"],e:"Verbinden und zentrieren nur für Überschriften verwenden, nicht in Datentabellen."},
+ {t:6,q:"Wie viele Farben sollte eine Tabelle laut unseren Gestaltungsregeln höchstens haben?",o:["2","1","4","So viele wie möglich"],e:"Die drei Regeln: höchstens zwei Farben, Kopfzeile hervorheben, Zahlen einheitlich formatieren."},
+ // 8 Zahlenformate
+ {t:7,q:"In der Zelle steht 0,2. Du wählst das Prozentformat. Was zeigt Excel an?",o:["20 %","0,2 %","2 %","200 %"],e:"0,2 entspricht 20 %. Das Format rechnet die Anzeige um."},
+ {t:7,q:"Eine Zelle enthält 3,14159 und zeigt nur 2 Dezimalstellen. Was steht in der Bearbeitungsleiste?",o:["3,14159","3,14","3","3,1"],e:"Anzeige ist nicht Wert: Das Format rundet nur die Anzeige. Excel rechnet mit 3,14159."},
+ {t:7,q:"Wie gibst du einen Preis von 2,49 € am besten ein?",o:["2,49 tippen und Währungsformat wählen","„2,49 Euro“ tippen","„2,49 €“ als Text tippen","„€ zwei neunundvierzig“ tippen"],e:"Nur die Zahl tippen, das Format setzt das €-Zeichen. „2,49 Euro“ wäre Text."},
+ {t:7,q:"Mit welcher Tastenkombination öffnest du den Dialog „Zellen formatieren“?",o:["Strg + 1","Strg + F","Alt + F4","Strg + P"],e:"Strg + 1 öffnet alle Formate: Zahl, Ausrichtung, Schrift, Rahmen, Füllung."}
+];
+
+/* ============================ Hilfen ============================ */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+const fmtInt = n => n.toLocaleString("de-AT");
+const LETTERS = ["A","B","C","D"];
+const TIME = 15;
+
+/* ============================ Ton ============================ */
+let soundOn = true, actx = null;
+function tone(freq, dur, type = "sine", vol = .08, delay = 0){
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + delay;
+    o.type = type; o.frequency.value = freq; o.connect(g); g.connect(actx.destination);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.start(t); o.stop(t + dur + .02);
+  } catch(e){}
+}
+const sfx = {
+  ok(){ tone(660,.12,"triangle"); tone(990,.18,"triangle",.08,.1); },
+  bad(){ tone(180,.28,"sawtooth",.05); },
+  tick(){ tone(1200,.05,"square",.03); },
+  end(){ [523,659,784,1047].forEach((f,i)=>tone(f,.25,"triangle",.08,i*.13)); }
+};
+$("soundBtn").onclick = () => { soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "🔊 Ton an" : "🔇 Ton aus"; };
+
+/* ============================ Start ============================ */
+let perTopic = 2;
+TOPICS.forEach(t => { const s = document.createElement("span"); s.className = "chip"; s.textContent = t; $("topicChips").appendChild(s); });
+document.querySelectorAll(".mode").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".mode").forEach(x => x.classList.remove("sel"));
+  b.classList.add("sel"); perTopic = +b.dataset.n;
+});
+function showBest(el){
+  const b = store.get("excelquiz_best");
+  el.textContent = b ? `🏅 Bestwert auf diesem Gerät: ${fmtInt(b.points)} Punkte (${b.pct} %) von ${b.name}` : "";
+}
+showBest($("bestStart"));
+$("nameIn").addEventListener("keydown", e => { if (e.key === "Enter") start(); });
+$("goBtn").onclick = start;
+
+/* ============================ Spielzustand ============================ */
+let S = null, timerRAF = null, tStart = 0, tLimit = TIME, lastTick = -1;
+
+function start(){
+  const name = $("nameIn").value.trim().replace(/\s+/g, " ");
+  if (name.length < 2) { $("nameErr").textContent = "Bitte gib deinen Namen ein."; $("nameIn").focus(); return; }
+  $("nameErr").textContent = "";
+  // aus jedem Thema gleich viele Fragen ziehen, dann mischen
+  let qs = [];
+  TOPICS.forEach((_, ti) => { qs = qs.concat(shuffle(POOL.filter(p => p.t === ti)).slice(0, perTopic)); });
+  qs = shuffle(qs).map(p => {
+    const opts = shuffle(p.o.map((txt, i) => ({ txt, ok: i === 0 })));
+    return { ...p, opts };
+  });
+  S = { name, qs, i: 0, pts: 0, streak: 0, best: 0, ans: [], j50: true, jTime: true, jokerUsed: false, started: new Date(), mode: perTopic === 2 ? "Kurz" : "Komplett" };
+  $("whoName").textContent = name;
+  $("av").textContent = name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  $("j50").disabled = false; $("jTime").disabled = false;
+  updateStats();
+  show("s-quiz");
+  render();
+}
+function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); }
+
+function updateStats(){
+  $("ptsStat").textContent = "⭐ " + fmtInt(S.pts);
+  $("streakStat").textContent = "🔥 " + S.streak;
+  const m = mult(S.streak + 1);
+  $("multInfo").textContent = m > 1 ? `Nächste richtige Antwort: ×${String(m).replace(".", ",")}` : "Serie ab 3 richtigen: ×1,5";
+}
+const mult = s => s >= 5 ? 2 : s >= 3 ? 1.5 : 1;
+
+/* ============================ Frage anzeigen ============================ */
+function cellsOf(spec){ return spec || []; }
+function renderGrid(g){
+  const wrap = $("gridWrap"); wrap.innerHTML = "";
+  if (!g) return;
+  const t = document.createElement("table"); t.className = "xl";
+  const hr = document.createElement("tr");
+  hr.appendChild(Object.assign(document.createElement("th"), { className: "rh" }));
+  for (let c = 0; c < g.cols; c++) hr.appendChild(Object.assign(document.createElement("th"), { textContent: String.fromCharCode(65 + c) }));
+  t.appendChild(hr);
+  for (let r = 1; r <= g.rows; r++) {
+    const tr = document.createElement("tr");
+    tr.appendChild(Object.assign(document.createElement("th"), { className: "rh", textContent: r }));
+    for (let c = 0; c < g.cols; c++) {
+      const ref = String.fromCharCode(65 + c) + r, td = document.createElement("td");
+      if (cellsOf(g.hl).includes(ref)) td.classList.add("hl");
+      if (g.v && g.v[ref]) { td.textContent = g.v[ref][0]; td.classList.add(g.v[ref][1]); }
+      if (cellsOf(g.q).includes(ref)) { td.textContent = "?"; td.classList.add("q"); }
+      tr.appendChild(td);
+    }
+    t.appendChild(tr);
+  }
+  wrap.appendChild(t);
+}
+
+function render(){
+  const q = S.qs[S.i];
+  S.locked = false;
+  $("qNum").textContent = `Frage ${S.i + 1} / ${S.qs.length}`;
+  $("qTopic").textContent = TOPICS[q.t];
+  $("qText").textContent = q.q;
+  $("progBar").style.width = (S.i / S.qs.length * 100) + "%";
+  renderGrid(q.g);
+  const box = $("opts"); box.innerHTML = "";
+  q.opts.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button";
+    b.innerHTML = `<span class="k">${LETTERS[k]}</span>`;
+    b.appendChild(document.createTextNode(o.txt));
+    b.onclick = () => answer(k);
+    box.appendChild(b);
+  });
+  $("fb").classList.remove("on", "good", "bad");
+  $("j50").disabled = !S.j50 || q.opts.length < 3;
+  $("jTime").disabled = !S.jTime;
+  updateStats();
+  startTimer(TIME);
+}
+
+/* ============================ Countdown ============================ */
+const RING = 2 * Math.PI * 42;
+$("tRing").style.strokeDasharray = RING;
+function startTimer(sec){
+  cancelAnimationFrame(timerRAF);
+  tStart = performance.now(); tLimit = sec; lastTick = -1;
+  const loop = now => {
+    const left = Math.max(0, tLimit - (now - tStart) / 1000);
+    drawTimer(left);
+    if (left <= 0) { timeout(); return; }
+    timerRAF = requestAnimationFrame(loop);
+  };
+  timerRAF = requestAnimationFrame(loop);
+}
+function drawTimer(left){
+  const shown = Math.ceil(left);
+  $("tNum").textContent = shown;
+  $("tRing").style.strokeDashoffset = RING * (1 - Math.min(1, left / TIME));
+  const t = $("timer");
+  t.classList.toggle("warn", left <= 8 && left > 4);
+  t.classList.toggle("danger", left <= 4);
+  if (shown <= 3 && shown > 0 && shown !== lastTick) { lastTick = shown; sfx.tick(); }
+}
+const timeLeft = () => Math.max(0, tLimit - (performance.now() - tStart) / 1000);
+function stopTimer(){ cancelAnimationFrame(timerRAF); }
+
+/* ============================ Joker ============================ */
+$("j50").onclick = () => {
+  if (!S.j50 || S.locked) return;
+  const q = S.qs[S.i], btns = [...$("opts").children];
+  const wrong = shuffle(q.opts.map((o, k) => o.ok ? -1 : k).filter(k => k >= 0));
+  wrong.slice(0, q.opts.length >= 4 ? 2 : 1).forEach(k => { btns[k].classList.add("gone"); btns[k].disabled = true; });
+  S.j50 = false; S.jokerUsed = true; $("j50").disabled = true;
+};
+$("jTime").onclick = () => {
+  if (!S.jTime || S.locked) return;
+  tLimit += 10; S.jTime = false; S.jokerUsed = true; $("jTime").disabled = true;
+  floater("+10 s", "#2f6fde");
+};
+
+/* ============================ Antworten ============================ */
+function floater(txt, color){
+  const f = document.createElement("div"); f.className = "floater"; f.textContent = txt;
+  if (color) f.style.color = color;
+  $("qcard").appendChild(f); setTimeout(() => f.remove(), 1200);
+}
+function answer(k){
+  if (S.locked) return;
+  S.locked = true; stopTimer();
+  const q = S.qs[S.i], left = timeLeft(), used = tLimit - left;
+  const ok = q.opts[k].ok;
+  let pts = 0;
+  if (ok) {
+    S.streak++; S.best = Math.max(S.best, S.streak);
+    pts = Math.round((100 + Math.round(Math.min(left, TIME) * 10)) * mult(S.streak));
+    S.pts += pts;
+    sfx.ok(); floater("+" + pts);
+    if (S.streak === 3 || S.streak === 5) { $("streakStat").classList.remove("big"); void $("streakStat").offsetWidth; $("streakStat").classList.add("big"); }
+  } else { S.streak = 0; sfx.bad(); }
+  record(q, k, ok, used, false, pts);
+  reveal(k, ok);
+}
+function timeout(){
+  if (S.locked) return;
+  S.locked = true; S.streak = 0; sfx.bad();
+  const q = S.qs[S.i];
+  record(q, -1, false, tLimit, true, 0);
+  reveal(-1, false, true);
+}
+function record(q, k, ok, used, to, pts){
+  S.ans.push({ topic: TOPICS[q.t], q: q.q, yours: k >= 0 ? q.opts[k].txt : null, right: q.opts.find(o => o.ok).txt, ok, used, timeout: to, pts });
+}
+function reveal(k, ok, to){
+  const q = S.qs[S.i], btns = [...$("opts").children];
+  btns.forEach((b, i) => { b.disabled = true; if (q.opts[i].ok) b.classList.add("ok"); });
+  if (k >= 0 && !ok) { btns[k].classList.add("bad", "shake"); }
+  $("j50").disabled = true; $("jTime").disabled = true;
+  const fb = $("fb");
+  fb.classList.add("on", ok ? "good" : "bad");
+  $("fbIcon").textContent = ok ? (S.streak >= 5 ? "🔥" : "✅") : (to ? "⏰" : "❌");
+  const head = ok ? (S.streak >= 3 ? `Richtig! Serie ${S.streak} 🔥` : "Richtig!") : (to ? "Zeit abgelaufen!" : "Leider falsch.");
+  $("fbTxt").innerHTML = "";
+  const b = document.createElement("b"); b.textContent = head; $("fbTxt").appendChild(b);
+  $("fbTxt").appendChild(document.createTextNode(q.e));
+  $("nextBtn").textContent = S.i + 1 < S.qs.length ? "Weiter ➜" : "Zum Ergebnis 🏁";
+  updateStats();
+  setTimeout(() => $("nextBtn").focus(), 50);
+}
+$("nextBtn").onclick = () => { S.i++; if (S.i < S.qs.length) render(); else finish(); };
+document.addEventListener("keydown", e => {
+  if (!S || !$("s-quiz").classList.contains("on")) return;
+  if (!S.locked) {
+    const k = "1234".indexOf(e.key) >= 0 ? "1234".indexOf(e.key) : "abcd".indexOf(e.key.toLowerCase());
+    const btn = $("opts").children[k];
+    if (k >= 0 && btn && !btn.disabled) answer(k);
+  }
+});
+
+/* ============================ Ergebnis ============================ */
+function rankOf(p){
+  if (p === 100) return { e: "👑", n: "Excel-Legende" };
+  if (p >= 85) return { e: "🏆", n: "Excel-Champion" };
+  if (p >= 70) return { e: "🥇", n: "Formatierungs-Profi" };
+  if (p >= 50) return { e: "📊", n: "Tabellen-Lehrling" };
+  return { e: "🌱", n: "Zellen-Neuling" };
+}
+function badgesOf(){
+  const okCount = S.ans.filter(a => a.ok).length, p = Math.round(okCount / S.ans.length * 100);
+  const topicsOk = new Set(S.ans.filter(a => a.ok).map(a => a.topic));
+  return [
+    { e: "⚡", n: "Blitzschnell", d: "Richtig in unter 3 Sekunden", on: S.ans.some(a => a.ok && a.used < 3) },
+    { e: "🔥", n: "Serienmeister", d: "5 richtige in Folge", on: S.best >= 5 },
+    { e: "⏱️", n: "Immer pünktlich", d: "Keine Zeit abgelaufen", on: !S.ans.some(a => a.timeout) },
+    { e: "🧠", n: "Ohne Joker", d: "Mind. 70 % ohne Joker", on: !S.jokerUsed && p >= 70 },
+    { e: "🎯", n: "Allrounder", d: "In jedem Thema mind. 1 richtig", on: topicsOk.size === TOPICS.length },
+    { e: "💯", n: "Fehlerfrei", d: "Alles richtig", on: p === 100 }
+  ];
+}
+function finish(){
+  stopTimer();
+  $("progBar").style.width = "100%";
+  const ok = S.ans.filter(a => a.ok).length, no = S.ans.length - ok, pct = Math.round(ok / S.ans.length * 100);
+  S.result = { ok, no, pct, rank: rankOf(pct), badges: badgesOf(), ended: new Date() };
+  show("s-end");
+  const R = 2 * Math.PI * 84, ring = $("resRing");
+  ring.style.strokeDasharray = R; ring.style.strokeDashoffset = R;
+  requestAnimationFrame(() => requestAnimationFrame(() => { ring.style.strokeDashoffset = R * (1 - pct / 100); }));
+  countUp($("resPct"), pct, " %");
+  countUp($("kPts"), S.pts, "");
+  $("kOk").textContent = ok; $("kNo").textContent = no; $("kStreak").textContent = S.best;
+  $("resTitle").textContent = pct >= 85 ? `Großartig, ${S.name.split(" ")[0]}!` : pct >= 50 ? `Gut gemacht, ${S.name.split(" ")[0]}!` : `Dranbleiben, ${S.name.split(" ")[0]}!`;
+  $("resSub").textContent = `${ok} von ${S.ans.length} Fragen richtig · Modus ${S.mode}`;
+  $("resRank").textContent = `${S.result.rank.e}  Rang: ${S.result.rank.n}`;
+  const bx = $("badges"); bx.innerHTML = "";
+  S.result.badges.forEach(b => {
+    const d = document.createElement("div"); d.className = "badge" + (b.on ? "" : " off");
+    d.innerHTML = `<span class="e">${b.e}</span><div><b></b><span></span></div>`;
+    d.querySelector("b").textContent = b.n; d.querySelector("span:last-child").textContent = b.d;
+    bx.appendChild(d);
+  });
+  renderList("all");
+  const best = store.get("excelquiz_best");
+  if (!best || S.pts > best.points) store.set("excelquiz_best", { name: S.name, points: S.pts, pct });
+  showBest($("bestEnd")); showBest($("bestStart"));
+  sfx.end();
+  if (pct >= 50) confetti(pct >= 85 ? 220 : 120);
+}
+function countUp(el, target, suffix){
+  const t0 = performance.now(), dur = 1400;
+  const step = now => { const k = Math.min(1, (now - t0) / dur), v = Math.round(target * (1 - Math.pow(1 - k, 3))); el.textContent = fmtInt(v) + suffix; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function renderList(f){
+  const box = $("list"); box.innerHTML = "";
+  S.ans.forEach((a, i) => {
+    if (f === "ok" && !a.ok) return; if (f === "no" && a.ok) return;
+    const r = document.createElement("div"); r.className = "row";
+    r.innerHTML = `<div class="n">${i + 1}</div><div><div class="qq"></div><div class="aa"></div></div><div class="st ${a.ok ? "y" : "n"}">${a.ok ? "✓" : "✗"}</div>`;
+    r.querySelector(".qq").textContent = a.q;
+    const aa = r.querySelector(".aa");
+    if (a.ok) { aa.appendChild(Object.assign(document.createElement("span"), { className: "right", textContent: "✓ " + a.right })); aa.appendChild(document.createTextNode(`  ·  ${a.used.toFixed(1).replace(".", ",")} s  ·  +${a.pts} Punkte`)); }
+    else {
+      aa.appendChild(Object.assign(document.createElement("span"), { className: "yours wrong", textContent: a.timeout ? "Zeit abgelaufen" : a.yours }));
+      aa.appendChild(document.createTextNode("  →  richtig: "));
+      aa.appendChild(Object.assign(document.createElement("span"), { className: "right", textContent: a.right }));
+    }
+    box.appendChild(r);
+  });
+  if (!box.children.length) box.innerHTML = '<div style="padding:18px 0;color:var(--muted)">Keine Fragen in dieser Ansicht.</div>';
+}
+document.querySelectorAll(".filters button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".filters button").forEach(x => x.classList.remove("sel"));
+  b.classList.add("sel"); renderList(b.dataset.f);
+});
+$("againBtn").onclick = () => { show("s-start"); $("nameIn").focus(); };
+$("pdfBtn").onclick = () => downloadPDF();
+
+/* ============================ Konfetti ============================ */
+function confetti(n){
+  const cv = $("confetti"), cx = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#f5b301", "#ffd65a", "#21a366", "#7fd6a6", "#ffffff", "#2f6fde"];
+  const P = Array.from({ length: n }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, vy: 2 + Math.random() * 3, vx: -1.5 + Math.random() * 3, r: Math.random() * 6, vr: -.15 + Math.random() * .3, c: cols[n % cols.length] }));
+  P.forEach((p, i) => p.c = cols[i % cols.length]);
+  const t0 = performance.now();
+  (function loop(now){
+    cx.clearRect(0, 0, cv.width, cv.height);
+    P.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore(); });
+    if (now - t0 < 4500) requestAnimationFrame(loop); else cx.clearRect(0, 0, cv.width, cv.height);
+  })(t0);
+}
+
+/* ============================================================
+   PDF – eigener kleiner PDF-Schreiber (funktioniert ohne Internet)
+   Helvetica mit WinAnsi-Kodierung, damit Umlaute klappen.
+   ============================================================ */
+const WIN = { "€":128, "‚":130, "„":132, "…":133, "•":149, "‘":145, "’":146, "“":147, "”":148, "–":150, "—":151 };
+function pdfStr(s){
+  let o = "";
+  for (const ch of String(s)) {
+    let c = WIN[ch] || ch.codePointAt(0);
+    if (c > 255) c = 63;
+    const x = String.fromCharCode(c);
+    o += (x === "(" || x === ")" || x === "\\") ? "\\" + x : x;
+  }
+  return o;
+}
+function textW(s, size, bold){
+  let w = 0;
+  for (const ch of String(s)) {
+    if ("iljtfI.,:;'!|() ".includes(ch)) w += .29;
+    else if ("mwMWÖÄÜOQGDHNU%@".includes(ch)) w += .8;
+    else if (ch >= "A" && ch <= "Z") w += .67;
+    else w += .54;
+  }
+  return w * size * (bold ? 1.06 : 1);
+}
+function wrap(s, size, maxW, bold){
+  const words = String(s).split(" "), lines = []; let cur = "";
+  words.forEach(w => {
+    const t = cur ? cur + " " + w : w;
+    if (textW(t, size, bold) <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; }
+  });
+  if (cur) lines.push(cur);
+  return lines;
+}
+function hex(c){ return [1, 3, 5].map(i => (parseInt(c.slice(i, i + 2), 16) / 255).toFixed(3)).join(" "); }
+
+function buildPDF(){
+  const W = 595.28, H = 841.89, M = 40;
+  const pages = []; let ops = null, y = 0;
+  const C = { dark: "#0f3d2a", green: "#17633f", light: "#e3f5ea", gold: "#f5b301", coral: "#e5484d", coralBg: "#fdecec", ink: "#16261e", muted: "#5b6d63", line: "#d9e6dd", white: "#ffffff" };
+  const rect = (x, yy, w, h, col) => ops.push(`${hex(col)} rg ${x.toFixed(2)} ${yy.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
+  const text = (s, x, yy, size, col, bold) => ops.push(`BT /${bold ? "F2" : "F1"} ${size} Tf ${hex(col)} rg 1 0 0 1 ${x.toFixed(2)} ${yy.toFixed(2)} Tm (${pdfStr(s)}) Tj ET`);
+  const textR = (s, xr, yy, size, col, bold) => text(s, xr - textW(s, size, bold), yy, size, col, bold);
+  const textC = (s, xc, yy, size, col, bold) => text(s, xc - textW(s, size, bold) / 2, yy, size, col, bold);
+  const hline = (x1, x2, yy, col) => ops.push(`${hex(col)} RG 0.6 w ${x1} ${yy.toFixed(2)} m ${x2} ${yy.toFixed(2)} l S`);
+  const newPage = () => { ops = []; pages.push(ops); y = H - M; };
+
+  const R = S.result, dt = R.ended;
+  const dateStr = dt.toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit", year: "numeric" }) + ", " + dt.toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
+
+  // ---- Seite 1: Kopf
+  newPage();
+  rect(0, H - 120, W, 120, C.dark);
+  rect(0, H - 124, W, 4, C.gold);
+  text("2. KLASSE HLW · EXCEL-GRUNDLAGEN", M, H - 46, 9, "#7fd6a6", true);
+  text("Excel-Quiz · Ergebnis", M, H - 76, 26, C.white, true);
+  text(`${S.name}   ·   ${dateStr}   ·   Modus ${S.mode} (${S.ans.length} Fragen)`, M, H - 100, 10.5, "#cfeedd", false);
+  // Prozent-Kreis als Kachel rechts
+  rect(W - M - 110, H - 108, 110, 84, C.gold);
+  textC(R.pct + " %", W - M - 55, H - 70, 28, C.dark, true);
+  textC("RICHTIG", W - M - 55, H - 90, 9, C.dark, true);
+  y = H - 150;
+
+  // ---- Kennzahlen
+  const kp = [["Richtig", String(R.ok), C.green], ["Falsch", String(R.no), C.coral], ["Punkte", fmtInt(S.pts), "#b07f00"], ["Beste Serie", String(S.best), C.ink]];
+  const kw = (W - 2 * M - 3 * 10) / 4;
+  kp.forEach((k, i) => {
+    const x = M + i * (kw + 10);
+    rect(x, y - 58, kw, 58, C.line); rect(x + 1, y - 57, kw - 2, 56, C.white);
+    text(k[1], x + 14, y - 32, 22, k[2], true);
+    text(k[0].toUpperCase(), x + 14, y - 49, 8.5, C.muted, true);
+  });
+  y -= 82;
+
+  // ---- Rang und Balken
+  text("Rang: " + R.rank.n, M, y, 14, C.dark, true);
+  const bw = W - 2 * M - 200, bx = M + 200;
+  rect(bx, y - 2, bw, 10, C.line); rect(bx, y - 2, bw * R.pct / 100, 10, C.green);
+  y -= 26;
+
+  // ---- Abzeichen
+  const got = R.badges.filter(b => b.on);
+  text("Abzeichen:", M, y, 10.5, C.muted, true);
+  let bxp = M + 70;
+  if (!got.length) text("noch keine – beim nächsten Mal!", bxp, y, 10.5, C.muted, false);
+  got.forEach(b => {
+    const w = textW(b.n, 9.5, true) + 18;
+    if (bxp + w > W - M) { y -= 20; bxp = M + 70; }
+    rect(bxp, y - 5, w, 17, C.light); text(b.n, bxp + 9, y, 9.5, C.green, true);
+    bxp += w + 6;
+  });
+  y -= 30;
+
+  // ---- Themen-Übersicht
+  text("Ergebnis nach Themen", M, y, 12, C.dark, true); y -= 8;
+  const tw = (W - 2 * M - 10) / 2;
+  TOPICS.forEach((t, i) => {
+    const list = S.ans.filter(a => a.topic === t); if (!list.length) return;
+    const okc = list.filter(a => a.ok).length, col = i % 2, x = M + col * (tw + 10);
+    if (col === 0) y -= 22;
+    text(t, x, y, 9.5, C.ink, false);
+    textR(`${okc}/${list.length}`, x + tw, y, 9.5, okc === list.length ? C.green : okc === 0 ? C.coral : C.ink, true);
+    rect(x, y - 7, tw, 3, C.line); rect(x, y - 7, tw * okc / list.length, 3, okc === list.length ? C.green : C.gold);
+  });
+  y -= 34;
+
+  // ---- Tabelle aller Fragen
+  const cols = [{ w: 22, h: "Nr." }, { w: 215, h: "Frage" }, { w: 105, h: "Deine Antwort" }, { w: 105, h: "Richtige Antwort" }, { w: 68, h: "Ergebnis" }];
+  const xs = []; let acc = M; cols.forEach(c => { xs.push(acc); acc += c.w; });
+  const header = () => {
+    rect(M, y - 18, W - 2 * M, 20, C.green);
+    cols.forEach((c, i) => text(c.h, xs[i] + 5, y - 12, 9, C.white, true));
+    y -= 22;
+  };
+  text("Alle Fragen im Überblick", M, y, 12, C.dark, true); y -= 10;
+  header();
+  S.ans.forEach((a, i) => {
+    const qL = wrap(a.q, 8.6, cols[1].w - 10, false);
+    const yL = wrap(a.timeout ? "Zeit abgelaufen" : a.yours, 8.6, cols[2].w - 10, false);
+    const rL = wrap(a.right, 8.6, cols[3].w - 10, true);
+    const n = Math.max(qL.length + 1, yL.length, rL.length);
+    const rh = n * 11 + 10;
+    if (y - rh < M + 30) { newPage(); header(); }
+    if (i % 2 === 1) rect(M, y - rh + 2, W - 2 * M, rh, "#f4f8f5");
+    const top = y - 11;
+    text(String(i + 1), xs[0] + 6, top, 9, C.muted, true);
+    text(a.topic.toUpperCase(), xs[1] + 5, top, 7, C.muted, true);
+    qL.forEach((l, k) => text(l, xs[1] + 5, top - 11 * (k + 1), 8.6, C.ink, false));
+    yL.forEach((l, k) => text(l, xs[2] + 5, top - 11 * k, 8.6, a.ok ? C.ink : C.coral, false));
+    rL.forEach((l, k) => text(l, xs[3] + 5, top - 11 * k, 8.6, C.green, true));
+    rect(xs[4] + 5, top - 4, 56, 15, a.ok ? C.light : C.coralBg);
+    textC(a.ok ? "richtig" : "falsch", xs[4] + 33, top, 8.6, a.ok ? C.green : C.coral, true);
+    y -= rh;
+    hline(M, W - M, y + 2, C.line);
+  });
+
+  // ---- Fußzeilen mit Seitenzahl
+  pages.forEach((p, i) => {
+    ops = p;
+    hline(M, W - M, 34, C.line);
+    text("Excel-Quiz · 2. Klasse HLW · " + S.name, M, 22, 8, C.muted, false);
+    textR(`Seite ${i + 1} von ${pages.length}`, W - M, 22, 8, C.muted, false);
+  });
+
+  // ---- PDF zusammensetzen
+  const objs = [];
+  const add = s => { objs.push(s); return objs.length; };
+  add("<< /Type /Catalog /Pages 2 0 R >>");
+  add("PAGES");
+  const f1 = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+  const f2 = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  const kids = [];
+  pages.forEach(p => {
+    const stream = p.join("\n");
+    const c = add(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+    kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${c} 0 R >>`));
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.map(k => k + " 0 R").join(" ")}] /Count ${kids.length} >>`;
+  let out = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n"; const offs = [];
+  objs.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("");
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info << /Title (${pdfStr("Excel-Quiz Ergebnis - " + S.name)}) >> >>\nstartxref\n${xref}\n%%EOF`;
+  const bytes = new Uint8Array(out.length);
+  for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+  return bytes;
+}
+function downloadPDF(){
+  const bytes = buildPDF();
+  const blob = new Blob([bytes], { type: "application/pdf" });
+  const safe = S.name.replace(/[^A-Za-z0-9ÄÖÜäöüß_-]+/g, "_").replace(/^_+|_+$/g, "") || "Ergebnis";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Excel-Quiz_${safe}.pdf`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+</script>
+</body>
+</html>
