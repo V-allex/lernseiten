@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS Word Abschluss-Quiz</title>
+<link rel="icon" type="image/png" href="../../bilder/favicon.png">
+    <style>
+    :root {
+        --color-primary: #251919;
+        --color-secondary: #4a3633;
+        --color-accent: #ffb347;
+        --shadow-soft: 0 20px 80px rgba(0,0,0,0.25);
+        --shadow-lift: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+        font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+        background:linear-gradient(135deg,#fff8ef 0%,#4a3633 100%);
+        min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px;
+    }
+    .container {
+        background:white; border-radius:20px; box-shadow:var(--shadow-soft);
+        max-width:1000px; width:100%; padding:50px;
+        transition:box-shadow 0.4s ease-out;
+    }
+    h1 {
+        color:var(--color-primary); text-align:center; margin-bottom:40px;
+        font-size:2.2em; text-transform:uppercase; letter-spacing:2px;
+        text-shadow:1px 1px 2px rgba(0,0,0,0.1);
+    }
+    .screen { display:none; }
+    .screen.active { display:block; }
+    .welcome-section { text-align:center; }
+    .image-layout {
+        display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0;
+    }
+    .image-box {
+        position:relative; background-color:#F5F5DC; border-radius:15px; overflow:hidden;
+        min-height:100px; display:flex; justify-content:center; align-items:center;
+        border:1px solid #e0e0e0; box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    }
+    .image-box img { max-width:120%; max-height:120px; height:auto; object-fit:contain; padding:10px; }
+    .time-section {
+        position:absolute; top:5px; right:5px; background-color:var(--color-accent);
+        color:#333; padding:5px 10px; border-radius:8px; font-weight:bold; font-size:1.1em;
+        box-shadow:0 2px 5px rgba(0,0,0,0.2); display:flex; align-items:center; gap:5px; transform:rotate(2deg);
+    }
+    .welcome-text { font-size:1.8em; font-weight:500; margin:30px 0 15px 0; color:#333; }
+    .small-text { font-size:1.2em; color:#7f8c8d; margin-bottom:40px; }
+    .big-start-btn, button#startBtn {
+        background:linear-gradient(135deg,var(--color-primary) 0%,var(--color-secondary) 100%);
+        color:white; border:none; padding:25px 70px; border-radius:50px; font-size:1.8em;
+        cursor:pointer; transition:all 0.3s cubic-bezier(.25,.8,.25,1); font-weight:bold;
+        box-shadow:0 10px 20px rgba(0,0,0,0.19),0 6px 6px rgba(0,0,0,0.23);
+        text-transform:uppercase; letter-spacing:1px;
+    }
+    .big-start-btn:hover, button#startBtn:hover {
+        transform:translateY(-7px) scale(1.02);
+        box-shadow:0 14px 28px rgba(0,0,0,0.25),0 10px 10px rgba(0,0,0,0.22);
+    }
+    #nameScreen { text-align:center; }
+    .input-group { max-width:450px; margin:0 auto 30px auto; }
+    label { display:block; margin-bottom:15px; color:#333; font-weight:600; font-size:1.2em; text-align:left; }
+    input[type="text"] { width:100%; padding:25px; border:2px solid #ddd; border-radius:10px; font-size:1.1em; transition:border-color 0.2s; }
+    .screen#nameScreen button#startBtn { padding:18px 50px; font-size:1.3em; width:auto; border-radius:40px; margin-top:20px; }
+    .button-container { display:flex; justify-content:space-between; gap:60px; margin-top:40px; }
+    .button-container button {
+        background:var(--color-primary); color:white; border:none; padding:20px 30px;
+        border-radius:8px; font-size:1.1em; cursor:pointer; transition:all 0.2s ease-in-out;
+        font-weight:700; box-shadow:var(--shadow-lift); flex:1;
+    }
+    .button-container button:hover { background:var(--color-secondary); transform:translateY(-2px); box-shadow:0 8px 15px rgba(0,0,0,0.2); }
+    .back-btn { background:linear-gradient(135deg,#95a5a6 0%,#7f8c8d 100%); }
+    .back-btn:hover { background:#7f8c8d; box-shadow:0 8px 15px rgba(127,140,141,0.4); }
+
+    /* Standard answer buttons */
+    .answer-btn {
+        background:#ffffff; color:#333; border:2px solid #ddd; padding:18px;
+        text-align:left; transition:all 0.2s; width:100%; font-size:1.1em;
+        border-radius:10px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.08); margin-bottom:12px;
+    }
+    .answer-btn:hover:not(.selected) { background:#fff1dc; border-color:var(--color-primary); transform:translateY(-1px); }
+    .answer-btn.selected {
+        background:linear-gradient(90deg,var(--color-primary) 0%,#4a3633 100%);
+        color:white; border:2px solid white; box-shadow:0 5px 15px rgba(0,0,0,0.3); transform:scale(1.005);
+    }
+
+    /* True/False buttons */
+    .tf-container { display:flex; gap:20px; margin-top:10px; }
+    .tf-btn {
+        flex:1; padding:22px; font-size:1.3em; font-weight:700; border:3px solid #ddd;
+        border-radius:15px; cursor:pointer; background:#fff; transition:all 0.2s; text-align:center;
+    }
+    .tf-btn.true-btn:hover:not(.selected) { background:#e8f5e9; border-color:#27ae60; }
+    .tf-btn.false-btn:hover:not(.selected) { background:#ffebee; border-color:#e74c3c; }
+    .tf-btn.true-btn.selected { background:#27ae60; color:white; border-color:#27ae60; box-shadow:0 5px 15px rgba(39,174,96,0.4); }
+    .tf-btn.false-btn.selected { background:#e74c3c; color:white; border-color:#e74c3c; box-shadow:0 5px 15px rgba(231,76,60,0.4); }
+
+    /* Image choice buttons */
+    .image-answers { display:flex; gap:15px; margin-top:10px; flex-wrap:wrap; }
+    .img-choice-btn {
+        flex:1; min-width:200px; padding:12px; border:3px solid #ddd; border-radius:15px;
+        cursor:pointer; background:#fff; transition:all 0.2s; text-align:center;
+        box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    }
+    .img-choice-btn img { width:100%; max-height:160px; object-fit:contain; border-radius:8px; display:block; margin-bottom:8px; }
+    .img-choice-btn .img-label { font-size:1em; color:#555; font-weight:600; }
+    .img-choice-btn:hover:not(.selected) { border-color:var(--color-primary); background:#fff1dc; transform:translateY(-3px); }
+    .img-choice-btn.selected { border-color:var(--color-primary); background:linear-gradient(135deg,#e8f0fe,#d0e2ff); box-shadow:0 6px 18px rgba(0,120,212,0.35); transform:translateY(-3px); }
+
+    /* Badge for question type */
+    .type-badge {
+        display:inline-block; padding:4px 14px; border-radius:20px; font-size:0.85em;
+        font-weight:700; margin-bottom:12px; letter-spacing:1px;
+    }
+    .badge-mc { background:#e3f2fd; color:#1565c0; }
+    .badge-tf { background:#e8f5e9; color:#2e7d32; }
+    .badge-img { background:#fff3e0; color:#e65100; }
+
+    .question-number { color:var(--color-primary); font-weight:700; margin-bottom:8px; font-size:1.5em; }
+    .question-text {
+        font-size:1.3em; color:#333; margin-bottom:20px; font-weight:600; padding:15px;
+        background-color:#f7f7f7; border-left:5px solid var(--color-primary); border-radius:8px;
+    }
+    .progress { margin-bottom:20px; }
+    .progress-bar-wrap { background:#e0e0e0; border-radius:10px; height:10px; margin-top:8px; }
+    .progress-bar { height:10px; border-radius:10px; background:linear-gradient(90deg,var(--color-primary),var(--color-secondary)); transition:width 0.5s; }
+
+    .score-circle { position:relative; width:200px; height:200px; margin:40px auto; }
+    .score-text { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+    .score-number { font-size:3.5em; font-weight:bold; color:var(--color-primary); line-height:1; }
+    .score-label { font-size:1.2em; color:#666; margin-top:5px; }
+    .result-details { display:flex; justify-content:center; gap:40px; margin:30px 0; flex-wrap:wrap; }
+    .detail-box { background:linear-gradient(135deg,#fff8ef 0%,#ffe2b5 100%); padding:20px 30px; border-radius:15px; text-align:center; box-shadow:0 5px 15px rgba(0,0,0,0.1); min-width:150px; }
+    .detail-number { font-size:2.5em; font-weight:bold; margin-bottom:5px; }
+    .detail-box.correct .detail-number { color:#27ae60; }
+    .detail-box.wrong .detail-number { color:#e74c3c; }
+    .detail-label { font-size:1.1em; color:#555; font-weight:600; }
+    .result-message { font-size:1.5em; color:#333; margin:30px 0; font-weight:600; text-align:center; }
+    .codewort {
+        font-size:2.2em; color:#251919; background:#fff1dc; padding:25px;
+        border-radius:15px; margin:40px 0; border:4px dashed var(--color-secondary);
+        box-shadow:0 5px 15px rgba(0,0,0,0.1); text-align:center;
+    }
+    #showDetailsBtn {
+        background:linear-gradient(135deg,#4CAF50 0%,#45a049 100%); color:white; border:none;
+        padding:22px 50px; border-radius:50px; font-size:1.4em; cursor:pointer;
+        transition:all 0.3s ease; box-shadow:0 8px 20px rgba(76,175,80,0.5);
+        font-weight:bold; text-transform:uppercase; letter-spacing:2px;
+        margin-top:30px; display:block; margin-left:auto; margin-right:auto;
+    }
+    #showDetailsBtn:hover { transform:translateY(-4px); box-shadow:0 12px 25px rgba(76,175,80,0.6); }
+    #restartBtn {
+        background:linear-gradient(135deg,#251919 0%,#4a3633 100%); color:white; border:none;
+        padding:18px 40px; border-radius:50px; font-size:1.2em; cursor:pointer;
+        transition:all 0.3s ease; box-shadow:0 5px 15px rgba(0,120,212,0.4);
+        font-weight:bold; text-transform:uppercase; letter-spacing:1px;
+        margin-top:30px; display:block; margin-left:auto; margin-right:auto;
+    }
+    #restartBtn:hover { transform:translateY(-3px); }
+    .question-review {
+        background:white; border-radius:15px; padding:25px; margin-bottom:20px;
+        box-shadow:0 3px 10px rgba(0,0,0,0.1); border-left:5px solid #ddd;
+    }
+    .question-review.correct { border-left-color:#27ae60; background:linear-gradient(to right,#f0fff4 0%,white 20%); }
+    .question-review.wrong { border-left-color:#e74c3c; background:linear-gradient(to right,#fff5f5 0%,white 20%); }
+    .review-header { display:flex; align-items:center; gap:15px; margin-bottom:15px; }
+    .review-icon { font-size:2em; font-weight:bold; }
+    .review-icon.correct { color:#27ae60; }
+    .review-icon.wrong { color:#e74c3c; }
+    .review-question { font-size:1.2em; font-weight:600; color:#333; flex:1; }
+    .review-answer { margin:10px 0; padding:12px; border-radius:8px; font-size:1.05em; }
+    .review-answer.correct-answer { background:#e8f5e9; border:2px solid #4caf50; }
+    .review-answer.wrong-answer { background:#ffebee; border:2px solid #f44336; }
+    .answer-label { font-weight:bold; margin-right:8px; }
+    .logo-section { display:flex; justify-content:center; gap:150px; margin-top:40px; padding-top:20px; border-top:1px solid #eee; }
+    .logo-section img { width:190px; height:auto; }
+    @media(max-width:600px){
+        .container{padding:30px;} h1{font-size:1.8em;} .image-layout{grid-template-columns:1fr;}
+        .image-answers{flex-direction:column;} .tf-container{flex-direction:column;}
+    }
+    </style>
+
+<style id="vallex-ci">
+/* Vallex Education – Corporate Design */
+@font-face{font-family:"Inter";src:url("../../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap;}
+@font-face{font-family:"Gochi Hand";src:url("../../fonts/gochi-hand.woff2") format("woff2");font-display:swap;}
+:root{ --color-primary:#251919; --color-secondary:#4a3633; --color-accent:#ffb347;
+  --shadow-soft:0 2px 6px rgba(37,25,25,.06), 0 10px 30px rgba(37,25,25,.08);
+  --shadow-lift:0 6px 16px rgba(37,25,25,.12); }
+@media (prefers-color-scheme: dark){ :root{ --color-primary:#251919; --color-secondary:#4a3633; --color-accent:#ffb347;
+  --shadow-soft:0 2px 6px rgba(37,25,25,.06), 0 10px 30px rgba(37,25,25,.08);
+  --shadow-lift:0 6px 16px rgba(37,25,25,.12); } }
+html{padding-top:60px;}
+body{height:auto !important;min-height:calc(100vh - 60px) !important;}
+body,button,input,select,textarea{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;}
+code,kbd,pre,samp,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace !important;}
+.vx-leiste{position:fixed;top:0;left:0;right:0;height:60px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1rem;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ecdfd0;font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#251919;}
+.vx-leiste a{color:#251919;text-decoration:none;}
+.vx-marke{display:flex;align-items:center;gap:.55rem;}
+.vx-marke img{width:38px;height:38px;}
+.vx-marke strong{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1;}
+.vx-marke span{display:block;font-family:"Gochi Hand",cursive;font-size:.85rem;letter-spacing:.12em;line-height:1;}
+.vx-zurueck{font-weight:700;font-size:.95rem;padding:.45rem .9rem;border:2px solid #251919;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #ffb347;white-space:nowrap;}
+.vx-zurueck:hover{box-shadow:4px 4px 0 #ffb347;}
+@media print{.vx-leiste{display:none} html{padding-top:0}}
+
+body{background:#fff8ef !important;}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:radial-gradient(rgba(37,25,25,.08) 1.2px,transparent 1.2px);background-size:22px 22px;}
+.container{border:2px solid #251919 !important;box-shadow:8px 8px 0 #ffb347 !important;}
+h1{color:#251919 !important;font-weight:900 !important;letter-spacing:-.01em !important;text-shadow:none !important;}
+.big-start-btn,button#startBtn,#restartBtn{background:#251919 !important;color:#fff !important;box-shadow:4px 4px 0 #ffb347 !important;}
+.big-start-btn:hover,button#startBtn:hover,#restartBtn:hover{box-shadow:6px 6px 0 #ffb347 !important;}
+.button-container button{background:#251919 !important;}
+.button-container button:hover{background:#4a3633 !important;}
+.button-container button.back-btn,.back-btn{background:#ffffff !important;color:#251919 !important;border:2px solid #251919 !important;}
+.answer-btn:hover:not(.selected){background:#fff1dc !important;border-color:#251919 !important;}
+.answer-btn.selected{background:#251919 !important;color:#fff !important;border-color:#251919 !important;}
+.question-text{background:#fff8ef !important;border-left-color:#ffb347 !important;}
+.detail-box{background:#fff8ef !important;border:1px solid #ecdfd0;}
+.icon-box{background:#fff8ef !important;border:2px solid #251919 !important;box-shadow:3px 3px 0 #251919 !important;}
+.icon-box .vx-emoji{font-size:1em;line-height:1}
+.image-box{background:#fff8ef !important;min-height:130px !important;border:2px solid #251919 !important;box-shadow:3px 3px 0 #251919 !important;}
+.image-box .vx-emoji{font-size:3.6rem;line-height:1}
+.logo-section img{width:120px !important;}
+.time-section{background:#ffb347 !important;color:#251919 !important;}
+.codewort{color:#251919 !important;background:#fff1dc !important;border-color:#ffb347 !important;}
+#showDetailsBtn{background:#ffb347 !important;color:#251919 !important;box-shadow:4px 4px 0 #251919 !important;}
+input[type="text"]:focus{border-color:#251919 !important;outline:none;}
+
+</style>
+</head>
+<body>
+<header class="vx-leiste" aria-label="Vallex Education">
+  <a class="vx-marke" href="../../index.html" aria-label="Vallex Education – Startseite"><img src="../../bilder/logo-icon.png" alt="" width="38" height="38"><span><strong>Vallex</strong><span>EDUCATION</span></span></a>
+  <a class="vx-zurueck" href="../index.html">← Word</a>
+</header>
+
+<div class="container">
+    <h1>Abschluss-Quiz 💡</h1>
+
+    <!-- WELCOME -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="welcome-section">
+            <div class="image-layout">
+                <div class="image-box">
+                    <span class="vx-emoji" aria-hidden="true">⏱️</span>
+                    <div class="time-section">10 Min.</div>
+                </div>
+                <div class="image-box">
+                    <span class="vx-emoji" aria-hidden="true">📝</span>
+                </div>
+            </div>
+            <div class="welcome-text">Bist du bereit für 20 Fragen? 🧐</div>
+            <div class="small-text">Grundlagen · Tabellen · Aufzählung &amp; Nummerierung · Tabulatoren</div>
+            <button class="big-start-btn" id="welcomeBtn">Starten</button>
+            <div style="text-align:center;font-size:1.2em;font-weight:bold;color:#4CAF50;letter-spacing:1px;margin-top:20px;">
+                🌟 Viel Erfolg! You got this! 💪
+            </div>
+        </div>
+        <div class="logo-section">
+            <img src="../../bilder/logo.png" alt="Logo">
+        </div>
+    </div>
+
+    <!-- NAME -->
+    <div id="nameScreen" class="screen">
+        <div class="input-group">
+            <label for="playerName">Geben Sie Ihren Namen ein:</label>
+            <input type="text" id="playerName" placeholder="Ihr Name..." autocomplete="off">
+        </div>
+        <button id="startBtn">Quiz starten</button>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quizScreen" class="screen">
+        <div class="progress">
+            <span id="questionProgress">Frage 1 von 20</span>
+            <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:5%"></div></div>
+        </div>
+        <div class="question-container">
+            <div class="question-number" id="questionNumber">Frage 1</div>
+            <div id="typeBadge"></div>
+            <div class="question-text" id="questionText"></div>
+            <div id="answersContainer"></div>
+        </div>
+        <div class="button-container">
+            <button class="back-btn" id="backBtn">Zurück</button>
+            <button class="next-btn" id="nextBtn">Nächste Frage</button>
+        </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="resultScreen" class="screen">
+        <h2 id="resultName" style="text-align:center;margin-bottom:10px;"></h2>
+        <div class="score-circle">
+            <svg width="200" height="200">
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#e0e0e0" stroke-width="12"/>
+                <circle id="progressCircle" cx="100" cy="100" r="90" fill="none" stroke="url(#grad)" stroke-width="12"
+                        stroke-dasharray="565" stroke-dashoffset="565" transform="rotate(-90 100 100)" stroke-linecap="round"/>
+                <defs>
+                    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#251919"/>
+                        <stop offset="100%" style="stop-color:#4a3633"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div class="score-text">
+                <div class="score-number" id="finalScore"></div>
+                <div class="score-label">Richtig</div>
+            </div>
+        </div>
+        <div class="result-details" id="resultDetails"></div>
+        <div class="result-message" id="resultMessage"></div>
+        <div id="codewortContainer"></div>
+        <button id="showDetailsBtn">📊 Ergebnisse ansehen</button>
+    </div>
+
+    <!-- DETAIL -->
+    <div id="detailScreen" class="screen">
+        <h2>📋 Detaillierte Ergebnisse</h2>
+        <div id="detailsContainer"></div>
+        <button id="restartBtn">🔄 Neues Quiz starten</button>
+    </div>
+</div>
+
+<script>
+/* ===== QUIZ DATA =====
+   type: "mc"  → multiple choice (answers array, correct = index)
+   type: "tf"  → true/false (correct = true | false)
+   type: "img" → image choice (images array with {src, label}, correct = index)
+   ===================== */
+const quizData = [
+    // --- GRUNDLAGEN ---
+    {
+        topic:"Grundlagen", type:"mc",
+        question:"1. In welcher Registerkarte von MS Word findest du die Schriftart- und Schriftgrößeneinstellungen?",
+        answers:["a) Einfügen","b) Start","c) Layout","d) Ansicht"],
+        correct:1
+    },
+    {
+        topic:"Grundlagen", type:"tf",
+        question:"2. WAHR oder FALSCH: Mit der Tastenkombination STRG + Z kannst du die letzte Aktion in Word rückgängig machen.",
+        correct:true
+    },
+    {
+        topic:"Grundlagen", type:"mc",
+        question:"3. Was bewirkt die Tastenkombination STRG + S in MS Word?",
+        answers:["a) Dokument drucken","b) Dokument speichern","c) Dokument schließen","d) Neues Dokument öffnen"],
+        correct:1
+    },
+    {
+        topic:"Grundlagen", type:"tf",
+        question:"4. WAHR oder FALSCH: In MS Word können Texte nur in den Schriftgrößen 10, 12 und 14 pt eingestellt werden.",
+        correct:false
+    },
+    {
+        topic:"Grundlagen", type:"mc",
+        question:"5. Welche Funktion hat die Schaltfläche '¶' (Formatierungszeichen anzeigen) in Word?",
+        answers:["a) Sie fügt einen Seitenumbruch ein.","b) Sie macht nicht druckbare Zeichen wie Leerzeichen und Absatzmarken sichtbar.","c) Sie ändert die Schriftfarbe auf Rot.","d) Sie aktiviert den Rechtschreibcheck."],
+        correct:1
+    },
+    // --- TABELLEN ---
+    {
+        topic:"Tabellen", type:"mc",
+        question:"6. Über welche Registerkarte fügst du in MS Word eine Tabelle ein?",
+        answers:["a) Start","b) Entwurf","c) Einfügen","d) Verweise"],
+        correct:2
+    },
+    {
+        topic:"Tabellen", type:"tf",
+        question:"7. WAHR oder FALSCH: In einer Word-Tabelle kann man Zellen zusammenführen (verbinden).",
+        correct:true
+    },
+    {
+        topic:"Tabellen", type:"mc",
+        question:"8. Welche Tastenkombination wechselt in einer Word-Tabelle zur nächsten Zelle?",
+        answers:["a) STRG + Pfeil rechts","b) ALT + Enter","c) Tab ↹","d) Leertaste"],
+        correct:2
+    },
+    {
+        topic:"Tabellen", type:"tf",
+        question:"9. WAHR oder FALSCH: In MS Word ist es möglich, Tabellenzellen mit einer Hintergrundfarbe zu füllen.",
+        correct:true
+    },
+    {
+        topic:"Tabellen", type:"img",
+        question:"10. Welches Bild zeigt die korrekte Schaltfläche zum Einfügen einer Tabelle in MS Word?\n(Klicke auf das richtige Bild!)",
+        images:[
+            {src:"bilder/quiz_tabelle_richtig.png", label:"Option A"},
+            {src:"bilder/quiz_tabelle_falsch1.png", label:"Option B"},
+            {src:"bilder/quiz_tabelle_falsch2.png", label:"Option C"}
+        ],
+        correct:0
+    },
+    // --- AUFZÄHLUNG & NUMMERIERUNG ---
+    {
+        topic:"Aufzählung & Nummerierung", type:"mc",
+        question:"11. In welcher Registerkarte findest du die Schaltflächen für Aufzählungen und Nummerierungen?",
+        answers:["a) Einfügen","b) Start (Gruppe 'Absatz')","c) Layout","d) Verweise"],
+        correct:1
+    },
+    {
+        topic:"Aufzählung & Nummerierung", type:"tf",
+        question:"12. WAHR oder FALSCH: Mit der Tab-Taste kann man innerhalb einer Liste die Einzugsebene erhöhen (nach rechts einrücken).",
+        correct:true
+    },
+    {
+        topic:"Aufzählung & Nummerierung", type:"mc",
+        question:"13. Welche Liste ist für eine Schritt-für-Schritt-Anleitung am besten geeignet?",
+        answers:["a) Aufzählung mit Punkten (unsortiert)","b) Nummerierte Liste (sortiert)","c) Liste mit mehreren Ebenen ohne Nummern","d) Eine normale Tabelle"],
+        correct:1
+    },
+    {
+        topic:"Aufzählung & Nummerierung", type:"img",
+        question:"14. Welches Symbol steht für die 'Nummerierte Liste' in MS Word?\n(Klicke auf das richtige Bild!)",
+        images:[
+            
+            {src:"bilder/quiz_aufzaehlung.png", label:"A"},
+            {src:"bilder/quiz_nummerierung.png", label:"B"},
+            {src:"bilder/quiz_mehrebenen.png", label:"C"}
+        ],
+        correct:1
+    },
+    {
+        topic:"Aufzählung & Nummerierung", type:"mc",
+        question:"15. Wie hebt man die Listenebene an (Eintrag nach links ausrücken)?",
+        answers:["a) SHIFT + TAB oder Schaltfläche 'Einzug verkleinern'","b) STRG + ALT + Pfeil links","c) Rücktaste gedrückt halten","d) ESC-Taste drücken"],
+        correct:0
+    },
+    // --- TABULATOREN ---
+    {
+        topic:"Tabulatoren", type:"mc",
+        question:"16. Was ist ein Tabulator in MS Word?",
+        answers:[
+            "a) Ein Zeichen, das den Text auf eine festgelegte horizontale Position springt.",
+            "b) Eine Schaltfläche zum Wechseln zwischen Dokumenten.",
+            "c) Ein Werkzeug zum Zeichnen von Tabellen.",
+            "d) Eine Funktion zum automatischen Speichern."
+        ],
+        correct:0
+    },
+    {
+        topic:"Tabulatoren", type:"tf",
+        question:"17. WAHR oder FALSCH: Tabulatorstopps können im Lineal von MS Word direkt per Klick gesetzt werden.",
+        correct:true
+    },
+    {
+        topic:"Tabulatoren", type:"mc",
+        question:"18. Welche Tabulatorart richtet den Text rechtsbündig am gesetzten Tabstopp aus?",
+        answers:["a) Linksbündiger Tabstopp","b) Zentrierter Tabstopp","c) Rechtsbündiger Tabstopp","d) Dezimaltabstopp"],
+        correct:2
+    },
+    {
+        topic:"Tabulatoren", type:"tf",
+        question:"19. WAHR oder FALSCH: Der Dezimaltabstopp richtet Zahlen am Dezimalkomma aus – nützlich für Preislisten.",
+        correct:true
+    },
+    {
+        topic:"Tabulatoren", type:"img",
+        question:"20. Welches Bild zeigt einen zentrierten Tab-Stop?\n(Klicke auf das richtige Bild!)",
+        images:[
+            {src:"Bilder/falsch.png", label:"A"},
+	    {src:"Bilder/richtig.png", label:"B"},
+            {src:"Bilder/falsch2.png", label:"C"}
+         
+        ],
+        correct:1
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let playerName = "";
+let selectedAnswer = null;
+let userAnswers = new Array(quizData.length).fill(null);
+let timeLeft = 600;
+let timerInterval;
+
+const screens = {
+    welcome: document.getElementById('welcomeScreen'),
+    name:    document.getElementById('nameScreen'),
+    quiz:    document.getElementById('quizScreen'),
+    result:  document.getElementById('resultScreen'),
+    detail:  document.getElementById('detailScreen')
+};
+
+function showScreen(s) {
+    Object.values(screens).forEach(el => el.classList.remove('active'));
+    screens[s].classList.add('active');
+}
+
+document.getElementById('welcomeBtn').addEventListener('click', () => showScreen('name'));
+
+document.getElementById('startBtn').addEventListener('click', () => {
+    playerName = document.getElementById('playerName').value.trim();
+    if (!playerName) { alert("Bitte gib deinen Namen ein!"); return; }
+    currentQuestion = 0;
+    userAnswers = new Array(quizData.length).fill(null);
+    score = 0;
+    timeLeft = 600;
+    showScreen('quiz');
+    startTimer();
+    loadQuestion();
+});
+
+function startTimer() {
+    let td = document.getElementById('timerDisplay');
+    if (!td) {
+        td = document.createElement('div');
+        td.id = 'timerDisplay';
+        td.style.cssText = "position:fixed;top:30px;right:30px;background:#4CAF50;color:white;padding:15px 30px;border-radius:15px;font-weight:bold;font-size:2em;z-index:1000;box-shadow:0 15px 30px rgba(0,0,0,0.3);";
+        document.body.appendChild(td);
+    }
+    td.style.display = 'block';
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        let m = Math.floor(timeLeft/60), s = timeLeft%60;
+        td.textContent = `⏱️ ${m}:${s<10?'0':''}${s}`;
+        if (timeLeft <= 60) td.style.background = '#e74c3c';
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            td.style.display = 'none';
+            if (selectedAnswer !== null) userAnswers[currentQuestion] = selectedAnswer;
+            alert("Zeit abgelaufen!");
+            calculateScore(); showResults();
+        }
+    }, 1000);
+}
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+    if (selectedAnswer === null) { alert("Bitte wähle eine Antwort aus!"); return; }
+    userAnswers[currentQuestion] = selectedAnswer;
+    currentQuestion++;
+    if (currentQuestion < quizData.length) {
+        loadQuestion();
+    } else {
+        clearInterval(timerInterval);
+        const td = document.getElementById('timerDisplay');
+        if (td) td.style.display = 'none';
+        calculateScore(); showResults();
+    }
+});
+
+document.getElementById('backBtn').addEventListener('click', () => {
+    if (currentQuestion > 0) {
+        if (selectedAnswer !== null) userAnswers[currentQuestion] = selectedAnswer;
+        currentQuestion--;
+        loadQuestion();
+    }
+});
+
+document.getElementById('restartBtn').addEventListener('click', () => window.location.reload());
+document.getElementById('showDetailsBtn').addEventListener('click', showDetailedResults);
+
+function loadQuestion() {
+    const q = quizData[currentQuestion];
+    selectedAnswer = userAnswers[currentQuestion];
+
+    document.getElementById('questionProgress').textContent = `Frage ${currentQuestion+1} von ${quizData.length}`;
+    document.getElementById('questionNumber').textContent = `Frage ${currentQuestion+1}`;
+    document.getElementById('questionText').textContent = q.question;
+    document.getElementById('progressBar').style.width = `${((currentQuestion+1)/quizData.length)*100}%`;
+
+    // Badge
+    const badge = document.getElementById('typeBadge');
+    if (q.type==='mc') badge.innerHTML = `<span class="type-badge badge-mc">📝 Multiple Choice</span> <span style="font-size:.85em;color:#888;">${q.topic}</span>`;
+    else if (q.type==='tf') badge.innerHTML = `<span class="type-badge badge-tf">✅ Wahr / Falsch</span> <span style="font-size:.85em;color:#888;">${q.topic}</span>`;
+    else badge.innerHTML = `<span class="type-badge badge-img">🖼️ Bildauswahl</span> <span style="font-size:.85em;color:#888;">${q.topic}</span>`;
+
+    const ac = document.getElementById('answersContainer');
+    ac.innerHTML = '';
+
+    if (q.type === 'mc') {
+        q.answers.forEach((ans, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'answer-btn' + (selectedAnswer===i?' selected':'');
+            btn.textContent = ans;
+            btn.addEventListener('click', () => {
+                selectedAnswer = i;
+                ac.querySelectorAll('.answer-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+            });
+            ac.appendChild(btn);
+        });
+    } else if (q.type === 'tf') {
+        const wrap = document.createElement('div');
+        wrap.className = 'tf-container';
+        ['Wahr ✅', 'Falsch ❌'].forEach((label, i) => {
+            const val = i===0; // true for Wahr, false for Falsch
+            const btn = document.createElement('button');
+            btn.className = 'tf-btn ' + (i===0?'true-btn':'false-btn');
+            btn.textContent = label;
+            if (selectedAnswer === val) btn.classList.add('selected');
+            btn.addEventListener('click', () => {
+                selectedAnswer = val;
+                wrap.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+            });
+            wrap.appendChild(btn);
+        });
+        ac.appendChild(wrap);
+    } else if (q.type === 'img') {
+        const wrap = document.createElement('div');
+        wrap.className = 'image-answers';
+        q.images.forEach((img, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'img-choice-btn' + (selectedAnswer===i?' selected':'');
+            btn.innerHTML = `<img src="${img.src}" alt="${img.label}" onerror="this.style.display='none';this.parentNode.querySelector('.img-label').textContent='[Bild ${i+1} – Platzhalter]'"><div class="img-label">${img.label}</div>`;
+            btn.addEventListener('click', () => {
+                selectedAnswer = i;
+                wrap.querySelectorAll('.img-choice-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+            });
+            wrap.appendChild(btn);
+        });
+        ac.appendChild(wrap);
+    }
+
+    document.getElementById('backBtn').style.display = currentQuestion===0 ? 'none' : 'block';
+    document.getElementById('nextBtn').textContent = currentQuestion===quizData.length-1 ? 'Ergebnisse anzeigen' : 'Nächste Frage';
+}
+
+function calculateScore() {
+    score = 0;
+    quizData.forEach((q, i) => {
+        if (userAnswers[i] === q.correct) score++;
+    });
+}
+
+function showResults() {
+    showScreen('result');
+    document.getElementById('resultName').textContent = `Glückwunsch, ${playerName}!`;
+    document.getElementById('finalScore').textContent = `${score}/${quizData.length}`;
+
+    const circ = document.getElementById('progressCircle');
+    const pct = (score/quizData.length)*100;
+    const offset = 565 - (pct/100)*565;
+    setTimeout(() => { circ.style.transition='stroke-dashoffset 1.5s ease-out'; circ.style.strokeDashoffset=offset; }, 100);
+
+    const wrong = quizData.length - score;
+    document.getElementById('resultDetails').innerHTML = `
+        <div class="detail-box correct"><div class="detail-number">${score}</div><div class="detail-label">✓ Richtig</div></div>
+        <div class="detail-box wrong"><div class="detail-number">${wrong}</div><div class="detail-label">✗ Falsch</div></div>`;
+
+    let msg = "";
+    document.getElementById('codewortContainer').innerHTML = '';
+    if (score >= 16) {
+        msg = "Ausgezeichnet! Du bist ein echter Word-Profi! 🎉";
+        document.getElementById('codewortContainer').innerHTML = '<div class="codewort">🏆 <strong>Codewort:</strong> Word-Champion</div>';
+    } else if (score >= 12) {
+        msg = "Sehr gut! Noch ein bisschen Übung und du schaffst die Höchstpunktzahl! 💪";
+    } else if (score >= 8) {
+        msg = "Gut gemacht! Wiederhole die Themen und versuche es nochmal! 📖";
+    } else {
+        msg = "Nicht aufgeben! Übe weiter – du schaffst das! 📚";
+    }
+    document.getElementById('resultMessage').textContent = msg;
+}
+
+function showDetailedResults() {
+    showScreen('detail');
+    const dc = document.getElementById('detailsContainer');
+    dc.innerHTML = '';
+    quizData.forEach((q, i) => {
+        const ua = userAnswers[i];
+        const ok = ua === q.correct;
+        const div = document.createElement('div');
+        div.className = 'question-review ' + (ok?'correct':'wrong');
+
+        let correctLabel = '';
+        if (q.type==='mc') correctLabel = q.answers[q.correct];
+        else if (q.type==='tf') correctLabel = q.correct ? 'Wahr ✅' : 'Falsch ❌';
+        else correctLabel = q.images[q.correct].label;
+
+        let userLabel = 'Keine Antwort';
+        if (ua !== null) {
+            if (q.type==='mc') userLabel = q.answers[ua];
+            else if (q.type==='tf') userLabel = ua ? 'Wahr ✅' : 'Falsch ❌';
+            else userLabel = q.images[ua].label;
+        }
+
+        div.innerHTML = `
+            <div class="review-header">
+                <div class="review-icon ${ok?'correct':'wrong'}">${ok?'✓':'✗'}</div>
+                <div class="review-question">${q.question}</div>
+            </div>
+            ${!ok ? `<div class="review-answer wrong-answer"><span class="answer-label">Deine Antwort:</span>${userLabel}</div>` : ''}
+            <div class="review-answer correct-answer"><span class="answer-label">${ok?'Deine Antwort:':'Richtige Antwort:'}</span>${correctLabel}</div>`;
+        dc.appendChild(div);
+    });
+}
+</script>
+</body>
+</html>

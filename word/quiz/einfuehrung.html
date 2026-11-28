@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Einführung in Word</title>
+<link rel="icon" type="image/png" href="../../bilder/favicon.png">
+<style>
+:root{
+  --navy:#16294A; --blue:#2B579A; --orange:#F28C28; --bg:#F6F7FB; --card:#FCFCFE;
+  --line:#C9D3E6; --tint:#E4EAF5; --text:#3A4660; --muted:#5A6785;
+  --ok:#1E7A45; --okbg:#E3F4E7; --bad:#B3261E; --badbg:#FBE7E7;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.5}
+.top{background:var(--navy);color:#F6F7FB;padding:20px 16px}
+.top .in{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.top strong{font-size:20px}
+.top span{color:#BCC8E0;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 6px 24px rgba(22,41,74,.08)}
+h1,h2{color:var(--navy);line-height:1.2;margin:0 0 12px}
+h1{font-size:34px}
+h2{font-size:26px}
+p{margin:0 0 14px}
+label{display:block;font-weight:600;color:var(--navy);margin-bottom:6px}
+input[type=text]{font:inherit;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 26px;cursor:pointer;background:var(--blue);color:#fff}
+.btn:hover{background:#244a82}
+.btn.secondary{background:var(--tint);color:var(--navy)}
+.btn.secondary:hover{background:#d6dff0}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.pill{display:inline-block;background:var(--orange);color:var(--navy);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:14px}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:16px;margin-bottom:8px}
+.progress{height:10px;background:var(--tint);border-radius:6px;overflow:hidden;margin-bottom:24px}
+.bar{height:100%;width:0;background:var(--orange);transition:width .3s}
+.q{font-size:22px;font-weight:700;color:var(--navy);line-height:1.35;margin-bottom:20px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--navy);background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#F2F6FC}
+.opt:disabled{cursor:default;color:var(--navy);opacity:1}
+.opt .key{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--navy);font-weight:700;display:grid;place-items:center}
+.opt .txt{flex:1}
+.opt .tag{flex:none;font-size:14px;font-weight:700;padding:2px 10px;border-radius:20px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .tag{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .tag{background:var(--bad);color:#fff}
+.fb{border-radius:14px;padding:14px 18px;margin:8px 0 20px}
+.fb.ok{background:var(--okbg);color:#0f3d22}
+.fb.bad{background:var(--badbg);color:#5c130e}
+.fb p{margin:0}
+.fb strong{display:block;margin-bottom:2px}
+.score{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:24px}
+.ring{position:relative;width:200px;height:200px;margin-bottom:12px}
+.ring svg{display:block;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:700;color:var(--navy)}
+.who{color:var(--muted);font-size:16px;margin-bottom:6px}
+.sum{font-size:20px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.rev{list-style:none;margin:0 0 24px;padding:0}
+.rev li{border-top:1px solid var(--line);padding:14px 0}
+.rev .st{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:20px;margin-right:8px}
+.rev .st.ok{background:var(--ok);color:#fff}
+.rev .st.bad{background:var(--bad);color:#fff}
+.rev .qq{font-weight:600;color:var(--navy)}
+.rev .ans{color:var(--muted);font-size:16px;margin:4px 0 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+@media print{
+  .top,.actions,.progress{display:none}
+  body{background:#fff}
+  .card{box-shadow:none;border:0}
+}
+@media (max-width:520px){
+  h1{font-size:28px}
+  .card{padding:20px}
+  .q{font-size:20px}
+}
+</style>
+
+<style id="vallex-ci">
+/* Vallex Education – Corporate Design */
+@font-face{font-family:"Inter";src:url("../../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap;}
+@font-face{font-family:"Gochi Hand";src:url("../../fonts/gochi-hand.woff2") format("woff2");font-display:swap;}
+:root{ --navy:#251919; --blue:#251919; --blue2:#4a3633; --orange:#ffb347; --orange-d:#b86e10;
+  --bg:#fff8ef; --card:#ffffff; --line:#ecdfd0; --tint:#fff1dc; --text:#3a2a28; --muted:#5c4b48;
+  --gold:#ffb347; --tipbg:#fff1dc; --tip:#8a4b0f; }
+@media (prefers-color-scheme: dark){ :root{ --navy:#251919; --blue:#251919; --blue2:#4a3633; --orange:#ffb347; --orange-d:#b86e10;
+  --bg:#fff8ef; --card:#ffffff; --line:#ecdfd0; --tint:#fff1dc; --text:#3a2a28; --muted:#5c4b48;
+  --gold:#ffb347; --tipbg:#fff1dc; --tip:#8a4b0f; } }
+html{padding-top:60px;}
+body{height:auto !important;min-height:calc(100vh - 60px) !important;}
+body,button,input,select,textarea{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;}
+code,kbd,pre,samp,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace !important;}
+.vx-leiste{position:fixed;top:0;left:0;right:0;height:60px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1rem;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ecdfd0;font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#251919;}
+.vx-leiste a{color:#251919;text-decoration:none;}
+.vx-marke{display:flex;align-items:center;gap:.55rem;}
+.vx-marke img{width:38px;height:38px;}
+.vx-marke strong{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1;}
+.vx-marke span{display:block;font-family:"Gochi Hand",cursive;font-size:.85rem;letter-spacing:.12em;line-height:1;}
+.vx-zurueck{font-weight:700;font-size:.95rem;padding:.45rem .9rem;border:2px solid #251919;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #ffb347;white-space:nowrap;}
+.vx-zurueck:hover{box-shadow:4px 4px 0 #ffb347;}
+@media print{.vx-leiste{display:none} html{padding-top:0}}
+
+</style>
+</head>
+<body>
+<header class="vx-leiste" aria-label="Vallex Education">
+  <a class="vx-marke" href="../../index.html" aria-label="Vallex Education – Startseite"><img src="../../bilder/logo-icon.png" alt="" width="38" height="38"><span><strong>Vallex</strong><span>EDUCATION</span></span></a>
+  <a class="vx-zurueck" href="../index.html">← Word</a>
+</header>
+
+
+<div class="top"><div class="in"><strong>Einführung in Word</strong><span>Wiederholungsquiz · 1. Klasse HLW</span></div></div>
+
+<main class="wrap">
+
+  <section id="start" class="card">
+    <span class="pill">Quiz · 10 Fragen</span>
+    <h1>Was weißt du über Word?</h1>
+    <p>Beantworte 10 Fragen zur heutigen Stunde: Oberfläche, Datei speichern, Tastenkombinationen und Textbearbeitung. Zu jeder Frage gibt es genau eine richtige Antwort. Am Ende siehst du dein Ergebnis in Prozent.</p>
+    <div style="margin:20px 0 24px">
+      <label for="name">Dein Name (freiwillig)</label>
+      <input type="text" id="name" autocomplete="off" maxlength="60" placeholder="Vorname Nachname">
+    </div>
+    <button class="btn" id="go" type="button">Quiz starten</button>
+  </section>
+
+  <section id="quiz" class="card" hidden>
+    <div class="meta"><span id="pcount"></span><span id="pscore"></span></div>
+    <div class="progress" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100"><div class="bar" id="bar"></div></div>
+    <div class="q" id="qtext" aria-live="polite"></div>
+    <div id="opts"></div>
+    <div class="fb" id="fb" hidden aria-live="polite"><strong id="fbh"></strong><p id="fbt"></p></div>
+    <button class="btn" id="next" type="button" hidden>Weiter</button>
+  </section>
+
+  <section id="result" class="card" hidden>
+    <div class="score">
+      <div class="who" id="who"></div>
+      <div class="ring">
+        <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="84" fill="none" stroke="#E4EAF5" stroke-width="16"></circle>
+          <circle id="arc" cx="100" cy="100" r="84" fill="none" stroke="#F28C28" stroke-width="16" stroke-linecap="round" stroke-dasharray="527.79" stroke-dashoffset="527.79" style="transition:stroke-dashoffset .8s ease"></circle>
+        </svg>
+        <div class="num" id="pct" aria-live="polite"></div>
+      </div>
+      <div class="sum" id="sum"></div>
+      <p id="msg"></p>
+    </div>
+    <h2>Deine Antworten</h2>
+    <ul class="rev" id="rev"></ul>
+    <div class="actions">
+      <button class="btn" id="again" type="button">Quiz wiederholen</button>
+      <button class="btn secondary" id="print" type="button">Ergebnis drucken</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var QUESTIONS = [
+    {
+      q: "Wie heißt der Bereich ganz oben im Fenster, in dem der Dateiname steht (zum Beispiel „Dokument1 – Word“)?",
+      opts: ["Titelleiste", "Statusleiste", "Lineal", "Bildlaufleiste"],
+      correct: 0,
+      expl: "Die Titelleiste liegt ganz oben und zeigt den Namen der Datei. Neue Dokumente heißen zuerst „Dokument1“."
+    },
+    {
+      q: "Wie nennt man den blinkenden Strich, der zeigt, wo der nächste Buchstabe erscheint?",
+      opts: ["Einfügemarke", "Zoomregler", "Menüband", "Registerkarte"],
+      correct: 0,
+      expl: "Die Einfügemarke (auch Cursor genannt) zeigt die Schreibposition. Du setzt sie mit einem Mausklick oder mit den Pfeiltasten."
+    },
+    {
+      q: "Auf welcher Registerkarte findest du die Gruppe „Schriftart“?",
+      opts: ["Start", "Einfügen", "Ansicht", "Layout"],
+      correct: 0,
+      expl: "Die Gruppe „Schriftart“ liegt auf der Registerkarte Start. Dort findest du auch die Gruppen Zwischenablage und Absatz."
+    },
+    {
+      q: "In welcher Gruppe der Registerkarte Start findest du Ausschneiden, Kopieren und Einfügen?",
+      opts: ["Zwischenablage", "Schriftart", "Absatz", "Bearbeiten"],
+      correct: 0,
+      expl: "Ausschneiden, Kopieren und Einfügen gehören zur Gruppe Zwischenablage ganz links im Menüband."
+    },
+    {
+      q: "Du stellst den Zoomregler auf 150 %. Was ändert sich?",
+      opts: [
+        "Nur die Darstellung am Bildschirm, der Text im Dokument bleibt gleich groß",
+        "Der Schriftgrad aller Wörter wird auf 150 gesetzt",
+        "Die Datei wird dabei automatisch gespeichert",
+        "Der ganze Text wird fett gestellt"
+      ],
+      correct: 0,
+      expl: "Der Zoom verändert nur, wie groß die Seite am Bildschirm aussieht. Schriftgrad und Ausdruck bleiben unverändert."
+    },
+    {
+      q: "Wo siehst du die Seitenzahl und die Anzahl der Wörter?",
+      opts: [
+        "In der Statusleiste ganz unten",
+        "In der Titelleiste ganz oben",
+        "Im Lineal am linken Rand",
+        "In der Gruppe Schriftart"
+      ],
+      correct: 0,
+      expl: "Die Statusleiste am unteren Rand zeigt zum Beispiel „Seite 1 von 1“ und die Anzahl der Wörter. Rechts davon liegen Ansichten und Zoomregler."
+    },
+    {
+      q: "Du möchtest deine Datei unter einem neuen Namen speichern. Was wählst du?",
+      opts: [
+        "Datei, dann „Speichern unter“",
+        "Start, dann „Schriftart“",
+        "Ansicht, dann „Lineal“",
+        "Die Tastenkombination Strg + Z"
+      ],
+      correct: 0,
+      expl: "Mit „Speichern unter“ legst du eine Datei mit neuem Namen oder an einem neuen Ort an. „Speichern“ (Strg + S) sichert unter dem bisherigen Namen."
+    },
+    {
+      q: "Mit welcher Tastenkombination machst du den letzten Schritt rückgängig?",
+      opts: ["Strg + Z", "Strg + S", "Strg + V", "Strg + A"],
+      correct: 0,
+      expl: "Strg + Z nimmt den letzten Schritt zurück. Mit Strg + Y stellst du ihn wieder her."
+    },
+    {
+      q: "Du willst ein Wort in deinem Text rot färben. Was musst du zuerst tun?",
+      opts: [
+        "Das Wort markieren",
+        "Die Datei speichern",
+        "Den Zoomregler verändern",
+        "Das Lineal einblenden"
+      ],
+      correct: 0,
+      expl: "Zuerst markieren, dann formatieren: Word verändert immer nur den markierten Text. Ein Doppelklick markiert ein einzelnes Wort."
+    },
+    {
+      q: "Mit welcher Tastenkombination schneidest du markierten Text aus, um ihn an einer anderen Stelle einzufügen?",
+      opts: ["Strg + X", "Strg + C", "Strg + F", "Strg + K"],
+      correct: 0,
+      expl: "Strg + X schneidet aus, Strg + C kopiert und Strg + V fügt ein. Strg + F macht Text fett, Strg + K macht ihn kursiv."
+    }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  var idx = 0, score = 0, answers = [], cur = null, name = "";
+
+  function show(which) {
+    ["start", "quiz", "result"].forEach(function (id) { $(id).hidden = (id !== which); });
+    window.scrollTo(0, 0);
+  }
+
+  function start() {
+    name = $("name").value.trim();
+    idx = 0; score = 0; answers = [];
+    show("quiz");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[idx];
+    var opts = shuffle(q.opts.map(function (t, i) { return { t: t, c: i === q.correct }; }));
+    cur = { opts: opts, answered: false };
+
+    $("pcount").textContent = "Frage " + (idx + 1) + " von " + QUESTIONS.length;
+    $("pscore").textContent = "";
+    var pct = Math.round(idx / QUESTIONS.length * 100);
+    $("bar").style.width = pct + "%";
+    $("bar").parentNode.setAttribute("aria-valuenow", String(pct));
+    $("qtext").textContent = q.q;
+
+    var box = $("opts");
+    box.textContent = "";
+    opts.forEach(function (o, i) {
+      var b = el("button", "opt");
+      b.type = "button";
+      b.appendChild(el("span", "key", String.fromCharCode(65 + i)));
+      b.appendChild(el("span", "txt", o.t));
+      b.addEventListener("click", function () { choose(i); });
+      box.appendChild(b);
+    });
+
+    $("fb").hidden = true;
+    $("next").hidden = true;
+  }
+
+  function choose(i) {
+    if (!cur || cur.answered) return;
+    cur.answered = true;
+    var q = QUESTIONS[idx];
+    var ok = cur.opts[i].c;
+    if (ok) score++;
+
+    var correctText = "";
+    cur.opts.forEach(function (o) { if (o.c) correctText = o.t; });
+    answers.push({ q: q.q, chosen: cur.opts[i].t, correct: correctText, ok: ok });
+
+    var btns = $("opts").children;
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].disabled = true;
+      if (cur.opts[k].c) {
+        btns[k].classList.add("ok");
+        btns[k].appendChild(el("span", "tag", "richtig"));
+      } else if (k === i) {
+        btns[k].classList.add("bad");
+        btns[k].appendChild(el("span", "tag", "falsch"));
+      }
+    }
+
+    var fb = $("fb");
+    fb.className = "fb " + (ok ? "ok" : "bad");
+    $("fbh").textContent = ok ? "Richtig!" : "Leider falsch.";
+    $("fbt").textContent = q.expl;
+    fb.hidden = false;
+
+    $("pscore").textContent = score + " richtig";
+    var last = idx === QUESTIONS.length - 1;
+    $("bar").style.width = Math.round((idx + 1) / QUESTIONS.length * 100) + "%";
+    $("next").textContent = last ? "Ergebnis anzeigen" : "Weiter";
+    $("next").hidden = false;
+    $("next").focus();
+  }
+
+  function next() {
+    if (idx < QUESTIONS.length - 1) {
+      idx++;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function message(p) {
+    if (p === 100) return "Ausgezeichnet! Alle Fragen richtig.";
+    if (p >= 80) return "Starke Leistung! Du kennst die Oberfläche von Word schon sehr gut.";
+    if (p >= 60) return "Gut gemacht. Sieh dir die falschen Fragen noch einmal an, dann sitzt es.";
+    if (p >= 40) return "Ein guter Anfang. Schau dir die Folien zu den falschen Fragen noch einmal an.";
+    return "Kein Problem! Probiere das Quiz noch einmal, bei jedem Durchgang lernst du dazu.";
+  }
+
+  function showResult() {
+    var total = QUESTIONS.length;
+    var pct = Math.round(score / total * 100);
+    var datum = new Date().toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+    $("who").textContent = (name ? name + " · " : "") + datum;
+    $("pct").textContent = pct + " %";
+    $("sum").textContent = score + " von " + total + " Fragen richtig";
+    $("msg").textContent = message(pct);
+
+    var rev = $("rev");
+    rev.textContent = "";
+    answers.forEach(function (a, n) {
+      var li = el("li");
+      var line = el("div", "qq");
+      line.appendChild(el("span", "st " + (a.ok ? "ok" : "bad"), a.ok ? "richtig" : "falsch"));
+      line.appendChild(document.createTextNode((n + 1) + ". " + a.q));
+      li.appendChild(line);
+      if (a.ok) {
+        li.appendChild(el("p", "ans", "Deine Antwort: " + a.chosen));
+      } else {
+        li.appendChild(el("p", "ans", "Deine Antwort: " + a.chosen));
+        li.appendChild(el("p", "ans", "Richtig wäre: " + a.correct));
+      }
+      rev.appendChild(li);
+    });
+
+    show("result");
+
+    var arc = $("arc");
+    var C = 527.79;
+    arc.style.strokeDashoffset = String(C);
+    window.setTimeout(function () { arc.style.strokeDashoffset = String(C * (1 - pct / 100)); }, 60);
+  }
+
+  $("go").addEventListener("click", start);
+  $("name").addEventListener("keydown", function (e) { if (e.key === "Enter") start(); });
+  $("next").addEventListener("click", next);
+  $("again").addEventListener("click", function () { show("start"); });
+  $("print").addEventListener("click", function () { window.print(); });
+
+  document.addEventListener("keydown", function (e) {
+    if ($("quiz").hidden || !cur || cur.answered) return;
+    var k = e.key.toLowerCase();
+    var i = -1;
+    if (k >= "1" && k <= "4") i = parseInt(k, 10) - 1;
+    else if (k >= "a" && k <= "d") i = k.charCodeAt(0) - 97;
+    if (i >= 0 && i < cur.opts.length) choose(i);
+  });
+})();
+</script>
+</body>
+</html>

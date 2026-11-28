@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formatierungs-Challenge</title>
+<link rel="icon" type="image/png" href="../../bilder/favicon.png">
+<style>
+:root{
+  --navy:#16294A; --blue:#2B579A; --blue2:#3B6BB5; --orange:#F28C28; --orange-d:#C2410C;
+  --bg:#F3F5FA; --card:#FCFCFE; --line:#D3DBEA; --tint:#E6ECF6; --text:#2F3A52; --muted:#5A6785;
+  --ok:#1E7A45; --okbg:#E3F4E7; --bad:#B3261E; --badbg:#FBE7E7; --gold:#F5B700; --tipbg:#FFF4D6; --tip:#8A4B0F;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.5}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+.top{background:var(--navy);color:#F6F7FB;padding:16px}
+.top .in{max-width:820px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.brand .logo{width:30px;height:30px;border-radius:8px;background:var(--orange);color:var(--navy);display:grid;place-items:center;font-weight:800}
+.top .sub{color:#BCC8E0;font-size:15px}
+
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 8px 28px rgba(22,41,74,.08)}
+h1,h2,h3{color:var(--navy);line-height:1.2;margin:0 0 12px}
+h1{font-size:34px} h2{font-size:24px} h3{font-size:19px}
+p{margin:0 0 12px}
+.pill{display:inline-block;background:var(--orange);color:var(--navy);font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:14px}
+
+/* Start */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.rule{background:var(--tint);border-radius:16px;padding:14px}
+.rule .big{font-size:26px;line-height:1}
+.rule b{display:block;color:var(--navy);margin:6px 0 2px}
+.rule span{font-size:15px;color:var(--muted)}
+.jokerinfo{display:grid;gap:8px;margin:6px 0 18px}
+.jokerinfo div{display:flex;gap:12px;align-items:center;font-size:16px}
+.jchip{flex:none;min-width:64px;text-align:center;font-weight:800;font-size:14px;background:var(--navy);color:#fff;border-radius:10px;padding:5px 8px}
+label.lbl{display:block;font-weight:700;color:var(--navy);margin-bottom:6px}
+input[type=text]{font:inherit;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
+.switch{display:flex;align-items:center;gap:12px;margin:16px 0 22px;cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{flex:none;width:52px;height:30px;border-radius:15px;background:#C3CCDD;position:relative;transition:background .2s}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.switch input:checked + .track{background:var(--blue)}
+.switch input:checked + .track::after{left:25px}
+.switch input:focus-visible + .track{outline:3px solid var(--orange);outline-offset:2px}
+.btn{border:0;border-radius:12px;padding:12px 26px;cursor:pointer;background:var(--blue);color:#fff;font-weight:700}
+.btn:hover{background:#244a82}
+.btn.big{font-size:20px;padding:14px 34px}
+.btn.secondary{background:var(--tint);color:var(--navy)}
+.btn.secondary:hover{background:#d6dff0}
+
+/* Quizkopf */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qcount{font-weight:700;color:var(--navy)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:20px;background:var(--tint);color:var(--navy)}
+.badge.cat-Text{background:#E8E1F8;color:#4B2C8F}
+.badge.cat-Absatz{background:#DFF0F6;color:#0B5870}
+.badge.type{background:#FFE9D2;color:#8A4B0F}
+.streak{font-weight:800;color:var(--orange-d);font-size:15px}
+.progress{height:8px;background:var(--tint);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.progress .bar{height:100%;width:0;background:var(--blue);transition:width .3s}
+
+.timer{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.timer .tbar{flex:1;height:14px;border-radius:8px;background:var(--tint);overflow:hidden}
+.timer .tfill{height:100%;width:100%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:8px}
+.timer .tnum{flex:none;min-width:70px;text-align:right;font-weight:800;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}
+.timer.low .tfill{background:var(--bad)}
+.timer.low .tnum{color:var(--bad);animation:pulse 1s infinite}
+.timer.paused .tfill{opacity:.45}
+@keyframes pulse{50%{transform:scale(1.12)}}
+
+.jokers{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.joker{display:flex;align-items:center;gap:8px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:7px 14px;font-weight:800;font-size:15px;cursor:pointer}
+.joker:hover:not(:disabled){background:var(--navy);color:#fff}
+.joker:disabled{cursor:not-allowed;opacity:.35}
+.joker.used{text-decoration:line-through;opacity:.35;border-style:dashed}
+
+.qtext{font-size:23px;font-weight:700;color:var(--navy);line-height:1.35;margin-bottom:16px}
+
+/* Mini-Word-Seite für Bildfragen */
+.sample{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:0 0 18px;box-shadow:0 2px 10px rgba(22,41,74,.07);position:relative}
+.sample::before{content:"So sieht es in Word aus";position:absolute;top:-11px;left:16px;background:var(--navy);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:2px 10px;border-radius:10px}
+.sample .doc{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:17px;color:#111;line-height:1.45}
+.sample .narrow{max-width:360px}
+.sample .lab{display:inline-block;width:26px;font-weight:800;color:var(--blue)}
+
+.tip{background:var(--tipbg);color:var(--tip);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:17px}
+.tip b{margin-right:4px}
+
+.opts{display:grid;gap:12px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;color:var(--navy);background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;transition:border-color .15s,background .15s,opacity .2s}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#F2F6FC}
+.opt:disabled{cursor:default}
+.opt .key{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tint);font-weight:800;display:grid;place-items:center}
+.opt .txt{flex:1}
+.opt .tag{flex:none;font-size:13px;font-weight:800;padding:2px 10px;border-radius:20px}
+.opts.tf .opt{justify-content:center;font-size:22px;font-weight:800;padding:18px}
+.opts.tf .opt .key{display:none}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .tag{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .tag{background:var(--bad);color:#fff}
+.opt.gone{opacity:.25;text-decoration:line-through}
+
+.fb{border-radius:16px;padding:18px 20px;margin:18px 0 18px}
+.fb.ok{background:var(--okbg)}
+.fb.bad{background:var(--badbg)}
+.fb .head{font-size:21px;font-weight:800;margin-bottom:6px}
+.fb.ok .head{color:var(--ok)} .fb.bad .head{color:var(--bad)}
+.fb .right{font-weight:700;color:var(--navy);margin-bottom:8px}
+.fb .why{color:var(--text);margin-bottom:10px}
+.fb .merke{background:#fff;border-left:5px solid var(--orange);border-radius:8px;padding:10px 14px;font-weight:700;color:var(--navy)}
+.fb .merke span{color:var(--orange-d);margin-right:6px}
+
+/* Ergebnis */
+.score{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:20px}
+.who{color:var(--muted);font-size:15px;margin-bottom:8px}
+.ring{position:relative;width:210px;height:210px;margin-bottom:10px}
+.ring svg{display:block;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:48px;font-weight:800;color:var(--navy)}
+.rank{font-size:24px;font-weight:800;color:var(--navy);margin-bottom:2px}
+.sum{color:var(--muted);margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 22px}
+.stat{background:var(--tint);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--navy)}
+.stat span{font-size:14px;color:var(--muted)}
+.catbar{margin-bottom:12px}
+.catbar .row{display:flex;justify-content:space-between;font-weight:700;color:var(--navy);margin-bottom:4px}
+.catbar .track{height:14px;border-radius:8px;background:var(--tint);overflow:hidden}
+.catbar .fill{height:100%;border-radius:8px;background:var(--blue);width:0;transition:width .8s}
+.todo{background:var(--tipbg);border-radius:14px;padding:14px 18px;margin:18px 0}
+.todo h3{color:var(--tip)}
+.todo ul{margin:0;padding-left:22px;color:var(--tip)}
+.rev{list-style:none;margin:0 0 22px;padding:0}
+.rev li{border-top:1px solid var(--line);padding:12px 0}
+.rev .st{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:20px;margin-right:8px;color:#fff}
+.rev .st.ok{background:var(--ok)} .rev .st.bad{background:var(--bad)}
+.rev .qq{font-weight:700;color:var(--navy)}
+.rev .ans{color:var(--muted);font-size:15px;margin:4px 0 0}
+.rev details{margin-top:6px;font-size:15px}
+.rev summary{cursor:pointer;color:var(--blue);font-weight:700}
+.rev details p{margin:6px 0 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media (max-width:600px){
+  h1{font-size:28px}
+  .card{padding:20px}
+  .rules,.stats{grid-template-columns:1fr}
+  .qtext{font-size:20px}
+  .opts.tf{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+@media print{
+  .top,.actions,.confetti{display:none}
+  body{background:#fff}
+  .card{box-shadow:none;border:0}
+  .rev details{display:block}
+}
+</style>
+
+<style id="vallex-ci">
+/* Vallex Education – Corporate Design */
+@font-face{font-family:"Inter";src:url("../../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap;}
+@font-face{font-family:"Gochi Hand";src:url("../../fonts/gochi-hand.woff2") format("woff2");font-display:swap;}
+:root{ --navy:#251919; --blue:#251919; --blue2:#4a3633; --orange:#ffb347; --orange-d:#b86e10;
+  --bg:#fff8ef; --card:#ffffff; --line:#ecdfd0; --tint:#fff1dc; --text:#3a2a28; --muted:#5c4b48;
+  --gold:#ffb347; --tipbg:#fff1dc; --tip:#8a4b0f; }
+@media (prefers-color-scheme: dark){ :root{ --navy:#251919; --blue:#251919; --blue2:#4a3633; --orange:#ffb347; --orange-d:#b86e10;
+  --bg:#fff8ef; --card:#ffffff; --line:#ecdfd0; --tint:#fff1dc; --text:#3a2a28; --muted:#5c4b48;
+  --gold:#ffb347; --tipbg:#fff1dc; --tip:#8a4b0f; } }
+html{padding-top:60px;}
+body{height:auto !important;min-height:calc(100vh - 60px) !important;}
+body,button,input,select,textarea{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;}
+code,kbd,pre,samp,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace !important;}
+.vx-leiste{position:fixed;top:0;left:0;right:0;height:60px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1rem;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ecdfd0;font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#251919;}
+.vx-leiste a{color:#251919;text-decoration:none;}
+.vx-marke{display:flex;align-items:center;gap:.55rem;}
+.vx-marke img{width:38px;height:38px;}
+.vx-marke strong{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1;}
+.vx-marke span{display:block;font-family:"Gochi Hand",cursive;font-size:.85rem;letter-spacing:.12em;line-height:1;}
+.vx-zurueck{font-weight:700;font-size:.95rem;padding:.45rem .9rem;border:2px solid #251919;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #ffb347;white-space:nowrap;}
+.vx-zurueck:hover{box-shadow:4px 4px 0 #ffb347;}
+@media print{.vx-leiste{display:none} html{padding-top:0}}
+
+</style>
+</head>
+<body>
+<header class="vx-leiste" aria-label="Vallex Education">
+  <a class="vx-marke" href="../../index.html" aria-label="Vallex Education – Startseite"><img src="../../bilder/logo-icon.png" alt="" width="38" height="38"><span><strong>Vallex</strong><span>EDUCATION</span></span></a>
+  <a class="vx-zurueck" href="../index.html">← Word</a>
+</header>
+
+
+<div class="top"><div class="in">
+  <div class="brand"><span class="logo">W</span> Formatierungs-Challenge</div>
+  <div class="sub">Text und Absätze · Wiederholungsquiz · 1. Klasse HLW</div>
+</div></div>
+
+<main class="wrap">
+
+<!-- START -->
+<section id="start" class="card">
+  <span class="pill">Quiz · 20 Fragen</span>
+  <h1>Bist du bereit für die Formatierungs-Challenge?</h1>
+  <p>Hier kommt alles zusammen, was du über <b>Schrift</b> und <b>Absätze</b> gelernt hast. Es gibt keine Fragen zu Tastenkürzeln – es geht ums Verstehen.</p>
+
+  <div class="rules">
+    <div class="rule"><div class="big">🔤</div><b>3 Fragearten</b><span>Auswahl, Wahr oder Falsch und Bildfragen</span></div>
+    <div class="rule"><div class="big">⏱️</div><b>Timer</b><span>20 bis 30 Sekunden pro Frage</span></div>
+    <div class="rule"><div class="big">🃏</div><b>3 Joker</b><span>Jeder Joker einmal pro Spiel</span></div>
+  </div>
+
+  <div class="jokerinfo">
+    <div><span class="jchip">50 : 50</span>Zwei falsche Antworten verschwinden (nicht bei Wahr oder Falsch).</div>
+    <div><span class="jchip">+15 s</span>Du bekommst 15 Sekunden mehr Zeit.</div>
+    <div><span class="jchip">Tipp</span>Ein Hinweis hilft dir auf die Sprünge.</div>
+  </div>
+
+  <label class="lbl" for="name">Dein Name (freiwillig)</label>
+  <input type="text" id="name" autocomplete="off" maxlength="60" placeholder="Vorname Nachname">
+
+  <label class="switch" for="timerOn">
+    <input type="checkbox" id="timerOn" checked>
+    <span class="track" aria-hidden="true"></span>
+    <span>Mit Timer spielen</span>
+  </label>
+
+  <button class="btn big" id="go" type="button">Challenge starten</button>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="card" hidden>
+  <div class="qhead">
+    <div class="qcount" id="qcount"></div>
+    <div class="badges"><span class="badge" id="bcat"></span><span class="badge type" id="btype"></span></div>
+    <div class="streak" id="streak" aria-live="polite"></div>
+  </div>
+  <div class="progress" aria-hidden="true"><div class="bar" id="pbar"></div></div>
+
+  <div class="timer" id="timer">
+    <div class="tbar"><div class="tfill" id="tfill"></div></div>
+    <div class="tnum" id="tnum" aria-live="off"></div>
+  </div>
+
+  <div class="jokers" role="group" aria-label="Joker">
+    <button class="joker" id="j50" type="button">50 : 50</button>
+    <button class="joker" id="jtime" type="button">⏱ +15 s</button>
+    <button class="joker" id="jtip" type="button">💡 Tipp</button>
+  </div>
+
+  <div class="qtext" id="qtext" aria-live="polite"></div>
+  <div class="sample" id="sample" hidden><div class="doc" id="sampledoc"></div></div>
+  <div class="tip" id="tip" hidden></div>
+  <div class="opts" id="opts"></div>
+
+  <div class="fb" id="fb" hidden aria-live="polite">
+    <div class="head" id="fbhead"></div>
+    <div class="right" id="fbright"></div>
+    <div class="why" id="fbwhy"></div>
+    <div class="merke" id="fbmerke"></div>
+  </div>
+  <button class="btn" id="next" type="button" hidden>Weiter</button>
+</section>
+
+<!-- ERGEBNIS -->
+<section id="result" class="card" hidden>
+  <div class="score">
+    <div class="who" id="who"></div>
+    <div class="ring">
+      <svg width="210" height="210" viewBox="0 0 210 210" aria-hidden="true">
+        <circle cx="105" cy="105" r="88" fill="none" stroke="#E6ECF6" stroke-width="18"></circle>
+        <circle id="arc" cx="105" cy="105" r="88" fill="none" stroke="#F28C28" stroke-width="18" stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="552.92" style="transition:stroke-dashoffset .9s ease"></circle>
+      </svg>
+      <div class="num" id="pct"></div>
+    </div>
+    <div class="rank" id="rank"></div>
+    <div class="sum" id="sum"></div>
+    <p id="msg"></p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="sBest"></b><span>längste Serie</span></div>
+    <div class="stat"><b id="sJoker"></b><span>Joker eingesetzt</span></div>
+    <div class="stat"><b id="sTime"></b><span>Zeit abgelaufen</span></div>
+  </div>
+
+  <h2>So warst du in den beiden Bereichen</h2>
+  <div class="catbar"><div class="row"><span>Textformatierung</span><span id="cText"></span></div><div class="track"><div class="fill" id="fText"></div></div></div>
+  <div class="catbar"><div class="row"><span>Absatzformatierung</span><span id="cAbs"></span></div><div class="track"><div class="fill" id="fAbs"></div></div></div>
+
+  <div class="todo" id="todo" hidden><h3>Das schaust du dir noch einmal an</h3><ul id="todoList"></ul></div>
+
+  <h2>Alle Fragen mit Erklärung</h2>
+  <ul class="rev" id="rev"></ul>
+
+  <div class="actions">
+    <button class="btn" id="again" type="button">Noch einmal spielen</button>
+    <button class="btn secondary" id="print" type="button">Ergebnis drucken</button>
+  </div>
+</section>
+
+</main>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   Die Fragen. type: "mc" = Auswahl, "tf" = Wahr oder Falsch, "bild" = Bildfrage
+   Bei "mc"/"bild" ist die erste Antwort die richtige (wird gemischt),
+   außer "fixed": true – dann gilt "correct".
+------------------------------------------------------------------ */
+var QUESTIONS = [
+  /* ---------- Textformatierung ---------- */
+  { cat: "Text", topic: "Erst markieren, dann formatieren", type: "mc",
+    q: "Warum musst du einen ganzen Satz zuerst markieren, bevor du ihn fett machst?",
+    opts: ["Weil Zeichenformate nur für den markierten Text gelten",
+           "Weil Word den Text sonst nicht speichern kann",
+           "Weil Fett nur für Überschriften erlaubt ist",
+           "Weil der Satz sonst automatisch gelöscht wird"],
+    tip: "Denk an den Merksatz: „Erst …, dann …“",
+    expl: "Zeichenformate wie Fett, Kursiv oder eine Schriftfarbe wirken genau auf den Text, den du markiert hast. Ohne Markierung weiß Word nicht, welcher Text sich ändern soll – dann wird höchstens das Wort fett, in dem gerade die Einfügemarke steht, oder der Text, den du danach tippst.",
+    merke: "Erst markieren, dann formatieren." },
+
+  { cat: "Text", topic: "Hochgestellt und tiefgestellt", type: "bild",
+    sample: "Wasser hat die Formel H<sub>2</sub>O.",
+    q: "Die 2 in der Formel ist kleiner und steht tiefer. Welche Formatierung ist das?",
+    opts: ["Tiefgestellt", "Hochgestellt", "Schriftgrad 8", "Kapitälchen"],
+    tip: "Schau, wo die 2 im Vergleich zu den anderen Buchstaben steht.",
+    expl: "Tiefgestellt macht ein Zeichen kleiner und setzt es unter die Zeile – typisch für chemische Formeln wie H₂O oder CO₂. Mit Schriftgrad 8 wäre die 2 zwar auch klein, sie stünde aber auf derselben Linie wie die anderen Buchstaben.",
+    merke: "Chemie: tiefgestellt (H₂O) · Flächen und Mathe: hochgestellt (m²)" },
+
+  { cat: "Text", topic: "Hochgestellt und tiefgestellt", type: "tf",
+    q: "Bei der Flächenangabe „20 m²“ ist die 2 tiefgestellt.", answer: false,
+    tip: "Steht die 2 bei m² oben oder unten?",
+    expl: "Falsch. Bei Quadratmetern (m²) und Kubikmetern (m³) steht die Zahl kleiner und oben – sie ist hochgestellt. Tiefgestellt sind zum Beispiel die Zahlen in chemischen Formeln wie H₂O.",
+    merke: "m² und a² + b² = hochgestellt." },
+
+  { cat: "Text", topic: "Durchgestrichen", type: "mc",
+    q: "Im Angebot steht „30 Euro 20 Euro“. Man soll sehen, dass der alte Preis nicht mehr gilt. Welche Formatierung passt für „30 Euro“?",
+    opts: ["Durchgestrichen", "Unterstrichen", "Fett", "Hochgestellt"],
+    tip: "Der alte Preis soll noch lesbar sein, aber „ungültig“ wirken.",
+    expl: "Durchgestrichener Text bleibt lesbar, zeigt aber deutlich: Das gilt nicht mehr. Deshalb sieht man ihn bei alten Preisen oder bei erledigten Punkten auf einer Liste. Unterstrichen oder Fett würde den alten Preis sogar noch betonen – das Gegenteil von dem, was man will.",
+    merke: "Durchgestrichen = gilt nicht mehr, bleibt aber lesbar." },
+
+  { cat: "Text", topic: "Schriftfarbe und Texthervorhebung", type: "tf",
+    q: "Schriftfarbe und Texthervorhebung sind dasselbe.", answer: false,
+    tip: "Denk an einen Textmarker auf Papier: Färbt er die Buchstaben oder das Papier?",
+    expl: "Falsch. Die Schriftfarbe färbt die Buchstaben selbst. Die Texthervorhebung (die Schaltfläche mit dem Stift) färbt den Hintergrund hinter den Buchstaben – genau wie ein Textmarker auf Papier.",
+    merke: "Schriftfarbe = Buchstaben · Hervorhebung = Hintergrund" },
+
+  { cat: "Text", topic: "Alle Formatierungen löschen", type: "mc",
+    q: "Ein Satz ist bunt, fett, kursiv und hat drei verschiedene Schriftarten. Wie wird er am schnellsten wieder ganz normal?",
+    opts: ["Satz markieren und „Alle Formatierungen löschen“ wählen",
+           "Jede Formatierung einzeln wieder ausschalten",
+           "Den Satz löschen und neu abtippen",
+           "Die Datei schließen, ohne zu speichern"],
+    tip: "Es gibt eine Schaltfläche mit einem Radiergummi.",
+    expl: "Die Schaltfläche „Alle Formatierungen löschen“ (das A mit dem Radiergummi in der Gruppe Schriftart) entfernt mit einem Klick alle Formatierungen vom markierten Text. Der Text selbst bleibt erhalten – du musst nichts neu tippen. Jede Formatierung einzeln auszuschalten würde ewig dauern.",
+    merke: "Radiergummi-A: alles zurück auf normal, der Text bleibt." },
+
+  { cat: "Text", topic: "Schriftart und Schriftgrad", type: "mc",
+    q: "Was ist der Unterschied zwischen Schriftart und Schriftgrad?",
+    opts: ["Schriftart = wie die Buchstaben aussehen, Schriftgrad = wie groß sie sind",
+           "Schriftart = wie groß die Buchstaben sind, Schriftgrad = wie sie aussehen",
+           "Schriftart = Farbe der Buchstaben, Schriftgrad = wie dick sie sind",
+           "Es gibt keinen Unterschied, beides bedeutet dasselbe"],
+    tip: "Einer der beiden wird in Punkt (pt) angegeben.",
+    expl: "Die Schriftart bestimmt das Aussehen der Buchstaben, zum Beispiel Arial, Times New Roman oder Courier New. Der Schriftgrad ist die Größe und wird in Punkt angegeben, zum Beispiel 12 pt. Beide Felder liegen in der Gruppe Schriftart direkt nebeneinander – darum werden sie oft verwechselt.",
+    merke: "Schriftart = Aussehen · Schriftgrad = Größe in pt" },
+
+  { cat: "Text", topic: "Zoom und Schriftgrad", type: "tf",
+    q: "Wenn du den Zoom auf 150 % stellst, wird die Schrift auch im Ausdruck größer.", answer: false,
+    tip: "Ist der Zoom eher eine Lupe oder ein Werkzeug, das den Text verändert?",
+    expl: "Falsch. Der Zoom verändert nur, wie groß du die Seite am Bildschirm siehst – wie eine Lupe. Am Dokument selbst ändert sich nichts, auch nicht am Ausdruck. Wenn die Schrift wirklich größer werden soll, musst du den Schriftgrad ändern.",
+    merke: "Zoom = Lupe. Er ändert nichts am Dokument." },
+
+  /* ---------- Absatzformatierung ---------- */
+  { cat: "Absatz", topic: "Absatzformat: Einfügemarke genügt", type: "tf",
+    q: "Um einen Absatz zu zentrieren, musst du zuerst den ganzen Absatz markieren.", answer: false,
+    tip: "Denk an den Merksatz aus der Stunde „Absätze gestalten“.",
+    expl: "Falsch. Für ein Absatzformat genügt es, die Einfügemarke irgendwo in den Absatz zu setzen. Das Format gilt automatisch für den ganzen Absatz. Markieren schadet nicht, ist aber nur nötig, wenn du mehrere Absätze auf einmal formatieren willst.",
+    merke: "Absatzformat: Einfügemarke rein – das genügt." },
+
+  { cat: "Absatz", topic: "Ausrichtung", type: "bild",
+    sample: "<div class='narrow' style='text-align:justify'>In der Lehrküche lernen wir nicht nur kochen, sondern auch planen, einkaufen und sauber arbeiten. Jede Gruppe bekommt eine eigene Aufgabe, und am Ende essen alle gemeinsam.</div>",
+    q: "Welche Ausrichtung hat dieser Absatz?",
+    opts: ["Blocksatz", "Linksbündig", "Zentriert", "Rechtsbündig"],
+    tip: "Schau dir den rechten Rand genau an.",
+    expl: "Beide Ränder – links und rechts – sind gerade, nur die letzte Zeile ist kürzer. Das ist der Blocksatz. Word verteilt dafür die Leerzeichen zwischen den Wörtern gleichmäßig. Bei linksbündigem Text wäre der rechte Rand unregelmäßig, man sagt auch „Flattersatz“.",
+    merke: "Blocksatz: links und rechts gerade, letzte Zeile kürzer." },
+
+  { cat: "Absatz", topic: "Abstand vor und nach", type: "mc",
+    q: "Warum soll man den Platz zwischen Absätzen nicht mit leeren Absätzen (zweimal Enter) machen?",
+    opts: ["Weil die Abstände ungleich werden und verrutschen, wenn sich der Text ändert",
+           "Weil Word höchstens zehn leere Absätze erlaubt",
+           "Weil leere Absätze die Schrift automatisch fett machen",
+           "Weil man die Datei dann nicht mehr speichern kann"],
+    tip: "Was passiert mit leeren Zeilen, wenn sich der Text verschiebt?",
+    expl: "Leere Absätze sind eine Notlösung: Ihre Höhe hängt vom Schriftgrad ab, sie rutschen beim Seitenwechsel an den Seitenanfang und müssen nach jeder Änderung neu kontrolliert werden. Mit „Abstand vor“ und „Abstand nach“ auf der Registerkarte Layout ist der Platz überall gleich und genau einstellbar.",
+    merke: "Platz zwischen Absätzen = Abstand vor oder nach, nicht Enter." },
+
+  { cat: "Absatz", topic: "Zeilenabstand und Abstände", type: "tf",
+    q: "Der Zeilenabstand ist der Platz zwischen zwei Absätzen.", answer: false,
+    tip: "Achte auf das Wort „Zeile“ im Begriff.",
+    expl: "Falsch. Der Zeilenabstand ist der Platz zwischen den Zeilen innerhalb eines Absatzes, zum Beispiel 1,0 oder 1,5. Der Platz zwischen zwei Absätzen heißt „Abstand vor“ beziehungsweise „Abstand nach“ und wird in Punkt angegeben.",
+    merke: "Zeilenabstand = innerhalb · Abstand vor/nach = zwischen Absätzen" },
+
+  { cat: "Absatz", topic: "Hängender Einzug", type: "bild",
+    sample: "<div class='narrow' style='padding-left:2.6em;text-indent:-2.6em;margin-bottom:8px'><b>Julienne:</b> Gemüse in sehr feine, gleichmäßige Streifen schneiden. Man verwendet sie zum Beispiel als Einlage für Suppen.</div><div class='narrow' style='padding-left:2.6em;text-indent:-2.6em'><b>Blanchieren:</b> Gemüse kurz in kochendes Wasser geben und danach in Eiswasser abschrecken.</div>",
+    q: "Wie sind diese beiden Absätze eingerückt?",
+    opts: ["Hängender Einzug", "Erstzeileneinzug", "Einzug links und rechts", "Gar nicht eingerückt"],
+    tip: "Welche Zeile steht weiter links – die erste oder die folgenden?",
+    expl: "Die erste Zeile beginnt ganz links, alle weiteren Zeilen sind eingerückt. Das ist der hängende Einzug. Er eignet sich für Lexika und Begriffslisten, weil der Begriff vorne heraussteht und man ihn schnell findet. Beim Erstzeileneinzug wäre es genau umgekehrt.",
+    merke: "Hängend: erste Zeile draußen, der Rest drinnen." },
+
+  { cat: "Absatz", topic: "Erstzeileneinzug", type: "tf",
+    q: "Beim Erstzeileneinzug sind alle Zeilen außer der ersten eingerückt.", answer: false,
+    tip: "Der Name verrät es schon: Welche Zeile ist gemeint?",
+    expl: "Falsch – das wäre der hängende Einzug. Beim Erstzeileneinzug ist nur die erste Zeile eines Absatzes eingerückt, wie in einem Roman. So sieht man sofort, wo ein neuer Absatz beginnt, auch ohne Abstand dazwischen.",
+    merke: "Erstzeileneinzug: nur die erste Zeile rückt ein." },
+
+  { cat: "Absatz", topic: "Nummerierung oder Aufzählung", type: "mc",
+    q: "Du schreibst ein Rezept für Palatschinken mit fünf Arbeitsschritten. Was passt am besten?",
+    opts: ["Nummerierung", "Aufzählungszeichen", "Blocksatz", "Hängender Einzug"],
+    tip: "Ist bei einem Rezept die Reihenfolge wichtig?",
+    expl: "Bei Arbeitsschritten zählt die Reihenfolge: zuerst Mehl und Milch verrühren, dann die Eier dazu, dann backen. Eine Nummerierung zeigt diese Reihenfolge auf einen Blick. Aufzählungszeichen nimmt man, wenn die Reihenfolge egal ist – zum Beispiel bei der Zutatenliste.",
+    merke: "Reihenfolge wichtig → Nummerierung · egal → Aufzählungszeichen" },
+
+  { cat: "Absatz", topic: "Listen mit zwei Ebenen", type: "mc",
+    q: "In deiner Packliste steht „Kleidung“ und darunter „Schihose“ und „Haube“. Wie zeigst du am besten, dass „Schihose“ zu „Kleidung“ gehört?",
+    opts: ["„Schihose“ eine Listenebene tiefer stellen",
+           "„Schihose“ fett formatieren",
+           "Eine leere Zeile vor „Schihose“ einfügen",
+           "„Schihose“ mit ein paar Leerzeichen einrücken"],
+    tip: "Denk an Listen mit mehreren Ebenen.",
+    expl: "Mit einer zweiten Listenebene zeigst du, was zusammengehört: Der Oberbegriff steht auf Ebene 1, die Dinge darunter auf Ebene 2 – eingerückt und mit einem anderen Aufzählungszeichen. Mit Leerzeichen einzurücken ist ungenau und verrutscht, sobald sich etwas ändert.",
+    merke: "Unterpunkte = eine Ebene tiefer. Nie mit Leerzeichen einrücken." },
+
+  { cat: "Absatz", topic: "Schattierung oder Hervorhebung", type: "bild", fixed: true, correct: 1,
+    sample: "<p style='margin:0 0 12px'><span class='lab'>A</span><span style='background:#FFFF00'>Diese Zeile ist gelb gefärbt.</span></p><div style='display:flex'><span class='lab'>B</span><span style='flex:1;background:#FFFF00'>Diese Zeile ist gelb gefärbt.</span></div>",
+    q: "Welche Zeile hat eine Schattierung (Farbeimer) und keine Texthervorhebung (Stift)?",
+    opts: ["Zeile A", "Zeile B", "Beide Zeilen", "Keine der beiden"],
+    tip: "Achte darauf, wie weit die gelbe Farbe nach rechts reicht.",
+    expl: "In Zeile B geht die Farbe über die ganze Breite – das ist eine Schattierung mit dem Farbeimer aus der Gruppe Absatz. In Zeile A ist nur der Bereich hinter den Buchstaben gefärbt – das ist die Texthervorhebung mit dem Stift aus der Gruppe Schriftart. Schattierungen gibt es außerdem in viel mehr Farben.",
+    merke: "Schattierung = ganze Breite · Hervorhebung = nur hinter dem Text" },
+
+  { cat: "Absatz", topic: "Schattierung und Kontrast", type: "mc",
+    q: "Ein Absatz hat eine dunkelblaue Schattierung, der Text ist schwarz. Was ist das Problem – und was ist die beste Lösung?",
+    opts: ["Man kann den Text kaum lesen – Schriftfarbe auf Weiß ändern",
+           "Es gibt kein Problem, so ist es richtig",
+           "Der Text ist zu klein – Schriftgrad 72 wählen",
+           "Die Schattierung ist zu hell – noch dunkler machen"],
+    tip: "Denk an die goldene Regel der Schattierung.",
+    expl: "Schwarze Schrift auf dunkelblauem Grund hat zu wenig Kontrast – der Text ist kaum zu lesen. Die goldene Regel lautet: Dunkle Schattierung braucht helle Schrift, helle Schattierung braucht dunkle Schrift. Mit weißer Schrift ist der Absatz sofort gut lesbar.",
+    merke: "Dunkel braucht hell, hell braucht dunkel." },
+
+  { cat: "Absatz", topic: "Rahmen und Schattierung", type: "mc",
+    q: "Ein wichtiger Hinweis soll in einem Infoblatt sofort auffallen. Welche Gestaltung passt am besten?",
+    opts: ["Rahmenlinien außen und eine helle Schattierung",
+           "Den ganzen Hinweis in Großbuchstaben schreiben",
+           "Fünf leere Absätze davor und danach einfügen",
+           "Den ganzen Text auf Schriftgrad 72 stellen"],
+    tip: "Denk an den Infokasten aus der Übung „Infoblatt gestalten“.",
+    expl: "Ein Rahmen außen und eine helle Schattierung machen aus dem Absatz einen Infokasten: Er hebt sich klar vom übrigen Text ab und bleibt gut lesbar. Ganze Sätze in Großbuchstaben sind schwer zu lesen und wirken wie Schreien, und leere Absätze sind keine Gestaltung.",
+    merke: "Infokasten = Rahmen außen + helle Schattierung" },
+
+  { cat: "Absatz", topic: "Zeichenformat oder Absatzformat", type: "mc",
+    q: "Welche Gruppe enthält NUR Absatzformate?",
+    opts: ["Zentriert, Zeilenabstand, Aufzählungszeichen",
+           "Fett, Zentriert, Schriftfarbe",
+           "Kursiv, Hochgestellt, Unterstrichen",
+           "Schriftgrad, Blocksatz, Texthervorhebung"],
+    tip: "Frag dich bei jedem Begriff: Gilt er für einzelne Zeichen oder für einen ganzen Absatz?",
+    expl: "Zentriert, Zeilenabstand und Aufzählungszeichen gelten immer für einen ganzen Absatz – das sind Absatzformate. Fett, Kursiv, Unterstrichen, Hochgestellt, Schriftgrad, Schriftfarbe und Texthervorhebung wirken auf einzelne markierte Zeichen – das sind Zeichenformate. Eine gute Eselsbrücke: Zeichenformate liegen in der Gruppe Schriftart, Absatzformate in der Gruppe Absatz.",
+    merke: "Gruppe Schriftart = Zeichenformat · Gruppe Absatz = Absatzformat" }
+];
+
+(function () {
+  "use strict";
+
+  var TIME = { mc: 30, tf: 20, bild: 30 };
+  var TYPE_LABEL = { mc: "Auswahl", tf: "Wahr oder Falsch", bild: "Bildfrage" };
+  var CAT_LABEL = { Text: "Textformatierung", Absatz: "Absatzformatierung" };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  var S = null;   // Spielstand
+  var tick = null;
+
+  function show(which) {
+    ["start", "quiz", "result"].forEach(function (id) { $(id).hidden = id !== which; });
+    window.scrollTo(0, 0);
+  }
+
+  function start() {
+    S = {
+      name: $("name").value.trim(),
+      timerOn: $("timerOn").checked,
+      order: shuffle(QUESTIONS.map(function (_, i) { return i; })),
+      idx: 0, score: 0, streak: 0, best: 0, timeouts: 0,
+      jokers: { fifty: true, time: true, tip: true },
+      results: [], cur: null
+    };
+    ["j50", "jtime", "jtip"].forEach(function (id) { $(id).classList.remove("used"); });
+    $("timer").hidden = !S.timerOn;
+    show("quiz");
+    render();
+  }
+
+  function render() {
+    var q = QUESTIONS[S.order[S.idx]];
+    var opts;
+    if (q.type === "tf") {
+      opts = [{ t: "Wahr", c: q.answer === true }, { t: "Falsch", c: q.answer === false }];
+    } else {
+      var correct = q.fixed ? q.correct : 0;
+      opts = q.opts.map(function (t, i) { return { t: t, c: i === correct }; });
+      if (!q.fixed) opts = shuffle(opts);
+    }
+    S.cur = { q: q, opts: opts, answered: false, jokers: [] };
+
+    $("qcount").textContent = "Frage " + (S.idx + 1) + " von " + S.order.length;
+    $("bcat").textContent = CAT_LABEL[q.cat];
+    $("bcat").className = "badge cat-" + q.cat;
+    $("btype").textContent = TYPE_LABEL[q.type];
+    $("pbar").style.width = Math.round(S.idx / S.order.length * 100) + "%";
+    $("streak").textContent = S.streak >= 3 ? "🔥 " + S.streak + " richtig in Folge" : "";
+
+    $("qtext").textContent = q.q;
+    if (q.sample) { $("sampledoc").innerHTML = q.sample; $("sample").hidden = false; }
+    else { $("sample").hidden = true; $("sampledoc").innerHTML = ""; }
+    $("tip").hidden = true;
+
+    var box = $("opts");
+    box.textContent = "";
+    box.className = "opts" + (q.type === "tf" ? " tf" : "");
+    opts.forEach(function (o, i) {
+      var b = el("button", "opt");
+      b.type = "button";
+      b.appendChild(el("span", "key", String.fromCharCode(65 + i)));
+      b.appendChild(el("span", "txt", o.t));
+      b.addEventListener("click", function () { answer(i); });
+      box.appendChild(b);
+    });
+
+    $("fb").hidden = true;
+    $("next").hidden = true;
+    updateJokers();
+    if (S.timerOn) startTimer(TIME[q.type]);
+  }
+
+  function updateJokers() {
+    var locked = !S.cur || S.cur.answered;
+    $("j50").disabled = locked || !S.jokers.fifty || S.cur.q.type === "tf";
+    $("jtime").disabled = locked || !S.jokers.time || !S.timerOn;
+    $("jtip").disabled = locked || !S.jokers.tip;
+    $("j50").title = S.cur && S.cur.q.type === "tf" ? "Bei Wahr oder Falsch nicht möglich" : "";
+    $("jtime").title = !S.timerOn ? "Nur im Spiel mit Timer" : "";
+  }
+
+  /* ---------- Timer ---------- */
+  var deadline = 0, total = 0;
+  function startTimer(sec) {
+    stopTimer();
+    total = sec * 1000;
+    deadline = Date.now() + total;
+    $("timer").classList.remove("low", "paused");
+    drawTimer();
+    tick = setInterval(drawTimer, 100);
+  }
+  function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+  function drawTimer() {
+    var left = Math.max(0, deadline - Date.now());
+    $("tfill").style.width = (left / total * 100) + "%";
+    $("tnum").textContent = Math.ceil(left / 1000) + " s";
+    $("timer").classList.toggle("low", left <= 5000);
+    if (left <= 0) { stopTimer(); timeUp(); }
+  }
+
+  /* ---------- Joker ---------- */
+  function joker50() {
+    if (!S.jokers.fifty || S.cur.answered || S.cur.q.type === "tf") return;
+    S.jokers.fifty = false; S.cur.jokers.push("50 : 50");
+    $("j50").classList.add("used");
+    var wrong = [];
+    S.cur.opts.forEach(function (o, i) { if (!o.c) wrong.push(i); });
+    shuffle(wrong).slice(0, 2).forEach(function (i) {
+      var b = $("opts").children[i];
+      b.disabled = true; b.classList.add("gone"); b.setAttribute("aria-label", "entfernt");
+    });
+    updateJokers();
+  }
+  function jokerTime() {
+    if (!S.jokers.time || S.cur.answered || !S.timerOn) return;
+    S.jokers.time = false; S.cur.jokers.push("+15 s");
+    $("jtime").classList.add("used");
+    deadline += 15000; total += 15000;
+    drawTimer();
+    updateJokers();
+  }
+  function jokerTip() {
+    if (!S.jokers.tip || S.cur.answered) return;
+    S.jokers.tip = false; S.cur.jokers.push("Tipp");
+    $("jtip").classList.add("used");
+    var t = $("tip");
+    t.textContent = "";
+    t.appendChild(el("b", null, "💡 Tipp:"));
+    t.appendChild(document.createTextNode(" " + S.cur.q.tip));
+    t.hidden = false;
+    updateJokers();
+  }
+
+  /* ---------- Antworten ---------- */
+  function answer(i) {
+    if (!S.cur || S.cur.answered) return;
+    var b = $("opts").children[i];
+    if (b && b.disabled) return;
+    finish(i, false);
+  }
+  function timeUp() {
+    if (!S.cur || S.cur.answered) return;
+    finish(-1, true);
+  }
+
+  function finish(i, timeout) {
+    stopTimer();
+    var cur = S.cur, q = cur.q;
+    cur.answered = true;
+    if (S.timerOn) $("timer").classList.add("paused");
+    var ok = !timeout && cur.opts[i].c;
+    var correctText = "";
+    cur.opts.forEach(function (o) { if (o.c) correctText = o.t; });
+
+    if (ok) { S.score++; S.streak++; S.best = Math.max(S.best, S.streak); }
+    else { S.streak = 0; }
+    if (timeout) S.timeouts++;
+
+    S.results.push({ q: q, chosen: timeout ? null : cur.opts[i].t, correct: correctText, ok: ok, timeout: timeout, jokers: cur.jokers.slice() });
+
+    var btns = $("opts").children;
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].disabled = true;
+      if (cur.opts[k].c) { btns[k].classList.add("ok"); btns[k].classList.remove("gone"); btns[k].appendChild(el("span", "tag", "richtig")); }
+      else if (k === i) { btns[k].classList.add("bad"); btns[k].appendChild(el("span", "tag", "deine Wahl")); }
+    }
+
+    var fb = $("fb");
+    fb.className = "fb " + (ok ? "ok" : "bad");
+    $("fbhead").textContent = ok ? pick(["Richtig! 🎉", "Genau so! ✅", "Super gemacht! ⭐", "Volltreffer! 🎯"])
+                                 : (timeout ? "⏰ Die Zeit ist abgelaufen" : "Leider falsch – kein Problem!");
+    $("fbright").textContent = ok ? "" : "Richtige Antwort: " + correctText;
+    $("fbright").hidden = ok;
+    $("fbwhy").textContent = q.expl;
+    var m = $("fbmerke"); m.textContent = "";
+    m.appendChild(el("span", null, "Merke:")); m.appendChild(document.createTextNode(q.merke));
+    fb.hidden = false;
+
+    $("streak").textContent = S.streak >= 3 ? "🔥 " + S.streak + " richtig in Folge" : "";
+    $("pbar").style.width = Math.round((S.idx + 1) / S.order.length * 100) + "%";
+    $("next").textContent = S.idx === S.order.length - 1 ? "Zum Ergebnis" : "Weiter";
+    $("next").hidden = false;
+    updateJokers();
+    $("next").focus({ preventScroll: true });
+    fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  function next() {
+    if (S.idx < S.order.length - 1) { S.idx++; render(); window.scrollTo(0, 0); }
+    else result();
+  }
+
+  /* ---------- Ergebnis ---------- */
+  function rank(p) {
+    if (p >= 90) return ["🏆 Meisterklasse", "Ausgezeichnet! Du beherrschst Schrift und Absätze wie ein echter Profi."];
+    if (p >= 75) return ["🥇 Profi-Niveau", "Starke Leistung! Nur noch ein paar Kleinigkeiten, dann bist du ganz oben."];
+    if (p >= 50) return ["🥈 Auf gutem Weg", "Gut gemacht! Schau dir die Erklärungen zu den falschen Fragen an, dann sitzt es."];
+    return ["🥉 Startklar", "Ein Anfang ist gemacht! Lies die Erklärungen unten und spiel gleich noch eine Runde."];
+  }
+
+  function result() {
+    stopTimer();
+    var n = S.order.length, pct = Math.round(S.score / n * 100);
+    var datum = new Date().toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit", year: "numeric" });
+    $("who").textContent = (S.name ? S.name + " · " : "") + datum + (S.timerOn ? " · mit Timer" : " · ohne Timer");
+    $("pct").textContent = pct + " %";
+    var rk = rank(pct);
+    $("rank").textContent = rk[0];
+    $("sum").textContent = S.score + " von " + n + " Fragen richtig";
+    $("msg").textContent = rk[1];
+
+    var used = 3 - [S.jokers.fifty, S.jokers.time, S.jokers.tip].filter(Boolean).length;
+    $("sBest").textContent = S.best;
+    $("sJoker").textContent = used + " von 3";
+    $("sTime").textContent = S.timerOn ? S.timeouts + "×" : "–";
+
+    function cat(c) {
+      var all = S.results.filter(function (r) { return r.q.cat === c; });
+      var ok = all.filter(function (r) { return r.ok; }).length;
+      return { ok: ok, n: all.length, p: all.length ? Math.round(ok / all.length * 100) : 0 };
+    }
+    var ct = cat("Text"), ca = cat("Absatz");
+    $("cText").textContent = ct.ok + " von " + ct.n + " (" + ct.p + " %)";
+    $("cAbs").textContent = ca.ok + " von " + ca.n + " (" + ca.p + " %)";
+
+    var topics = [];
+    S.results.forEach(function (r) { if (!r.ok && topics.indexOf(r.q.topic) < 0) topics.push(r.q.topic); });
+    var tl = $("todoList"); tl.textContent = "";
+    topics.forEach(function (t) { tl.appendChild(el("li", null, t)); });
+    $("todo").hidden = topics.length === 0;
+
+    var rev = $("rev"); rev.textContent = "";
+    S.results.forEach(function (r, i) {
+      var li = el("li");
+      var line = el("div", "qq");
+      line.appendChild(el("span", "st " + (r.ok ? "ok" : "bad"), r.ok ? "richtig" : (r.timeout ? "Zeit um" : "falsch")));
+      line.appendChild(document.createTextNode((i + 1) + ". " + r.q.q));
+      li.appendChild(line);
+      li.appendChild(el("p", "ans", r.timeout ? "Keine Antwort – die Zeit ist abgelaufen." : "Deine Antwort: " + r.chosen));
+      if (!r.ok) li.appendChild(el("p", "ans", "Richtig wäre: " + r.correct));
+      if (r.jokers.length) li.appendChild(el("p", "ans", "Joker: " + r.jokers.join(", ")));
+      var d = el("details"); d.appendChild(el("summary", null, "Erklärung anzeigen"));
+      d.appendChild(el("p", null, r.q.expl));
+      var mk = el("p"); mk.appendChild(el("b", null, "Merke: ")); mk.appendChild(document.createTextNode(r.q.merke));
+      d.appendChild(mk);
+      li.appendChild(d);
+      rev.appendChild(li);
+    });
+
+    show("result");
+    var C = 552.92, arc = $("arc");
+    arc.style.strokeDashoffset = String(C);
+    $("fText").style.width = "0"; $("fAbs").style.width = "0";
+    setTimeout(function () {
+      arc.style.strokeDashoffset = String(C * (1 - pct / 100));
+      $("fText").style.width = ct.p + "%"; $("fAbs").style.width = ca.p + "%";
+    }, 60);
+    if (pct >= 75) confetti();
+  }
+
+  function confetti() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = $("confetti"), colors = ["#F28C28", "#2B579A", "#F5B700", "#1E7A45", "#E8E1F8"];
+    box.textContent = "";
+    for (var i = 0; i < 90; i++) {
+      var c = el("i");
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = (2.2 + Math.random() * 2) + "s";
+      c.style.animationDelay = (Math.random() * 0.8) + "s";
+      box.appendChild(c);
+    }
+    setTimeout(function () { box.textContent = ""; }, 5200);
+  }
+
+  /* ---------- Bedienung ---------- */
+  $("go").addEventListener("click", start);
+  $("name").addEventListener("keydown", function (e) { if (e.key === "Enter") start(); });
+  $("next").addEventListener("click", next);
+  $("j50").addEventListener("click", joker50);
+  $("jtime").addEventListener("click", jokerTime);
+  $("jtip").addEventListener("click", jokerTip);
+  $("again").addEventListener("click", function () { show("start"); });
+  $("print").addEventListener("click", function () {
+    document.querySelectorAll("#rev details").forEach(function (d) { d.open = true; });
+    window.print();
+  });
+  document.addEventListener("keydown", function (e) {
+    if ($("quiz").hidden || !S || !S.cur) return;
+    if (S.cur.answered) { if (e.key === "Enter" && document.activeElement !== $("next")) next(); return; }
+    var k = e.key.toLowerCase(), i = -1;
+    if (k >= "1" && k <= "4") i = parseInt(k, 10) - 1;
+    else if (k >= "a" && k <= "d") i = k.charCodeAt(0) - 97;
+    if (i >= 0 && i < S.cur.opts.length) answer(i);
+  });
+})();
+</script>
+</body>
+</html>
