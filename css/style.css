@@ -1,0 +1,235 @@
+/* ==========================================================
+   Vallex Education – Corporate Design
+   Farben aus dem Logo, Schriften lokal eingebunden (keine Google-Server)
+   ========================================================== */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2199, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Gochi Hand";
+  src: url("../fonts/gochi-hand.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* Logo-Farben */
+  --vx-dunkel: #251919;
+  --vx-orange: #ffb347;
+  --vx-orange-hell: #ffe2b5;
+  --vx-tuerkis: #9cf6f6;
+  --vx-rosa: #f5c7c7;
+  --vx-gruen: #1b2f15;
+  /* Flächen */
+  --vx-creme: #fff8ef;
+  --vx-weiss: #ffffff;
+  --vx-text-leise: #5c4b48;
+  --vx-linie: #ecdfd0;
+
+  --schrift: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --schrift-hand: "Gochi Hand", "Comic Sans MS", cursive;
+  --radius: 20px;
+  --breite: 1120px;
+  --schatten: 0 1px 2px rgba(37, 25, 25, .06), 0 10px 30px rgba(37, 25, 25, .08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--schrift);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--vx-dunkel);
+  background: var(--vx-creme);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--vx-dunkel); outline-offset: 3px; border-radius: 6px; }
+
+.container { width: min(100% - 2.5rem, var(--breite)); margin-inline: auto; }
+.hand { font-family: var(--schrift-hand); font-weight: 400; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--vx-dunkel); color: #fff; padding: .6rem 1rem; border-radius: 10px; z-index: 100; }
+.skip:focus { top: 1rem; }
+
+/* ---------- Kopfzeile ---------- */
+.kopfzeile {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 248, 239, .9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--vx-linie);
+}
+.kopfzeile .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; }
+.marke { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
+.marke img { width: 46px; height: 46px; }
+.marke-text { display: flex; flex-direction: column; line-height: 1; }
+.marke-text strong { font-size: 1.35rem; font-weight: 900; letter-spacing: -.02em; }
+.marke-text span { font-family: var(--schrift-hand); font-size: 1rem; letter-spacing: .12em; margin-top: .1rem; }
+.navi { display: flex; gap: .3rem; list-style: none; padding: 0; }
+.navi a { display: block; padding: .5rem .9rem; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .95rem; }
+.navi a:hover { background: var(--vx-orange-hell); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; padding: clamp(3rem, 8vw, 6rem) 0 clamp(3.5rem, 8vw, 6.5rem); }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: radial-gradient(rgba(37, 25, 25, .09) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+.hero .container { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(2rem, 5vw, 4rem); }
+.hero-label {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--vx-weiss); border: 1.5px solid var(--vx-dunkel); border-radius: 999px;
+  padding: .3rem .9rem; font-size: .85rem; font-weight: 700; letter-spacing: .02em;
+}
+.hero-label i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--vx-orange); box-shadow: 0 0 0 3px var(--vx-orange-hell); }
+.hero h1 {
+  font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+  font-weight: 900; line-height: 1.02; letter-spacing: -.035em;
+  margin: 1.2rem 0 1.3rem;
+}
+.hero h1 .hand {
+  display: inline-block; font-size: .92em; letter-spacing: 0; color: var(--vx-dunkel);
+  position: relative; transform: rotate(-3deg); padding: 0 .1em;
+}
+.hero h1 .hand::after {
+  content: ""; position: absolute; left: -.05em; right: -.05em; bottom: .08em; height: .32em; z-index: -1;
+  background: var(--vx-orange); border-radius: .2em; transform: rotate(1deg);
+}
+.hero p.intro { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--vx-text-leise); max-width: 34rem; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.knopf {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font: inherit; font-weight: 700; text-decoration: none;
+  padding: .85rem 1.4rem; border-radius: 14px; border: 2px solid var(--vx-dunkel);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.knopf-haupt { background: var(--vx-dunkel); color: var(--vx-weiss); box-shadow: 4px 4px 0 var(--vx-orange); }
+.knopf-haupt:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--vx-orange); }
+.knopf-neben { background: var(--vx-weiss); }
+.knopf-neben:hover { background: var(--vx-orange-hell); }
+
+.hero-bild { position: relative; justify-self: center; width: min(100%, 420px); }
+.hero-bild .kreis {
+  position: absolute; inset: 6% 4% 10% 8%; border-radius: 50%;
+  background: var(--vx-weiss); border: 2px solid var(--vx-dunkel);
+  box-shadow: 10px 10px 0 var(--vx-orange-hell);
+}
+.hero-bild img { position: relative; width: 100%; height: auto; }
+.notiz {
+  position: absolute; font-family: var(--schrift-hand); font-size: 1.15rem; line-height: 1.2;
+  background: var(--vx-weiss); border: 2px solid var(--vx-dunkel); border-radius: 12px;
+  padding: .45rem .8rem; box-shadow: 3px 3px 0 var(--vx-dunkel);
+}
+.notiz-1 { top: 4%; left: -4%; transform: rotate(-6deg); background: var(--vx-tuerkis); }
+.notiz-2 { bottom: -4%; right: -2%; transform: rotate(5deg); background: var(--vx-rosa); }
+
+/* ---------- Abschnitte ---------- */
+.abschnitt { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.abschnitt-weiss { background: var(--vx-weiss); border-block: 1px solid var(--vx-linie); }
+.kopf { max-width: 40rem; margin-bottom: 2.6rem; }
+.ueberzeile { font-family: var(--schrift-hand); font-size: 1.35rem; color: var(--vx-dunkel); display: inline-block; transform: rotate(-2deg); }
+.ueberzeile::before { content: "✎ "; color: var(--vx-orange); }
+.kopf h2 { font-size: clamp(1.9rem, 4.2vw, 2.8rem); font-weight: 850; line-height: 1.1; letter-spacing: -.03em; margin: .3rem 0 .8rem; }
+.kopf p { color: var(--vx-text-leise); }
+
+/* ---------- Themenkarten ---------- */
+.themen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.thema {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--vx-weiss); border: 2px solid var(--vx-dunkel); border-radius: var(--radius);
+  padding: 1.7rem 1.6rem 1.5rem; box-shadow: 6px 6px 0 var(--vx-dunkel);
+}
+.thema-icon {
+  width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
+  background: var(--vx-orange); border: 2px solid var(--vx-dunkel); margin-bottom: 1.2rem;
+}
+.thema-icon svg { width: 34px; height: 34px; }
+.thema h3 { font-size: 1.45rem; font-weight: 850; letter-spacing: -.02em; }
+.thema > p { color: var(--vx-text-leise); margin: .4rem 0 1.1rem; }
+.themen-liste { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.5rem; }
+.themen-liste li { font-size: .85rem; font-weight: 600; background: var(--vx-creme); border: 1px solid var(--vx-linie); border-radius: 999px; padding: .2rem .7rem; }
+.thema-fuss { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding-top: 1.1rem; border-top: 1.5px dashed var(--vx-linie); }
+.status { font-family: var(--schrift-hand); font-size: 1.15rem; }
+.status::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--vx-orange); margin-right: .45rem; vertical-align: .1em; }
+.zaehler { font-size: .85rem; font-weight: 700; color: var(--vx-text-leise); }
+
+/* ---------- Schritte ---------- */
+.schritte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; counter-reset: schritt; list-style: none; padding: 0; }
+.schritt { position: relative; padding: 1.6rem; border-radius: var(--radius); background: var(--vx-creme); border: 1px solid var(--vx-linie); }
+.schritt::before {
+  counter-increment: schritt; content: counter(schritt);
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--vx-dunkel); color: var(--vx-orange); font-weight: 900; font-size: 1.3rem; margin-bottom: 1rem;
+}
+.schritt:nth-child(2)::before { background: var(--vx-orange); color: var(--vx-dunkel); }
+.schritt h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: .3rem; }
+.schritt p { color: var(--vx-text-leise); font-size: 1rem; }
+.schritt .hand { font-size: 1.15rem; color: var(--vx-dunkel); display: block; margin-top: .6rem; }
+
+/* ---------- Tipp-Band ---------- */
+.band {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1.6rem;
+  background: var(--vx-dunkel); color: var(--vx-creme); border-radius: calc(var(--radius) + 6px);
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+}
+.band img { width: 96px; height: 96px; background: var(--vx-creme); border-radius: 50%; padding: 6px; }
+.band h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 850; letter-spacing: -.02em; line-height: 1.2; }
+.band h2 .hand { color: var(--vx-orange); font-size: 1.1em; }
+.band p { color: #e9dcd0; margin-top: .4rem; }
+
+/* ---------- Fußzeile ---------- */
+.fusszeile { padding: 2.5rem 0 3rem; font-size: .92rem; color: var(--vx-text-leise); }
+.fusszeile .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.fusszeile .marke img { width: 36px; height: 36px; }
+.fusszeile .marke-text strong { font-size: 1.1rem; }
+
+/* ---------- Responsiv ---------- */
+@media (max-width: 900px) {
+  .hero .container { grid-template-columns: 1fr; }
+  .hero-bild { order: -1; width: min(70%, 320px); }
+  .themen, .schritte { grid-template-columns: 1fr; }
+  .thema { max-width: 560px; }
+}
+@media (max-width: 560px) {
+  .navi { display: none; }
+  .notiz { font-size: 1rem; }
+  .notiz-1 { left: -8%; }
+  .notiz-2 { right: -4%; bottom: -9%; }
+  .hero-bild { margin-bottom: 1.2rem; }
+  .band { grid-template-columns: 1fr; text-align: center; }
+  .band img { margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .knopf { transition: none; }
+}
+
+/* ---------- Impressum ---------- */
+.fusszeile a:not(.marke) { font-weight: 600; text-decoration-color: var(--vx-orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.rechtstext { max-width: 820px; }
+.rechtstext h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: -.035em; line-height: 1.1; margin-top: .3rem; }
+.rechts-karte { background: var(--vx-weiss); border: 2px solid var(--vx-dunkel); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--vx-orange); padding: clamp(1.3rem, 3vw, 2rem); margin-bottom: 1.6rem; }
+.rechts-karte h2 { font-size: 1.35rem; font-weight: 850; letter-spacing: -.02em; margin-bottom: 1rem; }
+.rechts-karte h3 { font-size: 1.08rem; font-weight: 800; margin: 1.2rem 0 .3rem; }
+.rechts-karte p + p { margin-top: .8rem; }
+.rechts-karte p, .rechts-karte dd { color: var(--vx-text-leise); }
+.rechts-karte a { font-weight: 600; text-decoration-color: var(--vx-orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.rechts-karte dl { display: grid; grid-template-columns: 13rem 1fr; gap: .7rem 1.2rem; }
+.rechts-karte dt { font-weight: 700; }
+@media (max-width: 560px) { .rechts-karte dl { grid-template-columns: 1fr; gap: .1rem; } .rechts-karte dd { margin-bottom: .7rem; } }
