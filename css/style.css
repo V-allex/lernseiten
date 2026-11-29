@@ -300,9 +300,9 @@ a.thema:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--vx
 .lehr ul.punkte { padding-left: 1.2rem; display: grid; gap: .35rem; margin-top: .6rem; }
 .lehr kbd { font-family: var(--schrift); font-weight: 700; font-size: .88em; background: var(--vx-creme); border: 1.5px solid var(--vx-dunkel); border-bottom-width: 3px; border-radius: 7px; padding: .05rem .4rem; white-space: nowrap; }
 .lehr .menue { font-weight: 700; background: var(--vx-orange-hell); border-radius: 6px; padding: .05rem .4rem; white-space: nowrap; }
-.schritte { list-style: none; padding: 0; counter-reset: s; display: grid; gap: .6rem; margin-top: .8rem; }
-.schritte li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: .8rem; align-items: start; }
-.schritte li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--vx-orange); border: 2px solid var(--vx-dunkel); font-weight: 900; }
+.lehr .schritte { list-style: none; padding: 0; counter-reset: s; display: grid; grid-template-columns: 1fr; gap: .6rem; margin-top: .8rem; }
+.lehr .schritte li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: .8rem; align-items: start; }
+.lehr .schritte li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--vx-orange); border: 2px solid var(--vx-dunkel); font-weight: 900; }
 .merk { background: var(--vx-orange-hell); border: 2px solid var(--vx-dunkel); border-radius: 16px; padding: .9rem 1.1rem; margin-top: 1.1rem; }
 .merk strong.hand, .merk .hand { font-family: var(--schrift-hand); font-weight: 400; font-size: 1.2rem; display: block; line-height: 1.2; margin-bottom: .2rem; }
 .merk.achtung { background: var(--vx-rosa); }
@@ -338,4 +338,4 @@ a.thema:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--vx
 .xl .sort-th:hover { background: var(--vx-orange-hell); }
 .demo-info { margin-top: .6rem; font-size: .92rem; font-weight: 600; min-height: 1.5em; }
 .demo-info.warn { color: #b3261e; }
-@media (max-width: 560px) { .schritte li { grid-template-columns: 30px 1fr; } .schritte li::before { width: 30px; height: 30px; } }
+@media (max-width: 560px) { .lehr .schritte li { grid-template-columns: 30px 1fr; } .lehr .schritte li::before { width: 30px; height: 30px; } }
