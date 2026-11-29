@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filtern, Sortieren und Fenster fixieren in Excel – Vallex Education</title>
+  <meta name="description" content="Lerneinheit: In Excel-Listen Überschriften fixieren, Daten sortieren und gezielt filtern – mit Beispielen zum Ausprobieren und Quiz.">
+  <meta name="theme-color" content="#ffb347">
+  <link rel="icon" type="image/png" href="../bilder/favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="kopfzeile">
+    <div class="container">
+      <a class="marke" href="../" aria-label="Vallex Education – Startseite">
+        <img src="../bilder/logo-icon.png" alt="" width="46" height="46">
+        <span class="marke-text"><strong>Vallex</strong><span>EDUCATION</span></span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <ul class="navi">
+          <li><a href="../word/">Word</a></li>
+          <li><a href="../excel/">Excel</a></li>
+          <li><a href="../computer-grundlagen/">Computer-Grundlagen</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="themen-hero">
+      <div class="container">
+        <a class="brotkrumen" href="./">← Excel</a>
+        <div class="themen-hero-inhalt">
+          <div class="thema-icon gross" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#251919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h24l-9 11v8l-6 2v-10z"/></svg></div>
+          <div>
+            <h1>Listen bearbeiten</h1>
+            <p class="intro">Fenster fixieren, sortieren und filtern: So behältst du auch in langen Excel-Listen den Überblick.</p>
+          </div>
+        </div>
+        <nav class="sprung" aria-label="Kapitel">
+          <a href="#fixieren">Fenster fixieren</a><a href="#sortieren">Sortieren</a><a href="#filtern">Filtern</a><a href="#fehler">Typische Fehler</a><a href="#ueben">Üben und Quiz</a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="container themen-inhalt lehr">
+
+      <section class="unterthema" aria-labelledby="ziel-t">
+        <div class="ut-kopf">
+          <span class="ut-nr">★</span>
+          <div><h2 id="ziel-t">Worum geht es?</h2><p>Das kannst du nach dieser Einheit.</p></div>
+        </div>
+        <p>Je länger eine Liste wird, desto schwieriger ist es, etwas zu finden. Excel hat dafür drei praktische Werkzeuge. Alle drei findest du schnell auf den Registerkarten <span class="menue">Ansicht</span> und <span class="menue">Daten</span>.</p>
+        <ul class="punkte">
+          <li>Du hältst Überschriften beim Scrollen mit <b>Fenster fixieren</b> sichtbar.</li>
+          <li>Du bringst eine Liste mit <b>Sortieren</b> in eine sinnvolle Reihenfolge, auch nach mehreren Kriterien.</li>
+          <li>Du zeigst mit <b>Filtern</b> nur die Zeilen an, die du gerade brauchst.</li>
+        </ul>
+        <div class="merk"><span class="hand">Voraussetzung</span>Deine Daten stehen als zusammenhängende Liste: Die Überschriften stehen in der ersten Zeile, darunter folgt in jeder Zeile ein Datensatz. Es gibt <b>keine leeren Zeilen oder Spalten</b> mitten in der Liste, denn dort würde Excel die Liste für beendet halten.</div>
+      </section>
+
+      <section class="unterthema" id="fixieren" aria-labelledby="fixieren-t">
+        <div class="ut-kopf">
+          <span class="ut-nr">01</span>
+          <div><h2 id="fixieren-t">Fenster fixieren</h2><p>Überschriften bleiben beim Scrollen sichtbar.</p></div>
+        </div>
+        <p>Bei einer Liste mit 200 Zeilen siehst du nach dem Scrollen die Überschriften nicht mehr. Du weißt dann nicht, ob in der Spalte der Preis, die Menge oder die Note steht. Mit <b>Fenster fixieren</b> bleiben Zeilen oder Spalten stehen, während der Rest weiterläuft.</p>
+
+        <h3>Die drei Möglichkeiten</h3>
+        <div class="tabelle-wrap"><table class="erklaer">
+          <thead><tr><th>Menüpunkt</th><th>Was bleibt stehen?</th></tr></thead>
+          <tbody>
+            <tr><td><span class="menue">Oberste Zeile fixieren</span></td><td>Immer nur Zeile 1</td></tr>
+            <tr><td><span class="menue">Erste Spalte fixieren</span></td><td>Immer nur Spalte A</td></tr>
+            <tr><td><span class="menue">Fenster fixieren</span></td><td>Alles, was oberhalb und links der markierten Zelle liegt</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>So geht es</h3>
+        <ol class="schritte">
+          <li><span>Klicke in die Zelle, die <b>unterhalb</b> und <b>rechts</b> von dem liegt, was fixiert bleiben soll. Für Zeile 1 und Spalte A ist das die Zelle <b>B2</b>.</span></li>
+          <li><span>Öffne die Registerkarte <span class="menue">Ansicht</span> und klicke auf <span class="menue">Fenster fixieren</span>. Es öffnet sich ein Menü.</span></li>
+          <li><span>Wähle im Menü den Eintrag <span class="menue">Fenster fixieren</span>. Für nur eine Zeile oder Spalte nimmst du stattdessen den passenden Eintrag aus der Tabelle oben.</span></li>
+          <li><span>Scrolle zur Probe nach unten und nach rechts. Eine dünne Linie zeigt dir, wo die Fixierung endet.</span></li>
+        </ol>
+        <div class="merk"><span class="hand">Merke</span>Fixiert wird alles <b>oberhalb</b> und <b>links</b> der markierten Zelle. Willst du die Zeilen 1 bis 3 fixieren, markierst du <b>A4</b>.</div>
+        <p>Zum Aufheben gehst du wieder auf <span class="menue">Ansicht → Fenster fixieren</span>. Dort steht jetzt <span class="menue">Fixierung aufheben</span>.</p>
+
+        <div class="demo" id="demo-fix">
+          <div class="demo-titel">Probier es aus: Fenster fixieren</div>
+          <div class="demo-steuer">
+            <label><input type="checkbox" id="fix-zeile"> Oberste Zeile fixieren</label>
+            <label><input type="checkbox" id="fix-spalte"> Erste Spalte (Artikel) fixieren</label>
+          </div>
+          <div class="demo-box" id="fix-box" tabindex="0" aria-label="Beispieltabelle zum Scrollen"><table class="xl" id="fix-tab"></table></div>
+          <p class="demo-info">Scrolle in der Tabelle nach unten und nach rechts. Schalte dann die Fixierung ein und scrolle noch einmal.</p>
+        </div>
+      </section>
+
+      <section class="unterthema" id="sortieren" aria-labelledby="sortieren-t">
+        <div class="ut-kopf">
+          <span class="ut-nr">02</span>
+          <div><h2 id="sortieren-t">Sortieren</h2><p>Die Reihenfolge der Zeilen ändern.</p></div>
+        </div>
+        <p>Beim Sortieren ordnet Excel die Zeilen nach dem Inhalt einer Spalte neu. Alle Zeilen bleiben dabei sichtbar. Es ändert sich nur ihre Reihenfolge.</p>
+
+        <h3>Nach einer Spalte sortieren</h3>
+        <ol class="schritte">
+          <li><span>Klicke in <b>eine beliebige Zelle</b> der Spalte, nach der du sortieren willst. Markiere nicht die ganze Spalte.</span></li>
+          <li><span>Öffne <span class="menue">Daten</span> und klicke auf <span class="menue">A bis Z</span> (aufsteigend) oder <span class="menue">Z bis A</span> (absteigend).</span></li>
+        </ol>
+        <p>Bei Text bedeutet aufsteigend von A nach Z. Bei Zahlen geht es vom kleinsten zum größten Wert, bei Datumswerten vom ältesten zum neuesten.</p>
+
+        <h3>Nach mehreren Kriterien sortieren</h3>
+        <p>Beispiel: Zuerst nach Kategorie, und innerhalb einer Kategorie nach Preis.</p>
+        <ol class="schritte">
+          <li><span>Klicke in die Liste und öffne <span class="menue">Daten → Sortieren</span>.</span></li>
+          <li><span>Wähle bei <i>Sortieren nach</i> die erste Spalte (Ebene 1) und die Reihenfolge.</span></li>
+          <li><span>Klicke auf <span class="menue">Ebene hinzufügen</span> und wähle die zweite Spalte (Ebene 2).</span></li>
+          <li><span>Prüfe, ob <i>Daten haben Überschriften</i> angehakt ist, und bestätige mit <span class="menue">OK</span>.</span></li>
+        </ol>
+        <div class="merk achtung"><span class="hand">Wichtig</span>Wenn Excel fragt <i>„Markierung erweitern?“</i>, wählst du immer <b>Markierung erweitern</b>. Sonst wird nur eine Spalte sortiert und die Zeilen gehören nicht mehr zusammen.</div>
+
+        <div class="demo" id="demo-sort">
+          <div class="demo-titel">Probier es aus: Sortieren</div>
+          <div class="demo-steuer">
+            <label><input type="checkbox" id="sort-erw" checked> Markierung erweitern</label>
+            <button type="button" id="sort-reset">Ursprüngliche Reihenfolge</button>
+          </div>
+          <div class="demo-box"><table class="xl" id="sort-tab"></table></div>
+          <p class="demo-info" id="sort-info">Klicke auf eine Überschrift, um die Liste zu sortieren. Ein zweiter Klick dreht die Reihenfolge um.</p>
+        </div>
+      </section>
+
+      <section class="unterthema" id="filtern" aria-labelledby="filtern-t">
+        <div class="ut-kopf">
+          <span class="ut-nr">03</span>
+          <div><h2 id="filtern-t">Filtern</h2><p>Nur zeigen, was du gerade brauchst.</p></div>
+        </div>
+        <p>Beim Filtern blendet Excel alle Zeilen aus, die nicht zu deiner Bedingung passen. Die Daten bleiben erhalten und kommen wieder, sobald du den Filter löschst.</p>
+
+        <h3>Filter einschalten</h3>
+        <ol class="schritte">
+          <li><span>Klicke in eine Zelle der Liste.</span></li>
+          <li><span>Öffne <span class="menue">Daten</span> und klicke auf <span class="menue">Filtern</span>. Schneller geht es mit <kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>L</kbd>.</span></li>
+          <li><span>In jeder Überschrift erscheint ein kleiner Pfeil. Klicke auf den Pfeil der Spalte, nach der du filtern willst.</span></li>
+          <li><span>Hake die gewünschten Einträge an oder wähle einen <span class="menue">Textfilter</span> bzw. <span class="menue">Zahlenfilter</span>.</span></li>
+        </ol>
+
+        <h3>Filter-Arten im Überblick</h3>
+        <div class="tabelle-wrap"><table class="erklaer">
+          <thead><tr><th>Spalte enthält</th><th>Filter</th><th>Beispiele</th></tr></thead>
+          <tbody>
+            <tr><td>Text</td><td>Textfilter</td><td>Beginnt mit, Enthält, Ist gleich</td></tr>
+            <tr><td>Zahlen</td><td>Zahlenfilter</td><td>Größer als, Kleiner als, Zwischen, Top 10</td></tr>
+            <tr><td>Datum</td><td>Datumsfilter</td><td>Diese Woche, Dieser Monat, Zwischen</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Woran erkenne ich einen aktiven Filter?</h3>
+        <ul class="punkte">
+          <li>Die <b>Zeilennummern</b> sind blau.</li>
+          <li>In der Nummerierung fehlen Zahlen, zum Beispiel 2, 5, 9.</li>
+          <li>Im Pfeil der gefilterten Spalte erscheint ein <b>Filtersymbol</b>.</li>
+          <li>In der Statusleiste steht, wie viele Datensätze von wie vielen angezeigt werden.</li>
+        </ul>
+
+        <h3>Mehrere Filter und Filter löschen</h3>
+        <p>Wenn du in <b>mehreren Spalten</b> filterst, müssen alle Bedingungen gleichzeitig zutreffen (UND). So grenzt du das Ergebnis Schritt für Schritt ein. Mit <span class="menue">Daten → Löschen</span> entfernst du alle Filter, die Pfeile bleiben. Mit <kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>L</kbd> schaltest du die Filterpfeile ganz aus.</p>
+
+        <div class="demo" id="demo-filter">
+          <div class="demo-titel">Probier es aus: Filtern</div>
+          <div class="demo-steuer">
+            <label>Kategorie <select id="f-kat"><option value="">(alle)</option></select></label>
+            <label>Preis <select id="f-preis"><option value="0">(alle)</option><option value="2">größer als 2 €</option><option value="3">größer als 3 €</option><option value="5">größer als 5 €</option></select></label>
+            <button type="button" id="f-reset">Filter löschen</button>
+          </div>
+          <div class="demo-box hoch"><table class="xl" id="f-tab"></table></div>
+          <p class="demo-info" id="f-info"></p>
+        </div>
+      </section>
+
+      <section class="unterthema" id="fehler" aria-labelledby="fehler-t">
+        <div class="ut-kopf">
+          <span class="ut-nr">04</span>
+          <div><h2 id="fehler-t">Typische Fehler</h2><p>Darauf solltest du achten.</p></div>
+        </div>
+        <div class="tabelle-wrap"><table class="erklaer">
+          <thead><tr><th>Problem</th><th>Ursache und Lösung</th></tr></thead>
+          <tbody>
+            <tr><td>Nach dem Sortieren passen die Daten nicht mehr zusammen.</td><td>Es wurde nur eine Spalte sortiert. Mit <kbd>Strg</kbd> + <kbd>Z</kbd> rückgängig machen und mit erweiterter Markierung noch einmal sortieren.</td></tr>
+            <tr><td>Der Filter erfasst nur einen Teil der Liste.</td><td>In der Liste gibt es eine leere Zeile oder Spalte. Lösche sie oder markiere die ganze Liste vor dem Filtern.</td></tr>
+            <tr><td>Es fehlen Zeilen und ich weiß nicht, wo sie sind.</td><td>Ein Filter ist noch aktiv (blaue Zeilennummern). Mit <span class="menue">Daten → Löschen</span> werden wieder alle Zeilen angezeigt.</td></tr>
+            <tr><td>Die Überschrift wird mitsortiert.</td><td>Im Sortierdialog <i>Daten haben Überschriften</i> anhaken.</td></tr>
+            <tr><td>Beim Scrollen verschwindet die Überschrift trotz Fixierung.</td><td>Die falsche Zelle war markiert. Fixierung aufheben, die Zelle <b>unterhalb</b> der Überschrift markieren und neu fixieren.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="unterthema" id="ueben" aria-labelledby="ueben-t">
+        <div class="ut-kopf">
+          <span class="ut-nr">05</span>
+          <div><h2 id="ueben-t">Jetzt bist du dran</h2><p>Wissen testen und in Excel anwenden.</p></div>
+        </div>
+        <div class="ut-inhalt">
+          <div class="ut-spalte"><h3>Quiz</h3><ul class="quiz-liste"><li><a class="quiz-karte" href="quiz/filtern-sortieren.html"><span class="qk-icon" aria-hidden="true">?</span><span class="qk-text"><strong>Quiz: Filtern, Sortieren und Fenster fixieren</strong><span>7 oder 12 Fragen</span></span><span class="qk-los">Starten →</span></a></li></ul></div>
+          <div class="ut-spalte"><h3>Übung zum Download</h3><ul class="datei-liste"><li><a class="datei" href="uebungen/Excel_Krimi_Angabe.docx" download><span class="datei-typ t-docx">W</span><span class="datei-text"><strong>Excel-Krimi: Wer hat die Vanillekipferl stibitzt?</strong><span>Angabe · Word · 39 KB</span></span><span class="datei-dl" aria-hidden="true">↓</span></a></li><li><a class="datei" href="uebungen/Excel_Krimi_Rohdatei.xlsx" download><span class="datei-typ t-xlsx">X</span><span class="datei-text"><strong>Excel-Krimi</strong><span>Rohdatei · Excel · 10 KB</span></span><span class="datei-dl" aria-hidden="true">↓</span></a></li></ul></div>
+        </div>
+      </section>
+
+    </div>
+    <script>
+    (function(){
+      "use strict";
+      var DATEN = [
+        ["Apfelsaft","Getränke",1.80,40],["Mineralwasser","Getränke",1.20,65],["Eistee","Getränke",2.10,30],["Kakao","Getränke",2.40,22],
+        ["Leberkässemmel","Snacks",3.20,48],["Laugenstange","Snacks",1.50,52],["Käsesemmel","Snacks",2.60,35],["Brezel","Snacks",1.70,28],
+        ["Schnitzelsemmel","Warm",4.50,18],["Gemüsesuppe","Warm",3.80,14],["Spaghetti","Warm",5.20,20],["Apfelstrudel","Süßes",2.90,26],
+        ["Topfengolatsche","Süßes",2.20,31],["Müsliriegel","Süßes",1.40,44],["Obstbecher","Süßes",2.00,19],["Kaiserschmarrn","Süßes",5.50,12]
+      ];
+      var KOPF = ["Artikel","Kategorie","Preis","Menge"];
+      function fmt(p){ return p.toFixed(2).replace(".", ",") + " €"; }
+      function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+      function kopfHtml(extra){
+        var h = '<thead><tr><th class="zn">1</th>';
+        KOPF.forEach(function(k,i){ h += '<th class="'+(extra&&extra.sort?'sort-th':'')+'" data-c="'+i+'">'+k+(extra&&extra.pfeil&&extra.pfeil.c===i?(extra.pfeil.asc?' ▲':' ▼'):'')+'</th>'; });
+        return h + '</tr></thead>';
+      }
+      function zeile(nr, r, blau){
+        return '<tr><td class="zn'+(blau?' gefiltert':'')+'">'+nr+'</td><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="zahl">'+fmt(r[2])+'</td><td class="zahl">'+r[3]+'</td></tr>';
+      }
+
+      /* 1) Fenster fixieren – breite Tabelle mit Zusatzspalten zum seitlichen Scrollen */
+      var fixTab = document.getElementById("fix-tab");
+      var extraK = ["Lieferant","Lagerort","Mindestbestand","Bemerkung"];
+      var extraV = ["Großmarkt Wien","Lager Keller","10","bei Bedarf nachbestellen"];
+      var fh = '<thead><tr><th class="zn">1</th>'; KOPF.concat(extraK).forEach(function(k){ fh += '<th>'+k+'</th>'; }); fh += '</tr></thead><tbody>';
+      DATEN.forEach(function(r,i){ fh += zeile(i+2, r).replace('</tr>', extraV.map(function(v){ return '<td>'+v+'</td>'; }).join('') + '</tr>'); });
+      fixTab.innerHTML = fh + '</tbody>';
+      function fixUpdate(){
+        fixTab.classList.toggle("xl-sticky-zeile", document.getElementById("fix-zeile").checked);
+        fixTab.classList.toggle("xl-sticky-spalte", document.getElementById("fix-spalte").checked);
+      }
+      document.getElementById("fix-zeile").addEventListener("change", fixUpdate);
+      document.getElementById("fix-spalte").addEventListener("change", fixUpdate);
+
+      /* 2) Sortieren */
+      var sortTab = document.getElementById("sort-tab"), sortInfo = document.getElementById("sort-info");
+      var sortZ = { c:-1, asc:true };
+      function sortRender(){
+        var rows = DATEN.map(function(r){ return r.slice(); });
+        var erw = document.getElementById("sort-erw").checked, c = sortZ.c, info = "";
+        if (c >= 0){
+          var cmp = function(a,b){ var x=a[c], y=b[c]; var d = (typeof x === "number") ? x-y : String(x).localeCompare(String(y), "de"); return sortZ.asc ? d : -d; };
+          if (erw){ rows.sort(function(a,b){ return cmp(a,b) || a[0].localeCompare(b[0],"de"); }); }
+          else {
+            var sp = rows.map(function(r){ return r[c]; }).sort(function(a,b){ var d = (typeof a === "number") ? a-b : String(a).localeCompare(String(b),"de"); return sortZ.asc ? d : -d; });
+            rows.forEach(function(r,i){ r[c] = sp[i]; });
+            info = "Achtung: Nur die Spalte „" + KOPF[c] + "“ wurde sortiert. Artikel, Preise und Mengen gehören jetzt nicht mehr zusammen! Setze den Haken bei „Markierung erweitern“.";
+          }
+        }
+        var h = kopfHtml({sort:true, pfeil: c>=0 ? {c:c, asc:sortZ.asc} : null}) + '<tbody>';
+        rows.forEach(function(r,i){ h += zeile(i+2, r); });
+        sortTab.innerHTML = h + '</tbody>';
+        sortInfo.textContent = info || (c<0 ? "Klicke auf eine Überschrift, um die Liste zu sortieren. Ein zweiter Klick dreht die Reihenfolge um." : "Sortiert nach „"+KOPF[c]+"“ ("+(sortZ.asc?"aufsteigend":"absteigend")+"). Alle 16 Zeilen sind weiterhin sichtbar.");
+        sortInfo.className = "demo-info" + (info ? " warn" : "");
+      }
+      sortTab.addEventListener("click", function(e){
+        var th = e.target.closest("th[data-c]"); if (!th) return;
+        var c = +th.getAttribute("data-c");
+        if (sortZ.c === c) sortZ.asc = !sortZ.asc; else { sortZ.c = c; sortZ.asc = true; }
+        sortRender();
+      });
+      document.getElementById("sort-erw").addEventListener("change", sortRender);
+      document.getElementById("sort-reset").addEventListener("click", function(){ sortZ = {c:-1, asc:true}; document.getElementById("sort-erw").checked = true; sortRender(); });
+      sortRender();
+
+      /* 3) Filtern */
+      var fk = document.getElementById("f-kat"), fp = document.getElementById("f-preis"), ft = document.getElementById("f-tab"), fi = document.getElementById("f-info");
+      var kats = []; DATEN.forEach(function(r){ if (kats.indexOf(r[1]) < 0) kats.push(r[1]); });
+      kats.forEach(function(k){ var o = document.createElement("option"); o.value = k; o.textContent = k; fk.appendChild(o); });
+      function filterRender(){
+        var kat = fk.value, minp = parseFloat(fp.value), aktiv = !!kat || minp > 0, n = 0;
+        var h = '<thead><tr><th class="zn">1</th>' + KOPF.map(function(k,i){
+          var an = (i===1 && kat) || (i===2 && minp>0);
+          return '<th class="'+(an?'kopf-filter':'')+'">'+k+' ▾'+(an?'':'')+'</th>';
+        }).join('') + '</tr></thead><tbody>';
+        DATEN.forEach(function(r,i){
+          if (kat && r[1] !== kat) return;
+          if (minp > 0 && !(r[2] > minp)) return;
+          n++; h += zeile(i+2, r, aktiv);
+        });
+        ft.innerHTML = h + '</tbody>';
+        fi.textContent = aktiv ? (n + " von " + DATEN.length + " Datensätzen gefunden. Beachte die blauen Zeilennummern: Es fehlen Zeilen, sie sind nur ausgeblendet.") : ("Alle " + DATEN.length + " Datensätze werden angezeigt.");
+        fi.className = "demo-info";
+      }
+      fk.addEventListener("change", filterRender); fp.addEventListener("change", filterRender);
+      document.getElementById("f-reset").addEventListener("click", function(){ fk.value = ""; fp.value = "0"; filterRender(); });
+      filterRender();
+    })();
+    </script>
+  </main>
+
+  <footer class="fusszeile">
+    <div class="container">
+      <a class="marke" href="../" aria-label="Vallex Education – Startseite">
+        <img src="../bilder/logo-icon.png" alt="" width="36" height="36">
+        <span class="marke-text"><strong>Vallex</strong><span>EDUCATION</span></span>
+      </a>
+      <p>© 2026 Vallex Education · <a href="../impressum.html">Impressum und Datenschutz</a></p>
+    </div>
+  </footer>
+</body>
+</html>
