@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel-Quiz: Filtern, Sortieren und Fenster fixieren – Vallex Education</title>
+<link rel="icon" type="image/png" href="../../bilder/favicon.png">
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1b2333; --muted:#5d6880; --line:#d8deea;
+    --accent:#1f6f4a; --accent-ink:#ffffff; --ok:#1f7a45; --ok-bg:#e3f4ea;
+    --bad:#b3261e; --bad-bg:#fbe7e5; --sel:#e8eefc; --shadow:0 6px 24px rgba(20,30,60,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#10141d; --card:#1a2030; --ink:#e8ecf5; --muted:#9aa5bd; --line:#2c3550;
+      --accent:#3fb585; --accent-ink:#0b1a13; --ok:#6fd19a; --ok-bg:#183326; --bad:#ff8b82; --bad-bg:#3a1c1a;
+      --sel:#222c47; --shadow:none; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,Helvetica,sans-serif;
+       font-size:20px;line-height:1.45;min-height:100vh;display:flex;justify-content:center;padding:24px 16px}
+  main{width:100%;max-width:860px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:var(--shadow)}
+  h1{font-size:1.7rem;margin:0 0 6px}
+  h2{font-size:1.35rem;margin:0 0 18px;line-height:1.35}
+  p{margin:0 0 14px}
+  .muted{color:var(--muted);font-size:.9rem}
+  .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+  button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:14px 20px}
+  button:hover{border-color:var(--accent)}
+  button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+  .primary:hover{filter:brightness(1.08)}
+  .big{flex:1 1 260px;text-align:left}
+  .big strong{display:block;font-size:1.15rem}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.9rem;color:var(--muted)}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:24px}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+  .opts{display:grid;gap:12px}
+  .opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%}
+  .opt .k{flex:0 0 32px;height:32px;border-radius:8px;background:var(--sel);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+  .opt.mono .t{font-family:Consolas,"Courier New",monospace;font-size:1.05em}
+  .opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+  .opt:disabled{cursor:default;color:var(--ink);opacity:1}
+  .opt.dim{opacity:.55}
+  .fb{margin-top:20px;padding:16px 18px;border-radius:12px;font-size:.95rem}
+  .fb.ok{background:var(--ok-bg);border-left:6px solid var(--ok)}
+  .fb.bad{background:var(--bad-bg);border-left:6px solid var(--bad)}
+  .fb b{display:block;margin-bottom:4px}
+  code{font-family:Consolas,"Courier New",monospace;background:var(--sel);padding:1px 6px;border-radius:6px}
+  .score{font-size:3rem;font-weight:700;color:var(--accent);margin:6px 0}
+  ul.miss{padding-left:20px;margin:8px 0 0}
+  ul.miss li{margin-bottom:8px;font-size:.95rem}
+  .hint{margin-top:18px;font-size:.8rem;color:var(--muted)}
+  [hidden]{display:none!important}
+</style>
+
+<style id="vallex-ci">
+/* Vallex Education – Corporate Design */
+@font-face{font-family:"Inter";src:url("../../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap;}
+@font-face{font-family:"Gochi Hand";src:url("../../fonts/gochi-hand.woff2") format("woff2");font-display:swap;}
+:root{ --bg:#fff8ef; --card:#ffffff; --ink:#251919; --muted:#5c4b48; --line:#ecdfd0;
+  --accent:#251919; --accent-ink:#ffffff; --ok:#2e7d32; --ok-bg:#e3f3e4; --bad:#c62828; --bad-bg:#fde4e4;
+  --sel:#fff1dc; --shadow:0 2px 6px rgba(37,25,25,.06), 0 10px 30px rgba(37,25,25,.08); }
+@media (prefers-color-scheme: dark){ :root{ --bg:#fff8ef; --card:#ffffff; --ink:#251919; --muted:#5c4b48; --line:#ecdfd0;
+  --accent:#251919; --accent-ink:#ffffff; --ok:#2e7d32; --ok-bg:#e3f3e4; --bad:#c62828; --bad-bg:#fde4e4;
+  --sel:#fff1dc; --shadow:0 2px 6px rgba(37,25,25,.06), 0 10px 30px rgba(37,25,25,.08); } }
+html{padding-top:60px;}
+body{height:auto !important;min-height:calc(100vh - 60px) !important;}
+body,button,input,select,textarea{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;}
+code,kbd,pre,samp,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace !important;}
+.vx-leiste{position:fixed;top:0;left:0;right:0;height:60px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1rem;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ecdfd0;font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#251919;}
+.vx-leiste a{color:#251919;text-decoration:none;}
+.vx-marke{display:flex;align-items:center;gap:.55rem;}
+.vx-marke img{width:38px;height:38px;}
+.vx-marke strong{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1;}
+.vx-marke span{display:block;font-family:"Gochi Hand",cursive;font-size:.85rem;letter-spacing:.12em;line-height:1;}
+.vx-zurueck{font-weight:700;font-size:.95rem;padding:.45rem .9rem;border:2px solid #251919;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #ffb347;white-space:nowrap;}
+.vx-zurueck:hover{box-shadow:4px 4px 0 #ffb347;}
+@media print{.vx-leiste{display:none} html{padding-top:0}}
+
+</style>
+</head>
+<body>
+<header class="vx-leiste" aria-label="Vallex Education">
+  <a class="vx-marke" href="../../index.html" aria-label="Vallex Education – Startseite"><img src="../../bilder/logo-icon.png" alt="" width="38" height="38"><span><strong>Vallex</strong><span>EDUCATION</span></span></a>
+  <a class="vx-zurueck" href="../index.html">← Excel</a>
+</header>
+
+<main>
+
+<section id="start" class="card">
+  <h1>Excel-Quiz</h1>
+  <p class="muted">Listen bearbeiten: Fenster fixieren, Sortieren und Filtern</p>
+  <p>Beantworte die Fragen und prüfe dein Wissen. Nach jeder Antwort siehst du sofort, ob sie stimmt, und bekommst eine kurze Erklärung.</p>
+  <div class="row">
+    <button class="big primary" id="btnShort"><strong>Kurz-Quiz</strong>7 Fragen, ca. 5 Minuten</button>
+    <button class="big" id="btnAll"><strong>Alle Fragen</strong>12 Fragen, ca. 10 Minuten</button>
+  </div>
+  <p class="hint">Tipp: Mit den Tasten 1 bis 4 antwortest du, mit Enter geht es weiter.</p>
+</section>
+
+<section id="quiz" class="card" hidden>
+  <div class="top"><span id="counter"></span><span id="points"></span></div>
+  <div class="bar"><i id="progress"></i></div>
+  <h2 id="question"></h2>
+  <div class="opts" id="options"></div>
+  <div id="feedback" class="fb" hidden></div>
+  <div class="row" id="nextRow" hidden><button class="primary" id="btnNext">Weiter</button></div>
+</section>
+
+<section id="result" class="card" hidden>
+  <h1>Geschafft!</h1>
+  <div class="score" id="scoreText"></div>
+  <p id="verdict"></p>
+  <div id="missWrap" hidden>
+    <p><b>Das solltest du noch einmal anschauen:</b></p>
+    <ul class="miss" id="missList"></ul>
+  </div>
+  <div class="row">
+    <button class="primary" id="btnAgain">Nochmal versuchen</button>
+    <button id="btnHome">Zur Auswahl</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+"use strict";
+/* Fragen: a = richtige Antwort (Index), mono = Antworten als Formel darstellen, kurz = im Kurz-Quiz enthalten */
+const QUESTIONS = [
+ {
+  "kurz": true,
+  "q": "Wozu verwendest du in Excel die Funktion <b>Fenster fixieren</b>?",
+  "o": [
+   "Damit Überschriften oder Spalten beim Scrollen sichtbar bleiben.",
+   "Damit die Tabelle nicht mehr verändert werden kann.",
+   "Damit die Tabelle beim Drucken auf eine Seite passt.",
+   "Damit Zeilen mit bestimmten Werten ausgeblendet werden."
+  ],
+  "a": 0,
+  "e": "Fixierte Zeilen oder Spalten bleiben beim Scrollen stehen. So siehst du auch in einer langen Liste immer, welche Spalte was bedeutet. Mit Schützen oder Ausblenden hat das nichts zu tun."
+ },
+ {
+  "kurz": true,
+  "q": "Deine Liste hat 200 Zeilen. Die Überschriften stehen in Zeile 1 und sollen beim Scrollen sichtbar bleiben. Was machst du?",
+  "o": [
+   "Ansicht → Fenster fixieren → Oberste Zeile fixieren",
+   "Daten → Filtern",
+   "Start → Format → Zeile ausblenden",
+   "Daten → Sortieren"
+  ],
+  "a": 0,
+  "e": "Das Menü findest du auf der Registerkarte <i>Ansicht</i>. Dort gibt es auch <i>Erste Spalte fixieren</i> und <i>Fenster fixieren</i>."
+ },
+ {
+  "kurz": true,
+  "mono": true,
+  "q": "Zeile 1 <b>und</b> Spalte A sollen beim Scrollen stehen bleiben. Welche Zelle markierst du, bevor du auf <i>Fenster fixieren</i> klickst?",
+  "o": [
+   "B2",
+   "A1",
+   "A2",
+   "B1"
+  ],
+  "a": 0,
+  "e": "Fixiert wird alles, was <b>oberhalb</b> und <b>links</b> der markierten Zelle liegt. Bei B2 sind das Zeile 1 und Spalte A."
+ },
+ {
+  "mono": true,
+  "q": "In Zeile 1 steht ein Titel, in Zeile 2 leer, in Zeile 3 stehen die Spaltenüberschriften. Die Zeilen 1 bis 3 sollen fixiert werden. Welche Zelle markierst du?",
+  "o": [
+   "A4",
+   "A3",
+   "A1",
+   "B3"
+  ],
+  "a": 0,
+  "e": "Es wird alles oberhalb der markierten Zelle fixiert. Willst du die Zeilen 1 bis 3 sehen, markierst du die erste Zelle in Zeile 4 (A4). Würdest du B3 markieren, bliebe zusätzlich Spalte A stehen."
+ },
+ {
+  "q": "Wie hebst du eine fixierte Ansicht wieder auf?",
+  "o": [
+   "Ansicht → Fenster fixieren → Fixierung aufheben",
+   "Daten → Löschen",
+   "Start → Löschen → Alles löschen",
+   "Mit der Taste Entf"
+  ],
+  "a": 0,
+  "e": "Wenn schon etwas fixiert ist, steht im Menü an derselben Stelle statt „Fenster fixieren“ der Eintrag <i>Fixierung aufheben</i>."
+ },
+ {
+  "kurz": true,
+  "q": "Du filterst eine Liste so, dass nur Zeilen mit „Klasse = 2A“ angezeigt werden. Was passiert mit den übrigen Zeilen?",
+  "o": [
+   "Sie werden nur ausgeblendet und sind weiterhin vorhanden.",
+   "Sie werden gelöscht.",
+   "Sie werden ans Ende der Liste verschoben.",
+   "Sie werden in ein neues Tabellenblatt kopiert."
+  ],
+  "a": 0,
+  "e": "Filtern löscht nichts. Die anderen Zeilen sind nur versteckt. Wenn du den Filter löschst, sind alle Daten wieder da."
+ },
+ {
+  "kurz": true,
+  "q": "Woran erkennst du, dass eine Liste gerade gefiltert ist?",
+  "o": [
+   "Die Zeilennummern sind blau und es fehlen Nummern. Im Spaltenkopf zeigt ein Filtersymbol den aktiven Filter.",
+   "Die Zeilen sind gelb markiert.",
+   "Die Spaltenüberschriften sind kursiv.",
+   "Excel zeigt eine Fehlermeldung an."
+  ],
+  "a": 0,
+  "e": "Zeilennummern in Blau und Lücken in der Nummerierung (z. B. 2, 5, 9) verraten, dass Zeilen ausgeblendet sind. Das ist wichtig, damit du keine Daten übersiehst."
+ },
+ {
+  "mono": true,
+  "q": "Mit welcher Tastenkombination schaltest du den Filter für die markierte Liste ein und aus (Windows)?",
+  "o": [
+   "Strg + Umschalt + L",
+   "Strg + F",
+   "Strg + Alt + F",
+   "Strg + Umschalt + F"
+  ],
+  "a": 0,
+  "e": "Strg + Umschalt + L setzt oder entfernt die Filterpfeile in der Kopfzeile. Strg + F öffnet dagegen die Suche."
+ },
+ {
+  "kurz": true,
+  "q": "Du möchtest eine Liste nach <b>Nachname</b> und bei gleichem Nachnamen nach <b>Vorname</b> ordnen. Wie gehst du vor?",
+  "o": [
+   "Daten → Sortieren: Ebene 1 Nachname, Ebene 2 Vorname",
+   "Zuerst nach Nachname sortieren und danach die Spalte Vorname markieren und noch einmal A bis Z klicken",
+   "Beide Spalten filtern",
+   "Die Spalten Nachname und Vorname fixieren"
+  ],
+  "a": 0,
+  "e": "Im Dialog <i>Sortieren</i> legst du mit <i>Ebene hinzufügen</i> mehrere Sortierkriterien fest. Excel sortiert zuerst nach Ebene 1 und ordnet gleiche Werte dann nach Ebene 2."
+ },
+ {
+  "q": "Du markierst nur die Spalte „Nachname“ und klickst auf <i>A bis Z</i>. Excel zeigt die Frage „Markierung erweitern?“. Was wählst du?",
+  "o": [
+   "Die Markierung erweitern",
+   "Mit der aktuellen Markierung fortfahren",
+   "Abbrechen und die Liste löschen",
+   "Es ist egal, beide Möglichkeiten liefern dasselbe Ergebnis."
+  ],
+  "a": 0,
+  "e": "Nur wenn du die Markierung erweiterst, wandern die anderen Spalten mit. Sonst wird ausschließlich die eine Spalte sortiert und die Zeilen gehören nicht mehr zusammen (z. B. Nachname und Note passen nicht mehr zueinander). Mit Strg + Z machst du das rückgängig."
+ },
+ {
+  "kurz": true,
+  "q": "In deiner Liste stehen Klasse und Note. Du setzt einen Filter auf „Klasse = 2A“ und einen zweiten auf „Note = 1“. Welche Zeilen bleiben sichtbar?",
+  "o": [
+   "Nur Zeilen, bei denen beide Bedingungen zutreffen.",
+   "Alle Zeilen, bei denen mindestens eine Bedingung zutrifft.",
+   "Alle Zeilen mit Klasse 2A.",
+   "Alle Zeilen mit Note 1."
+  ],
+  "a": 0,
+  "e": "Filter in verschiedenen Spalten wirken gemeinsam (UND). Du kommst also Schritt für Schritt zu einem immer kleineren Ergebnis."
+ },
+ {
+  "q": "Du willst in einer Preisspalte alle Artikel anzeigen, die <b>mehr als 5 €</b> kosten. Was wählst du im Filtermenü der Spalte?",
+  "o": [
+   "Zahlenfilter → Größer als … 5",
+   "Textfilter → Enthält … 5",
+   "Nach Farbe filtern",
+   "Sortieren von A bis Z"
+  ],
+  "a": 0,
+  "e": "Bei Zahlen gibt es im Filtermenü den <i>Zahlenfilter</i> mit Größer als, Kleiner als, Zwischen und Top 10. Bei Text heißt er <i>Textfilter</i> (z. B. Beginnt mit, Enthält)."
+ }
+];
+
+const $ = id => document.getElementById(id);
+const sections = {start:$("start"), quiz:$("quiz"), result:$("result")};
+let list = [], idx = 0, score = 0, answered = false, missed = [], lastMode = "short";
+
+function show(name){ for (const k in sections) sections[k].hidden = (k !== name); window.scrollTo(0,0); }
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function begin(mode){
+  lastMode = mode;
+  const pool = mode === "short" ? QUESTIONS.filter(q => q.kurz) : QUESTIONS;
+  list = shuffle(pool); idx = 0; score = 0; missed = [];
+  show("quiz"); render();
+}
+
+function render(){
+  answered = false;
+  const q = list[idx];
+  $("counter").textContent = "Frage " + (idx+1) + " von " + list.length;
+  $("points").textContent = score + (score === 1 ? " Punkt" : " Punkte");
+  $("progress").style.width = (idx/list.length*100) + "%";
+  $("question").innerHTML = q.q;
+  $("feedback").hidden = true; $("nextRow").hidden = true;
+  $("btnNext").textContent = idx === list.length-1 ? "Ergebnis anzeigen" : "Weiter";
+  const order = shuffle(q.o.map((t,i)=>({t,i})));
+  const box = $("options"); box.innerHTML = "";
+  order.forEach((o,n)=>{
+    const b = document.createElement("button");
+    b.className = "opt" + (q.mono ? " mono" : "");
+    b.dataset.i = o.i;
+    b.innerHTML = '<span class="k">'+(n+1)+'</span><span class="t"></span>';
+    b.querySelector(".t").textContent = o.t;
+    b.addEventListener("click", () => choose(o.i));
+    box.appendChild(b);
+  });
+}
+
+function choose(i){
+  if (answered) return;
+  answered = true;
+  const q = list[idx], right = (i === q.a);
+  if (right) score++; else missed.push(q);
+  document.querySelectorAll(".opt").forEach(b=>{
+    const bi = +b.dataset.i; b.disabled = true;
+    if (bi === q.a) b.classList.add("ok");
+    else if (bi === i) b.classList.add("bad");
+    else b.classList.add("dim");
+  });
+  const fb = $("feedback");
+  fb.className = "fb " + (right ? "ok" : "bad");
+  fb.innerHTML = "<b>" + (right ? "Richtig!" : "Leider falsch.") + "</b>" + q.e;
+  fb.hidden = false; $("nextRow").hidden = false;
+  $("points").textContent = score + (score === 1 ? " Punkt" : " Punkte");
+  $("btnNext").focus();
+}
+
+function next(){
+  if (!answered) return;
+  idx++;
+  if (idx >= list.length) finish(); else render();
+}
+
+function finish(){
+  show("result");
+  const pct = score / list.length;
+  $("scoreText").textContent = score + " von " + list.length + " richtig";
+  $("verdict").textContent = pct === 1 ? "Perfekt! Du kannst Listen fixieren, sortieren und filtern."
+    : pct >= 0.75 ? "Sehr gut! Nur noch Kleinigkeiten wiederholen."
+    : pct >= 0.5 ? "Solide Basis. Schau dir die Fragen unten noch einmal in Ruhe an."
+    : "Das braucht noch etwas Übung. Probiere die Beispiele direkt in Excel aus.";
+  $("missWrap").hidden = missed.length === 0;
+  const ul = $("missList"); ul.innerHTML = "";
+  missed.forEach(q=>{ const li=document.createElement("li"); li.innerHTML = q.q + "<br><span class='muted'>" + q.e + "</span>"; ul.appendChild(li); });
+}
+
+$("btnShort").addEventListener("click", () => begin("short"));
+$("btnAll").addEventListener("click", () => begin("all"));
+$("btnNext").addEventListener("click", next);
+$("btnAgain").addEventListener("click", () => begin(lastMode));
+$("btnHome").addEventListener("click", () => show("start"));
+
+document.addEventListener("keydown", e=>{
+  if (sections.quiz.hidden) return;
+  if (!answered && e.key >= "1" && e.key <= "4"){
+    const b = document.querySelectorAll(".opt")[+e.key-1]; if (b) b.click();
+  } else if (answered && (e.key === "Enter" || e.key === " ")){
+    if (document.activeElement !== $("btnNext")) { e.preventDefault(); next(); }
+  }
+});
+</script>
+</body>
+</html>
