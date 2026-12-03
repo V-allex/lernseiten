@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fit für die Schularbeit – Word und Computer-Grundlagen – Vallex Education</title>
+  <meta name="description" content="Lernen und üben für die 1. Schularbeit: Speichern, Abtippen, Zeichen- und Absatzformate, Hardware und Software, EVA-Prinzip, Betriebssystem und Speichergrößen.">
+  <meta name="theme-color" content="#ffb347">
+  <link rel="icon" type="image/png" href="../bilder/favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root { --e:#ffb347; --v:#c9b6ff; --a:#9cf6f6; --s:#f5c7c7; --ok:#1f9d55; --no:#d9363e; --ok-bg:#e3f6ea; --no-bg:#fdecec; }
+    .sa-hero { padding: clamp(2.2rem, 6vw, 4.5rem) 0 2.5rem; position: relative; overflow: hidden; }
+    .sa-hero::before { content:""; position:absolute; width:520px; height:520px; border-radius:50%; background: radial-gradient(circle, var(--vx-tuerkis) 0%, rgba(156,246,246,0) 68%); right:-140px; top:-160px; opacity:.55; pointer-events:none; }
+    .sa-hero .container { display:grid; grid-template-columns: 1.2fr .8fr; gap: clamp(1.5rem, 4vw, 3rem); align-items:center; position:relative; }
+    .sa-label { display:inline-flex; align-items:center; gap:.5rem; font-weight:700; font-size:.9rem; background:#fff; border:2px solid var(--vx-dunkel); border-radius:999px; padding:.3rem .9rem; }
+    .sa-label i { width:.55rem; height:.55rem; border-radius:50%; background:var(--vx-orange); }
+    .sa-hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.7rem); line-height:1.05; letter-spacing:-.03em; font-weight:900; margin:1rem 0 .9rem; }
+    .sa-hero h1 .hand { color:#c46f00; font-size:1.08em; }
+    .sa-hero p.intro { font-size:1.12rem; color:var(--vx-text-leise); max-width:36rem; }
+    .sa-hero .knoepfe { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem; }
+    .pass { background:#fff; border:2px solid var(--vx-dunkel); border-radius:24px; box-shadow:6px 6px 0 var(--vx-orange); padding:1.3rem 1.3rem 1.1rem; }
+    .pass h2 { font-size:1.2rem; display:flex; justify-content:space-between; align-items:center; }
+    .pass h2 .hand { font-weight:400; font-size:1.3rem; color:#c46f00; }
+    .pass-top { display:flex; gap:1rem; align-items:center; margin:.6rem 0 .9rem; }
+    .ring { width:92px; height:92px; flex:none; }
+    .ring circle { fill:none; stroke-width:10; }
+    .ring .bg { stroke:var(--vx-linie); } .ring .fg { stroke:var(--vx-orange); stroke-linecap:round; transition: stroke-dashoffset .8s ease; transform: rotate(-90deg); transform-origin:50% 50%; }
+    .ring text { font-weight:900; font-size:22px; text-anchor:middle; dominant-baseline:central; fill:var(--vx-dunkel); }
+    .stempel { display:grid; grid-template-columns: repeat(6, 1fr); gap:.45rem; }
+    .stempel a { aspect-ratio:1; border-radius:50%; border:2px dashed #cbb9a8; display:grid; place-items:center; font-weight:800; font-size:.85rem; text-decoration:none; color:#a38f80; transition: transform .2s; }
+    .stempel a.ok { border:2px solid var(--vx-dunkel); background:var(--vx-orange); color:var(--vx-dunkel); transform: rotate(-8deg); }
+    .stempel a:hover { transform: scale(1.08); }
+    .pass-reset { background:none; border:0; color:var(--vx-text-leise); font:inherit; font-size:.8rem; text-decoration:underline; cursor:pointer; margin-top:.7rem; }
+
+    .sa-navi { position:sticky; top:72px; z-index:40; background:rgba(255,248,239,.94); backdrop-filter:blur(8px); border-block:1px solid var(--vx-linie); }
+    .sa-navi .container { display:flex; gap:.4rem; overflow-x:auto; padding:.55rem 0; scrollbar-width:thin; }
+    .sa-navi a { flex:none; text-decoration:none; font-weight:650; font-size:.88rem; padding:.38rem .8rem; border-radius:999px; border:2px solid transparent; white-space:nowrap; }
+    .sa-navi a b { display:inline-grid; place-items:center; width:1.45rem; height:1.45rem; border-radius:50%; background:var(--vx-orange-hell); margin-right:.35rem; font-size:.75rem; }
+    .sa-navi a.aktiv { border-color:var(--vx-dunkel); background:#fff; }
+    .sa-navi a.ok b { background:var(--ok); color:#fff; }
+
+    .station { padding: clamp(2.5rem, 6vw, 4rem) 0; border-bottom:1px solid var(--vx-linie); scroll-margin-top:120px; }
+    .station:nth-of-type(even) { background:#fff; }
+    .st-kopf { display:flex; gap:1rem; align-items:flex-start; margin-bottom:1.6rem; }
+    .st-nr { flex:none; width:58px; height:58px; border-radius:18px; border:2px solid var(--vx-dunkel); background:var(--vx-orange); display:grid; place-items:center; font-weight:900; font-size:1.4rem; box-shadow:3px 3px 0 var(--vx-dunkel); }
+    .st-kopf h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing:-.02em; line-height:1.15; }
+    .st-kopf p { color:var(--vx-text-leise); margin-top:.25rem; }
+    .st-ok { display:none; margin-left:auto; flex:none; font-family:var(--schrift-hand); font-size:1.3rem; color:var(--ok); border:2px solid var(--ok); border-radius:12px; padding:.1rem .7rem; transform:rotate(4deg); }
+    .station.fertig .st-ok { display:block; }
+    .station h3 { font-size:1.2rem; margin:1.6rem 0 .7rem; letter-spacing:-.01em; }
+    .raster { display:grid; gap:1rem; }
+    .r2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .r3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .r4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .karte { background:#fff; border:2px solid var(--vx-dunkel); border-radius:18px; padding:1rem 1.1rem; }
+    .station:nth-of-type(even) .karte { background:var(--vx-creme); }
+    .karte h4 { font-size:1.05rem; margin-bottom:.3rem; }
+    .karte p, .karte li { font-size:.97rem; }
+    .karte ul { padding-left:1.1rem; }
+    .merke { border:2px solid var(--vx-dunkel); border-radius:18px; background:var(--vx-orange-hell); padding:.9rem 1.1rem .9rem 3.4rem; position:relative; margin:1rem 0; }
+    .merke::before { content:"!"; position:absolute; left:.9rem; top:.85rem; width:1.7rem; height:1.7rem; border-radius:50%; background:var(--vx-dunkel); color:#fff; display:grid; place-items:center; font-weight:900; }
+    .merke.blau { background:#dcfafa; }
+    kbd { display:inline-block; border:1.5px solid var(--vx-dunkel); border-bottom-width:3.5px; border-radius:7px; padding:0 .4rem; background:#fff; font-family:inherit; font-size:.86em; font-weight:750; line-height:1.5; white-space:nowrap; }
+    .tag { display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; border-radius:6px; padding:.05rem .4rem; border:1.5px solid var(--vx-dunkel); vertical-align:middle; }
+    .tag.z { background:var(--e); } .tag.a { background:var(--a); }
+    .bild { background:#fff; border:2px solid var(--vx-dunkel); border-radius:22px; padding:clamp(.6rem,2vw,1.2rem); box-shadow:5px 5px 0 var(--vx-tuerkis); }
+    .bild svg { width:100%; height:auto; }
+    .bild figcaption { font-family:var(--schrift-hand); font-size:1.2rem; text-align:center; margin-top:.3rem; }
+    .ueben { margin-top:1.6rem; border:2px solid var(--vx-dunkel); border-radius:24px; background:#fff; overflow:hidden; box-shadow:6px 6px 0 var(--vx-orange); }
+    .station:nth-of-type(even) .ueben { background:var(--vx-creme); }
+    .ueben-kopf { background:var(--vx-dunkel); color:#fff; padding:.7rem 1.1rem; display:flex; align-items:center; gap:.6rem; font-weight:800; }
+    .ueben-kopf span { font-family:var(--schrift-hand); font-weight:400; color:var(--vx-orange); font-size:1.15rem; margin-left:auto; }
+    .ueben-inhalt { padding:1.1rem; }
+    .knopf.klein { padding:.5rem .95rem; border-radius:11px; font-size:.95rem; cursor:pointer; }
+    button.knopf { cursor:pointer; }
+
+    /* Zeitleiste Ablauf */
+    .ablauf { display:grid; grid-template-columns: repeat(3,1fr); gap:1rem; }
+    .teil { border:2px solid var(--vx-dunkel); border-radius:20px; padding:1.1rem; background:#fff; position:relative; }
+    .teil .nr { position:absolute; top:-14px; left:14px; background:var(--vx-dunkel); color:#fff; font-weight:800; border-radius:999px; padding:.1rem .7rem; font-size:.85rem; }
+    .teil svg { width:54px; height:54px; margin:.4rem 0 .5rem; }
+    .teil h4 { font-size:1.2rem; }
+    .teil .werte { display:flex; gap:.5rem; margin-top:.6rem; flex-wrap:wrap; }
+    .teil .werte span { font-weight:800; font-size:.85rem; background:var(--vx-orange-hell); border-radius:8px; padding:.15rem .5rem; }
+    .zeitbalken { display:flex; height:46px; border:2px solid var(--vx-dunkel); border-radius:14px; overflow:hidden; margin:1.4rem 0 .4rem; font-weight:800; font-size:.9rem; }
+    .zeitbalken div { display:grid; place-items:center; border-right:2px solid var(--vx-dunkel); }
+    .zeitbalken div:last-child { border-right:0; }
+    .noten { display:grid; grid-template-columns: repeat(4,1fr); gap:.6rem; align-items:end; height:190px; margin-top:.6rem; }
+    .noten div { border:2px solid var(--vx-dunkel); border-radius:12px 12px 4px 4px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding:.5rem .3rem; text-align:center; font-size:.85rem; font-weight:700; }
+    .noten div strong { font-size:1.05rem; }
+
+    /* Sortierspiel */
+    .sg-top { display:flex; align-items:center; gap:.8rem; font-weight:700; font-size:.9rem; }
+    .sg-bar { flex:1; height:10px; border-radius:99px; background:var(--vx-linie); overflow:hidden; }
+    .sg-bar i { display:block; height:100%; width:0; background:var(--vx-orange); transition: width .3s; }
+    .sg-stage { min-height:150px; display:grid; place-items:center; gap:.5rem; padding:1.2rem 0 .8rem; text-align:center; }
+    .sg-card { font-size:clamp(1.3rem,3vw,1.7rem); font-weight:850; background:#fff; border:2px solid var(--vx-dunkel); border-radius:18px; padding:1rem 1.8rem; box-shadow:4px 4px 0 var(--vx-dunkel); cursor:grab; user-select:none; animation: kommt .3s ease; max-width:100%; }
+    .sg-card.weg { animation: weg .3s ease forwards; }
+    .sg-card.wackel { animation: wackel .4s ease; border-color:var(--no); }
+    @keyframes kommt { from { transform: translateY(-14px) scale(.92); opacity:0 } }
+    @keyframes weg { to { transform: translateY(60px) scale(.6); opacity:0 } }
+    @keyframes wackel { 20%,60% { transform:translateX(-9px) } 40%,80% { transform:translateX(9px) } }
+    .sg-msg { min-height:1.6rem; font-size:.95rem; }
+    .ok-t { color:var(--ok); } .no-t { color:var(--no); }
+    .sg-buckets { display:grid; grid-template-columns: repeat(var(--n), minmax(0,1fr)); gap:.7rem; }
+    .sg-bucket { font:inherit; text-align:left; background:var(--c); border:2px solid var(--vx-dunkel); border-radius:18px; padding:.75rem .85rem; cursor:pointer; min-height:120px; display:flex; flex-direction:column; transition: transform .15s; position:relative; }
+    .sg-bucket:hover, .sg-bucket.drueber { transform: translateY(-3px); box-shadow:0 6px 0 var(--vx-dunkel); }
+    .sg-bucket.blink { animation: blink .45s; }
+    @keyframes blink { 50% { box-shadow:0 0 0 6px var(--ok); } }
+    .sg-bucket strong { font-size:1.05rem; }
+    .sg-bucket small { font-size:.8rem; color:#4a3a37; }
+    .sg-key { position:absolute; right:.6rem; top:.5rem; font-size:.7rem; font-weight:800; border:1.5px solid var(--vx-dunkel); border-radius:6px; padding:0 .3rem; background:#fff; }
+    .sg-bucket ul { list-style:none; padding:0; margin-top:.4rem; display:flex; flex-wrap:wrap; gap:.25rem; }
+    .sg-bucket li { font-size:.75rem; background:rgba(255,255,255,.75); border-radius:6px; padding:.05rem .35rem; font-weight:650; }
+    .ende { text-align:center; padding:1rem; }
+    .ende .gross { font-size:3rem; line-height:1; }
+    .ende h4 { font-size:1.35rem; margin:.4rem 0; }
+
+    /* Quiz */
+    .qz-kopf { display:flex; justify-content:space-between; font-weight:700; font-size:.9rem; margin-bottom:.4rem; }
+    .qz-frage { font-size:1.2rem; font-weight:750; margin:.8rem 0 1rem; }
+    .qz-frage .probe { display:block; margin-top:.7rem; font-weight:400; font-size:1.5rem; background:#fff; border:1.5px dashed #bba896; border-radius:12px; padding:.6rem 1rem; font-family: Georgia, serif; }
+    .qz-opts { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:.6rem; }
+    .qz-opts button { font:inherit; text-align:left; font-weight:650; background:#fff; border:2px solid var(--vx-dunkel); border-radius:14px; padding:.75rem .9rem; cursor:pointer; transition: transform .12s; }
+    .qz-opts button:hover:not(:disabled) { transform: translateY(-2px); box-shadow:0 4px 0 var(--vx-dunkel); }
+    .qz-opts button.r { background:var(--ok-bg); border-color:var(--ok); }
+    .qz-opts button.f { background:var(--no-bg); border-color:var(--no); }
+    .qz-opts button:disabled { cursor:default; }
+    .qz-ex { margin-top:.9rem; padding:.7rem .9rem; border-radius:12px; background:var(--vx-creme); border:1.5px solid var(--vx-linie); display:none; }
+    .qz-ex.zeigen { display:block; }
+    .qz-weiter { margin-top:.9rem; display:flex; justify-content:flex-end; }
+
+    /* Explorer-Simulation */
+    .ex-wrap { display:grid; grid-template-columns: 1.5fr 1fr; gap:1rem; }
+    .ex { border:2px solid var(--vx-dunkel); border-radius:14px; overflow:hidden; background:#fff; font-size:.92rem; outline:none; }
+    .ex:focus-visible { box-shadow:0 0 0 4px var(--vx-orange); }
+    .ex-titel { background:#eef1f6; padding:.4rem .7rem; display:flex; align-items:center; gap:.5rem; font-weight:700; font-size:.85rem; border-bottom:1px solid #d5dbe5; }
+    .ex-titel i { width:10px; height:10px; border-radius:50%; background:#d5dbe5; display:inline-block; }
+    .ex-titel i:nth-child(1) { background:#ff7a70; } .ex-titel i:nth-child(2) { background:#ffcc4d; } .ex-titel i:nth-child(3) { background:#5ad16b; }
+    .ex-leiste { display:flex; gap:.35rem; padding:.45rem .6rem; border-bottom:1px solid #e4e8ef; flex-wrap:wrap; }
+    .ex-leiste button { font:inherit; font-size:.82rem; font-weight:650; background:#f6f8fb; border:1px solid #d5dbe5; border-radius:8px; padding:.25rem .55rem; cursor:pointer; }
+    .ex-leiste button:hover { background:#e9eef6; }
+    .ex-pfad { padding:.35rem .7rem; font-size:.82rem; color:#44546a; border-bottom:1px solid #e4e8ef; background:#fbfcfe; }
+    .ex-main { display:grid; grid-template-columns: 170px 1fr; min-height:250px; }
+    .ex-side { border-right:1px solid #e4e8ef; padding:.5rem .35rem; background:#fbfcfe; }
+    .ex-side button { display:flex; gap:.45rem; align-items:center; width:100%; font:inherit; font-size:.84rem; text-align:left; background:none; border:0; border-radius:7px; padding:.35rem .45rem; cursor:pointer; }
+    .ex-side svg { width:22px; height:22px; flex:none; }
+    .ex-side button:hover, .ex-side button.an { background:#e5edfa; }
+    .ex-feld { padding:.7rem; display:flex; flex-wrap:wrap; gap:.6rem; align-content:flex-start; }
+    .ex-item { width:118px; font:inherit; font-size:.8rem; background:none; border:1.5px solid transparent; border-radius:9px; padding:.45rem .3rem; text-align:center; cursor:pointer; word-break:break-word; }
+    .ex-item:hover { background:#eef4fd; }
+    .ex-item.sel { background:#d7e6fb; border-color:#7aa7e6; }
+    .ex-item svg { width:44px; height:44px; margin:0 auto .25rem; }
+    .ex-item input { width:100%; font:inherit; font-size:.8rem; border:1.5px solid #3b6fc4; border-radius:4px; padding:.1rem .2rem; }
+    .ex-drive { width:200px; display:flex; gap:.5rem; align-items:center; text-align:left; }
+    .ex-drive svg { width:40px; height:40px; margin:0; flex:none; }
+    .ex-drive .bar { height:7px; background:#e4e8ef; border-radius:4px; margin-top:.25rem; overflow:hidden; }
+    .ex-drive .bar i { display:block; height:100%; background:#3b8ee0; }
+    .ex-schritte { list-style:none; padding:0; counter-reset: s; }
+    .ex-schritte li { counter-increment:s; position:relative; padding:.45rem .5rem .45rem 2.4rem; border-radius:12px; margin-bottom:.3rem; font-size:.93rem; color:#9a8a80; }
+    .ex-schritte li::before { content:counter(s); position:absolute; left:.45rem; top:.45rem; width:1.5rem; height:1.5rem; border-radius:50%; border:2px solid currentColor; display:grid; place-items:center; font-size:.75rem; font-weight:800; }
+    .ex-schritte li.jetzt { background:var(--vx-orange-hell); color:var(--vx-dunkel); font-weight:600; }
+    .ex-schritte li.erledigt { color:var(--ok); }
+    .ex-schritte li.erledigt::before { content:"✓"; background:var(--ok); border-color:var(--ok); color:#fff; }
+    .toast { position:fixed; left:50%; bottom:1.4rem; transform:translateX(-50%) translateY(150%); background:var(--vx-dunkel); color:#fff; padding:.75rem 1.2rem; border-radius:14px; font-weight:650; z-index:200; transition: transform .3s; max-width:90vw; box-shadow:4px 4px 0 var(--vx-orange); }
+    .toast:not(.zeigen) { visibility:hidden; }
+    .toast.zeigen { transform:translateX(-50%) translateY(0); }
+
+    /* Tipp-Trainer */
+    .tt-wahl { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.9rem; }
+    .tt-wahl button { font:inherit; font-weight:700; font-size:.9rem; border:2px solid var(--vx-dunkel); border-radius:999px; background:#fff; padding:.3rem .85rem; cursor:pointer; }
+    .tt-wahl button.an { background:var(--vx-dunkel); color:#fff; }
+    .tt-vorlage { font-family:"Courier New", monospace; font-size:1.02rem; line-height:1.75; background:#fffdf8; border:2px solid var(--vx-dunkel); border-radius:14px; padding:.9rem 1rem; white-space:pre-wrap; word-wrap:break-word; }
+    .tt-vorlage span.c { color:var(--ok); }
+    .tt-vorlage span.w { color:#fff; background:var(--no); border-radius:2px; }
+    .tt-vorlage span.cur { background:var(--vx-orange); border-radius:2px; }
+    .tt-vorlage span.nl { color:#c0ad9c; font-size:.8em; }
+    .tt-eingabe { width:100%; min-height:170px; margin-top:.8rem; font:inherit; font-family:"Courier New", monospace; font-size:1.02rem; line-height:1.6; border:2px solid var(--vx-dunkel); border-radius:14px; padding:.8rem 1rem; resize:vertical; background:#fff; }
+    .tt-stats { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.8rem; align-items:center; }
+    .tt-stats div { background:var(--vx-orange-hell); border-radius:12px; padding:.35rem .8rem; font-size:.9rem; }
+    .tt-stats strong { font-size:1.1rem; }
+    .tt-ergebnis { margin-top:.9rem; }
+
+    /* Formatbeispiele */
+    .fmt { display:flex; flex-direction:column; gap:.3rem; }
+    .fmt .bsp { font-family: Georgia, serif; font-size:1.45rem; min-height:2.6rem; display:flex; align-items:center; }
+    .fmt small { color:var(--vx-text-leise); font-size:.85rem; }
+    .mini { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:.8rem; }
+    .mini figure { margin:0; text-align:center; font-weight:700; font-size:.88rem; }
+    .blatt { background:#fff; border:2px solid var(--vx-dunkel); border-radius:10px; padding:.7rem .6rem; height:118px; display:flex; flex-direction:column; gap:7px; margin-bottom:.4rem; box-shadow:3px 3px 0 var(--vx-linie); }
+    .blatt i { display:block; height:7px; border-radius:4px; background:#cbbcae; }
+    .blatt i.hi { background:var(--vx-orange); }
+
+    /* Labor */
+    .lab { display:grid; grid-template-columns: 1fr 1.1fr; gap:1rem; align-items:start; }
+    .lab-papier { background:#fff; border:2px solid var(--vx-dunkel); border-radius:6px; padding:28px 26px; box-shadow:6px 6px 0 var(--vx-linie); min-height:360px; font-family: Arial, sans-serif; color:#111; position:sticky; top:140px; }
+    .lab-papier [data-z] { cursor:pointer; outline:2px dashed transparent; outline-offset:3px; border-radius:2px; transition: outline-color .2s; }
+    .lab-papier [data-z].ziel { outline-color: var(--vx-orange); }
+    .lab-papier ul { margin:0; padding-left:0; }
+    .lab-ziel { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.7rem; }
+    .lab-ziel button, .seg button { font:inherit; font-size:.85rem; font-weight:700; border:2px solid var(--vx-dunkel); background:#fff; border-radius:10px; padding:.25rem .6rem; cursor:pointer; }
+    .lab-ziel button.an, .seg button.an { background:var(--vx-dunkel); color:#fff; }
+    .lab-gruppe { border:2px solid var(--vx-dunkel); border-radius:16px; padding:.7rem .8rem; margin-bottom:.7rem; }
+    .lab-gruppe.z { background:#fff4e3; } .lab-gruppe.a { background:#e9fdfd; }
+    .lab-gruppe h4 { font-size:.95rem; margin-bottom:.5rem; display:flex; gap:.4rem; align-items:center; }
+    .lab-zeile { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .5rem; margin-bottom:.45rem; font-size:.85rem; }
+    .lab-zeile > span { min-width:7.2rem; font-weight:650; }
+    .seg { display:inline-flex; flex-wrap:wrap; gap:.25rem; }
+    .lab select { font:inherit; font-size:.85rem; border:2px solid var(--vx-dunkel); border-radius:9px; padding:.15rem .3rem; background:#fff; }
+    .farbe { width:26px; height:26px; border-radius:50%; border:2px solid var(--vx-dunkel); cursor:pointer; padding:0; }
+    .farbe.an { box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--vx-dunkel); }
+    .missionen { display:grid; gap:.5rem; margin-bottom:1rem; }
+    .mission { border:2px solid var(--vx-dunkel); border-radius:14px; padding:.55rem .8rem .55rem 2.6rem; position:relative; background:#fff; font-size:.92rem; }
+    .mission::before { content:""; position:absolute; left:.7rem; top:.6rem; width:1.3rem; height:1.3rem; border-radius:6px; border:2px solid var(--vx-dunkel); background:#fff; }
+    .mission.ok { background:var(--ok-bg); border-color:var(--ok); }
+    .mission.ok::before { content:"✓"; background:var(--ok); border-color:var(--ok); color:#fff; display:grid; place-items:center; font-weight:900; font-size:.85rem; }
+    .mission.zu { opacity:.45; }
+
+    /* Flip-Karten */
+    .flip { perspective:900px; cursor:pointer; min-height:190px; background:none; border:0; padding:0; font:inherit; text-align:left; }
+    .flip-in { position:relative; width:100%; height:100%; min-height:190px; transition: transform .55s; transform-style:preserve-3d; }
+    .flip.um .flip-in { transform: rotateY(180deg); }
+    .flip-v, .flip-r { position:absolute; inset:0; backface-visibility:hidden; border:2px solid var(--vx-dunkel); border-radius:18px; padding:1rem; display:flex; flex-direction:column; justify-content:center; }
+    .flip-v { background:#fff; align-items:center; text-align:center; gap:.4rem; }
+    .flip-v .em { font-size:2.6rem; line-height:1; }
+    .flip-v strong { font-size:1.05rem; }
+    .flip-v small { color:var(--vx-text-leise); font-size:.8rem; }
+    .flip-v svg { width:84px; height:56px; }
+    .flip-r { background:var(--vx-dunkel); color:#fff; transform: rotateY(180deg); font-size:.9rem; gap:.35rem; }
+    .flip-r b.e { color:var(--e); } .flip-r b.v { color:var(--v); } .flip-r b.a { color:var(--a); } .flip-r b.s { color:var(--s); }
+
+    /* Motherboard */
+    .mb { display:grid; grid-template-columns: 1.3fr 1fr; gap:1rem; align-items:start; }
+    .mb svg .hs { cursor:pointer; transition: filter .2s, opacity .2s; }
+    .mb svg .hs:hover, .mb svg .hs.an { filter: drop-shadow(0 0 6px #ffb347) drop-shadow(0 0 2px #ffb347); }
+    .mb-info { min-height:200px; }
+    .mb-info h4 { font-size:1.25rem; }
+    .mb-info .ev { display:inline-block; margin-top:.5rem; font-weight:800; font-size:.85rem; border:2px solid var(--vx-dunkel); border-radius:8px; padding:.1rem .5rem; }
+
+    /* Rechner, Memory */
+    .rt { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; font-size:1.35rem; font-weight:800; margin:.6rem 0; }
+    .rt input { width:8.5rem; font:inherit; border:2px solid var(--vx-dunkel); border-radius:12px; padding:.3rem .6rem; }
+    .serie { display:flex; gap:.35rem; margin-top:.5rem; }
+    .serie i { width:28px; height:28px; border-radius:50%; border:2px solid var(--vx-dunkel); background:#fff; display:grid; place-items:center; font-style:normal; font-size:.8rem; }
+    .serie i.ok { background:var(--ok); border-color:var(--ok); color:#fff; }
+    .memo { max-width:720px; margin-inline:auto; display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:.6rem; }
+    .memo button { aspect-ratio: 1.45; font:inherit; font-weight:800; font-size:.95rem; border:2px solid var(--vx-dunkel); border-radius:14px; cursor:pointer; background: repeating-linear-gradient(45deg, var(--vx-orange) 0 10px, #ffc56e 10px 20px); color:transparent; transition: transform .25s, background .25s; padding:.3rem; }
+    .memo button.offen { background:#fff; color:var(--vx-dunkel); transform: rotateY(360deg); }
+    .memo button.paar { background:var(--ok-bg); border-color:var(--ok); color:var(--vx-dunkel); }
+    .tasten { display:grid; grid-template-columns: repeat(auto-fill, minmax(210px,1fr)); gap:.6rem; }
+    .tasten div { background:#fff; border:2px solid var(--vx-dunkel); border-radius:14px; padding:.6rem .8rem; display:flex; justify-content:space-between; align-items:center; gap:.5rem; font-size:.92rem; }
+    .station:nth-of-type(even) .tasten div { background:var(--vx-creme); }
+
+    .konfetti { position:fixed; top:-12px; width:10px; height:14px; z-index:300; pointer-events:none; animation: fall 2.4s linear forwards; }
+    @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+
+    @media (max-width: 900px) {
+      .sa-hero .container, .ex-wrap, .lab, .mb { grid-template-columns: 1fr; }
+      .r3, .r4, .ablauf { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .mini { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .lab-papier { position:static; }
+    }
+    @media (max-width: 600px) {
+      .r2, .r3, .r4, .ablauf, .qz-opts { grid-template-columns: 1fr; }
+      .sg-buckets { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .memo { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .ex-main { grid-template-columns: 1fr; }
+      .ex-side { display:flex; flex-wrap:wrap; border-right:0; border-bottom:1px solid #e4e8ef; }
+      .ex-side button { width:auto; }
+      .st-kopf { flex-wrap:wrap; }
+      .stempel { grid-template-columns: repeat(6, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="kopfzeile">
+    <div class="container">
+      <a class="marke" href="../" aria-label="Vallex Education – Startseite">
+        <img src="../bilder/logo-icon.png" alt="" width="46" height="46">
+        <span class="marke-text"><strong>Vallex</strong><span>EDUCATION</span></span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <ul class="navi">
+          <li><a href="../word/">Word</a></li>
+          <li><a href="../excel/">Excel</a></li>
+          <li><a href="../computer-grundlagen/">Computer-Grundlagen</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="sa-hero">
+      <div class="container">
+        <div>
+          <span class="sa-label"><i aria-hidden="true"></i> 1. Klasse HLW · Word und Computer-Grundlagen</span>
+          <h1>Fit für die Schularbeit.<br><span class="hand">Du schaffst das!</span></h1>
+          <p class="intro">11 Stationen mit allem, was du für die Schularbeit brauchst: lesen, anschauen, ausprobieren und üben. Für jede geschaffte Station bekommst du einen Stempel in deinen Lernpass.</p>
+          <div class="knoepfe">
+            <a class="knopf knopf-haupt" href="#s1">Los geht’s <span aria-hidden="true">→</span></a>
+            <a class="knopf knopf-neben" href="#s11">Gleich zum Abschluss-Quiz</a>
+          </div>
+        </div>
+        <aside class="pass" aria-label="Lernpass">
+          <h2>Mein Lernpass <span class="hand">Sammle alle Stempel!</span></h2>
+          <div class="pass-top">
+            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/><text x="50" y="50" id="ringText">0 %</text></svg>
+            <p id="passText"><strong>0 von 11</strong> Stationen geschafft. Starte mit Station 1!</p>
+          </div>
+          <div class="stempel" id="stempel"></div>
+          <button class="pass-reset" id="passReset" type="button">Lernpass zurücksetzen</button>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="sa-navi" aria-label="Stationen"><div class="container" id="saNavi"></div></nav>
+
+    <!-- ========== 1 Ablauf ========== -->
+    <section class="station" id="s1" data-st="1">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">1</span><div><h2>So läuft die Schularbeit ab</h2><p>50 Minuten, 3 Teile, 48 Punkte. Wenn du den Ablauf kennst, bist du ruhiger.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="ablauf">
+          <div class="teil"><span class="nr">Teil 1</span>
+            <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="4" y="16" width="52" height="30" rx="6" fill="#ffe2b5" stroke="#251919" stroke-width="2.5"/><g fill="#251919"><rect x="10" y="22" width="6" height="5" rx="1"/><rect x="19" y="22" width="6" height="5" rx="1"/><rect x="28" y="22" width="6" height="5" rx="1"/><rect x="37" y="22" width="6" height="5" rx="1"/><rect x="46" y="22" width="5" height="5" rx="1"/><rect x="10" y="30" width="6" height="5" rx="1"/><rect x="19" y="30" width="6" height="5" rx="1"/><rect x="28" y="30" width="6" height="5" rx="1"/><rect x="37" y="30" width="14" height="5" rx="1"/><rect x="16" y="38" width="28" height="4" rx="1"/></g></svg>
+            <h4>Abtippen</h4><p>Einen kurzen Text abtippen und <strong>sofort in Z: speichern</strong>.</p><div class="werte"><span>ca. 10 Min.</span><span>8 Punkte</span></div></div>
+          <div class="teil"><span class="nr">Teil 2</span>
+            <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="6" width="38" height="48" rx="4" fill="#fff" stroke="#251919" stroke-width="2.5"/><rect x="14" y="13" width="26" height="6" rx="2" fill="#ffb347"/><path d="M14 26h26M14 32h26M14 38h18" stroke="#251919" stroke-width="2.5" stroke-linecap="round"/><path d="M40 52l14-22 4 3-14 22-6 2z" fill="#9cf6f6" stroke="#251919" stroke-width="2.2" stroke-linejoin="round"/></svg>
+            <h4>Formatieren</h4><p>Den Text mit <strong>Zeichen- und Absatzformaten</strong> gestalten.</p><div class="werte"><span>ca. 25 Min.</span><span>24 Punkte</span></div></div>
+          <div class="teil"><span class="nr">Teil 3</span>
+            <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="6" width="44" height="48" rx="4" fill="#fff" stroke="#251919" stroke-width="2.5"/><rect x="14" y="14" width="8" height="8" rx="2" fill="#fff" stroke="#251919" stroke-width="2"/><path d="M15.5 18l2 2 4-5" stroke="#1f9d55" stroke-width="2.5" fill="none"/><path d="M26 18h20" stroke="#251919" stroke-width="2.5" stroke-linecap="round"/><rect x="14" y="28" width="8" height="8" rx="2" fill="#fff" stroke="#251919" stroke-width="2"/><path d="M26 32h20" stroke="#251919" stroke-width="2.5" stroke-linecap="round"/><path d="M14 44h32" stroke="#c9b6ff" stroke-width="4" stroke-linecap="round"/></svg>
+            <h4>Theorie</h4><p>Ankreuzen und kurze Antworten <strong>auf dem Bogen</strong>.</p><div class="werte"><span>ca. 15 Min.</span><span>16 Punkte</span></div></div>
+        </div>
+        <div class="zeitbalken" aria-label="Zeiteinteilung: 10 Minuten Abtippen, 25 Minuten Formatieren, 15 Minuten Theorie">
+          <div style="flex:10;background:#ffe2b5">10′</div><div style="flex:25;background:#9cf6f6">25 Minuten Formatieren</div><div style="flex:15;background:#c9b6ff">15′ Theorie</div>
+        </div>
+        <div class="raster r2" style="margin-top:1.4rem">
+          <div class="karte"><h4>● Wesentliche Aufgaben – 36 Punkte</h4><p>Die brauchst du für eine positive Note. Mach sie <strong>zuerst</strong>.</p></div>
+          <div class="karte"><h4>★ Zusätzliche Aufgaben – 12 Punkte</h4><p>Die bringen dich zu Gut oder Sehr Gut. Mach sie erst, wenn alle ●-Aufgaben fertig sind.</p></div>
+        </div>
+        <h3>Der Notenschlüssel</h3>
+        <div class="noten">
+          <div style="height:46%;background:#fff"><strong>Genügend</strong>ab 20 ●</div>
+          <div style="height:62%;background:#ffe2b5"><strong>Befriedigend</strong>ab 30 ●</div>
+          <div style="height:80%;background:#ffb347"><strong>Gut</strong>ab 36 ● + ★</div>
+          <div style="height:100%;background:#9cf6f6"><strong>Sehr Gut</strong>ab 42 ● + ★</div>
+        </div>
+        <div class="merke">Lies jede Aufgabe <strong>ganz</strong>, bevor du anfängst. Hake ab, was du erledigt hast. Und: <strong>Strg + S</strong> nicht vergessen!</div>
+        <button class="knopf knopf-haupt klein" type="button" data-fertig="1">Verstanden – Stempel holen ✓</button>
+      </div>
+    </section>
+
+    <!-- ========== 2 Laufwerke ========== -->
+    <section class="station" id="s2" data-st="2">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">2</span><div><h2>Speichern und Laufwerke</h2><p>Die wichtigste Station: Eine Datei, die nicht in Z: liegt, kann nicht bewertet werden.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="raster r2">
+          <figure class="bild">
+            <svg viewBox="0 0 520 250" role="img" aria-label="Laufwerk L: zum Holen, Laufwerk Z: zum Speichern">
+              <rect x="18" y="40" width="190" height="150" rx="20" fill="#fde4e4" stroke="#251919" stroke-width="3"/>
+              <rect x="48" y="70" width="130" height="52" rx="10" fill="#fff" stroke="#251919" stroke-width="3"/><circle cx="160" cy="96" r="6" fill="#d9363e"/><path d="M62 96h60" stroke="#251919" stroke-width="4" stroke-linecap="round"/>
+              <text x="113" y="152" text-anchor="middle" font-size="30" font-weight="900" fill="#251919">L:</text>
+              <text x="113" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#251919">Lehrerangaben</text>
+              <rect x="312" y="40" width="190" height="150" rx="20" fill="#d8fbfb" stroke="#251919" stroke-width="3"/>
+              <rect x="342" y="70" width="130" height="52" rx="10" fill="#fff" stroke="#251919" stroke-width="3"/><circle cx="454" cy="96" r="6" fill="#1f9d55"/><path d="M356 96h60" stroke="#251919" stroke-width="4" stroke-linecap="round"/>
+              <text x="407" y="152" text-anchor="middle" font-size="30" font-weight="900" fill="#251919">Z:</text>
+              <text x="407" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#251919">Dein Laufwerk</text>
+              <path d="M222 115h72" stroke="#251919" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M286 103l14 12-14 12" fill="none" stroke="#251919" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="260" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#251919">kopieren</text>
+              <text x="113" y="225" text-anchor="middle" font-size="19" fill="#d9363e" style="font-family:'Gochi Hand',cursive">nur holen!</text>
+              <text x="407" y="225" text-anchor="middle" font-size="19" fill="#1f9d55" style="font-family:'Gochi Hand',cursive">hier speichern!</text>
+            </svg>
+          </figure>
+          <div>
+            <div class="karte" style="margin-bottom:.8rem"><h4>So speicherst du richtig</h4>
+              <ul>
+                <li>Gleich am Anfang: <strong>Datei → Speichern unter → Dieser PC → Z:</strong></li>
+                <li>Dateiname: <strong>Nachname_Vorname_SA1</strong></li>
+                <li>Zwischendurch immer wieder <kbd>Strg</kbd> + <kbd>S</kbd></li>
+              </ul></div>
+            <div class="karte"><h4>Datei von L: nach Z: holen</h4>
+              <ul>
+                <li>Datei-Explorer: <kbd>Windows</kbd> + <kbd>E</kbd> → <strong>Dieser PC</strong></li>
+                <li>Datei anklicken, <kbd>Strg</kbd> + <kbd>C</kbd> → in Z: <kbd>Strg</kbd> + <kbd>V</kbd></li>
+                <li>Umbenennen: Datei anklicken, <kbd>F2</kbd></li>
+              </ul></div>
+          </div>
+        </div>
+        <div class="merke blau"><strong>Am Ende 3 Fragen:</strong> Gespeichert? – Word geschlossen? – In Z: nachgeschaut, ob die Datei da ist?</div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Datei-Explorer-Simulator <span>Probier es aus!</span></div>
+          <div class="ueben-inhalt"><div id="explorer"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3 Abtippen ========== -->
+    <section class="station" id="s3" data-st="3">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">3</span><div><h2>Abtippen</h2><p>Genau abtippen ist wichtiger als schnell sein. Formatiert wird erst danach.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="raster r3">
+          <div class="karte"><h4>↵ Enter nur am Absatzende</h4><p>Word bricht die Zeilen von selbst um. Enter drückst du nur, wenn ein neuer Absatz beginnt.</p></div>
+          <div class="karte"><h4>␣ Genau ein Leerzeichen</h4><p>Zwischen zwei Wörtern steht immer nur ein Leerzeichen. Mit <strong>¶</strong> siehst du sie als Punkte.</p></div>
+          <div class="karte"><h4>Aa Ganz genau</h4><p>Groß- und Kleinschreibung, <strong>ä ö ü ß</strong>, Beistriche und Punkte zählen mit.</p></div>
+          <div class="karte"><h4>m2 und CO2</h4><p>Zuerst ganz normal tippen. Hoch- oder tiefgestellt wird beim Formatieren.</p></div>
+          <div class="karte"><h4>Was ist ein Fehler?</h4><p>Ein falsches, fehlendes oder zusätzliches Zeichen oder Wort.</p></div>
+          <div class="karte"><h4>Punkte</h4><p>Höchstens 5 Fehler: ● 2 P.<br>Höchstens 2 Fehler: zusätzlich ★ 2 P.</p></div>
+        </div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Tipp-Trainer <span>Höchstens 5 Fehler schaffen!</span></div>
+          <div class="ueben-inhalt"><div id="tipp"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4 Zeichenformate ========== -->
+    <section class="station" id="s4" data-st="4">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">4</span><div><h2>Zeichenformate</h2><p>Zeichenformate gelten nur für <strong>markierte Zeichen</strong>: zuerst markieren, dann formatieren.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="raster r4">
+          <div class="karte fmt"><strong>Schriftart</strong><span class="bsp" style="font-family:Verdana,sans-serif;font-size:1.2rem">Verdana</span><small>Start → Schriftart</small></div>
+          <div class="karte fmt"><strong>Schriftgrad</strong><span class="bsp"><span style="font-size:.9rem">11 pt</span>&nbsp;<span style="font-size:1.7rem">20 pt</span></span><small>Start → Schriftgrad</small></div>
+          <div class="karte fmt"><strong>fett · kursiv · unterstrichen</strong><span class="bsp"><b>F</b>&nbsp;<i>K</i>&nbsp;<u>U</u></span><small>Start → F K U</small></div>
+          <div class="karte fmt"><strong>Schriftfarbe</strong><span class="bsp" style="color:#0070c0">Blau</span><small>Start → A mit Farbbalken</small></div>
+          <div class="karte fmt"><strong>Texthervorhebung</strong><span class="bsp"><span style="background:#ffff00">Textmarker</span></span><small>Start → Textmarker</small></div>
+          <div class="karte fmt"><strong>hoch- / tiefgestellt</strong><span class="bsp">m<sup>2</sup>&nbsp; CO<sub>2</sub></span><small>Start → x² / x₂</small></div>
+          <div class="karte fmt"><strong>Zeichenabstand</strong><span class="bsp" style="letter-spacing:.3em">weit</span><small>Strg + D → Erweitert → Abstand</small></div>
+          <div class="karte fmt"><strong>durchgestrichen · Kapitälchen</strong><span class="bsp"><s>alt</s>&nbsp;<span style="font-variant:small-caps">Kapitälchen</span></span><small>Start bzw. Strg + D</small></div>
+        </div>
+        <div class="merke">Das <strong>Dialogfeld Schriftart</strong> öffnest du mit <kbd>Strg</kbd> + <kbd>D</kbd>. Dort findest du alles auf einmal – auch Zeichenabstand und Kapitälchen.</div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Welches Format siehst du? <span>8 von 10 richtig = Stempel</span></div>
+          <div class="ueben-inhalt"><div id="formatQuiz"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5 Absatzformate ========== -->
+    <section class="station" id="s5" data-st="5">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">5</span><div><h2>Absatzformate</h2><p>Absatzformate gelten für den <strong>ganzen Absatz</strong>. Es reicht, wenn der Cursor im Absatz steht.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <h3>Ausrichtung</h3>
+        <div class="mini" id="miniAusrichtung"></div>
+        <h3>Einzüge</h3>
+        <div class="mini" id="miniEinzug"></div>
+        <div class="raster r3" style="margin-top:1.2rem">
+          <div class="karte"><h4>Zeilenabstand und Abstände</h4><p>Zeilenabstand (z. B. 1,5): Start → Zeilen- und Absatzabstand.<br>Abstand <strong>vor/nach</strong> in pt: Fenster Absatz.</p></div>
+          <div class="karte"><h4>Aufzählung und Nummerierung</h4><p>• ✓ ➤ oder 1. 2. 3.: Start → Aufzählungszeichen bzw. Nummerierung. Anderes Zeichen über den kleinen Pfeil.</p></div>
+          <div class="karte"><h4>Rahmen und Schattierung</h4><p>Rahmen: Start → Rahmen (unten oder außen).<br>Schattierung: Start → Farbeimer.</p></div>
+        </div>
+        <div class="merke blau">Das <strong>Fenster Absatz</strong> öffnest du mit dem kleinen Pfeil ↘ rechts unten in der Gruppe Absatz. <strong>Lineal</strong> fehlt? Ansicht → Lineal.</div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Formatier-Labor <span>Schaffe alle 4 Missionen!</span></div>
+          <div class="ueben-inhalt"><div id="labor"></div></div>
+        </div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Zeichenformat oder Absatzformat? <span>Sortiere!</span></div>
+          <div class="ueben-inhalt"><div id="sortZA"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 6 Hardware und Software ========== -->
+    <section class="station" id="s6" data-st="6">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">6</span><div><h2>Hardware und Software</h2><p>Was kann man angreifen – und was nicht?</p></div><span class="st-ok">geschafft ✓</span></div>
+        <figure class="bild">
+          <svg viewBox="0 0 760 330" role="img" aria-label="Links Hardware: Monitor, PC, Tastatur und Maus. Rechts Software: Programme und Apps.">
+            <rect x="6" y="6" width="368" height="318" rx="26" fill="#ffe2b5" stroke="#251919" stroke-width="3"/>
+            <rect x="386" y="6" width="368" height="318" rx="26" fill="#d8fbfb" stroke="#251919" stroke-width="3"/>
+            <text x="34" y="50" font-size="30" font-weight="900" fill="#251919">Hardware</text>
+            <text x="414" y="50" font-size="30" font-weight="900" fill="#251919">Software</text>
+            <!-- Monitor -->
+            <rect x="42" y="78" width="176" height="112" rx="10" fill="#fff" stroke="#251919" stroke-width="3"/>
+            <rect x="54" y="90" width="152" height="86" rx="4" fill="#251919"/>
+            <path d="M64 104h70M64 116h110M64 128h90" stroke="#ffb347" stroke-width="5" stroke-linecap="round"/>
+            <path d="M118 190v18M92 210h52" stroke="#251919" stroke-width="5" stroke-linecap="round"/>
+            <!-- Tower -->
+            <rect x="244" y="70" width="86" height="168" rx="10" fill="#fff" stroke="#251919" stroke-width="3"/>
+            <path d="M258 92h58M258 106h58" stroke="#251919" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="287" cy="140" r="11" fill="#9cf6f6" stroke="#251919" stroke-width="3"/>
+            <path d="M287 134v7" stroke="#251919" stroke-width="3" stroke-linecap="round"/>
+            <path d="M262 200h50M262 212h50M262 224h50" stroke="#ecdfd0" stroke-width="4" stroke-linecap="round"/>
+            <!-- Tastatur -->
+            <rect x="38" y="226" width="182" height="40" rx="8" fill="#fff" stroke="#251919" stroke-width="3"/>
+            <g fill="#251919"><rect x="50" y="234" width="12" height="9" rx="2"/><rect x="68" y="234" width="12" height="9" rx="2"/><rect x="86" y="234" width="12" height="9" rx="2"/><rect x="104" y="234" width="12" height="9" rx="2"/><rect x="122" y="234" width="12" height="9" rx="2"/><rect x="140" y="234" width="12" height="9" rx="2"/><rect x="158" y="234" width="12" height="9" rx="2"/><rect x="176" y="234" width="12" height="9" rx="2"/><rect x="194" y="234" width="14" height="9" rx="2"/><rect x="74" y="249" width="110" height="9" rx="2"/></g>
+            <!-- Maus -->
+            <rect x="236" y="246" width="30" height="44" rx="15" fill="#fff" stroke="#251919" stroke-width="3"/><path d="M251 246v14" stroke="#251919" stroke-width="3"/>
+            <text x="34" y="305" font-size="22" fill="#251919" style="font-family:'Gochi Hand',cursive">kann man angreifen ✋</text>
+            <!-- Software -->
+            <g>
+              <rect x="420" y="78" width="180" height="118" rx="12" fill="#fff" stroke="#251919" stroke-width="3"/>
+              <rect x="420" y="78" width="180" height="24" rx="12" fill="#251919"/><rect x="420" y="90" width="180" height="12" fill="#251919"/>
+              <circle cx="436" cy="90" r="4" fill="#ff7a70"/><circle cx="449" cy="90" r="4" fill="#ffcc4d"/><circle cx="462" cy="90" r="4" fill="#5ad16b"/>
+              <path d="M436 120h120M436 134h140M436 148h100M436 162h130M436 176h80" stroke="#cbbcae" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g>
+              <rect x="560" y="140" width="168" height="106" rx="12" fill="#fff" stroke="#251919" stroke-width="3"/>
+              <rect x="560" y="140" width="168" height="24" rx="12" fill="#ffb347" stroke="#251919" stroke-width="3"/>
+              <rect x="584" y="210" width="20" height="24" fill="#c9b6ff" stroke="#251919" stroke-width="2"/><rect x="614" y="190" width="20" height="44" fill="#9cf6f6" stroke="#251919" stroke-width="2"/><rect x="644" y="176" width="20" height="58" fill="#ffb347" stroke="#251919" stroke-width="2"/><rect x="674" y="198" width="20" height="36" fill="#f5c7c7" stroke="#251919" stroke-width="2"/>
+            </g>
+            <g stroke="#251919" stroke-width="3">
+              <rect x="420" y="214" width="46" height="46" rx="12" fill="#c9b6ff"/><path d="M437 226v22l16-11z" fill="#251919" stroke-linejoin="round"/>
+              <rect x="476" y="214" width="46" height="46" rx="12" fill="#ffb347"/><circle cx="499" cy="237" r="13" fill="none"/><path d="M486 237h26M499 224c-7 8-7 18 0 26M499 224c7 8 7 18 0 26" fill="none" stroke-width="2.5"/>
+              <rect x="532" y="214" width="46" height="46" rx="12" fill="#f5c7c7"/><path d="M549 250v-22l16-4v20" fill="none" stroke-width="3"/><circle cx="545" cy="250" r="5" fill="#251919"/><circle cx="561" cy="246" r="5" fill="#251919"/>
+            </g>
+            <text x="676" y="112" font-size="30" font-weight="900" fill="#251919" text-anchor="middle">&lt;/&gt;</text>
+            <text x="414" y="305" font-size="22" fill="#251919" style="font-family:'Gochi Hand',cursive">kann man nicht angreifen</text>
+            <circle cx="380" cy="165" r="30" fill="#251919"/><text x="380" y="173" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">vs</text>
+          </svg>
+        </figure>
+        <div class="raster r2" style="margin-top:1.2rem">
+          <div class="karte"><h4>Hardware</h4><p>Alle <strong>Teile</strong> eines Computers, die man angreifen kann: Maus, Tastatur, Monitor, Drucker, Prozessor, Arbeitsspeicher, Festplatte …</p></div>
+          <div class="karte"><h4>Software</h4><p>Alle <strong>Programme und Apps</strong>. Es gibt zwei Arten:</p>
+            <ul><li><strong>Betriebssystem:</strong> Windows, macOS, Linux, Android, iOS</li><li><strong>Anwendungssoftware:</strong> Word, Excel, Browser, Spiele …</li></ul></div>
+        </div>
+        <div class="merke">Eselsbrücke: Wenn der Computer runterfällt, geht die <strong>Hardware</strong> kaputt. Über die <strong>Software</strong> kannst du nur fluchen. 😉</div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Hardware oder Software? <span>Klicke oder ziehe die Karte</span></div>
+          <div class="ueben-inhalt"><div id="sortHS"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 7 EVA ========== -->
+    <section class="station" id="s7" data-st="7">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">7</span><div><h2>Das EVA(S)-Prinzip</h2><p>Jeder Computer arbeitet gleich: <strong>E</strong>ingabe → <strong>V</strong>erarbeitung → <strong>A</strong>usgabe. Dazu kommt die <strong>S</strong>peicherung.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <figure class="bild">
+          <svg viewBox="0 0 760 360" role="img" aria-label="EVA-Prinzip: Eingabegeräte, Prozessor, Ausgabegeräte und darunter Speicherung">
+            <defs><marker id="pf" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#251919"/></marker></defs>
+            <!-- E -->
+            <rect x="14" y="40" width="200" height="190" rx="24" fill="#ffe2b5" stroke="#251919" stroke-width="3"/>
+            <circle cx="50" cy="74" r="22" fill="#ffb347" stroke="#251919" stroke-width="3"/><text x="50" y="83" text-anchor="middle" font-size="24" font-weight="900">E</text>
+            <text x="84" y="82" font-size="20" font-weight="800">Eingabe</text>
+            <rect x="34" y="120" width="112" height="40" rx="7" fill="#fff" stroke="#251919" stroke-width="3"/>
+            <g fill="#251919"><rect x="44" y="128" width="9" height="8" rx="1.5"/><rect x="58" y="128" width="9" height="8" rx="1.5"/><rect x="72" y="128" width="9" height="8" rx="1.5"/><rect x="86" y="128" width="9" height="8" rx="1.5"/><rect x="100" y="128" width="9" height="8" rx="1.5"/><rect x="114" y="128" width="9" height="8" rx="1.5"/><rect x="128" y="128" width="9" height="8" rx="1.5"/><rect x="58" y="142" width="64" height="8" rx="1.5"/></g>
+            <rect x="160" y="116" width="28" height="44" rx="14" fill="#fff" stroke="#251919" stroke-width="3"/><path d="M174 116v13" stroke="#251919" stroke-width="3"/>
+            <rect x="40" y="176" width="22" height="34" rx="11" fill="#fff" stroke="#251919" stroke-width="3"/><path d="M32 196c0 12 30 12 30 0M47 208v10" fill="none" stroke="#251919" stroke-width="3"/>
+            <text x="136" y="200" text-anchor="middle" font-size="13" font-weight="700">Tastatur, Maus,</text><text x="136" y="216" text-anchor="middle" font-size="13" font-weight="700">Mikrofon …</text>
+            <!-- V -->
+            <rect x="280" y="40" width="200" height="190" rx="24" fill="#ede5ff" stroke="#251919" stroke-width="3"/>
+            <circle cx="316" cy="74" r="22" fill="#c9b6ff" stroke="#251919" stroke-width="3"/><text x="316" y="83" text-anchor="middle" font-size="24" font-weight="900">V</text>
+            <text x="348" y="81" font-size="17" font-weight="800">Verarbeitung</text>
+            <g stroke="#251919" stroke-width="3" stroke-linecap="round"><path d="M350 112v-10M366 112v-10M382 112v-10M398 112v-10M410 112v-10M350 182v10M366 182v10M382 182v10M398 182v10M410 182v10M338 124h-10M338 140h-10M338 156h-10M338 170h-10M422 124h10M422 140h10M422 156h10M422 170h10"/></g>
+            <rect x="338" y="112" width="84" height="70" rx="10" fill="#251919"/><rect x="354" y="126" width="52" height="42" rx="5" fill="#c9b6ff"/><text x="380" y="153" text-anchor="middle" font-size="15" font-weight="900">CPU</text>
+            <text x="380" y="216" text-anchor="middle" font-size="13" font-weight="700">Prozessor, RAM …</text>
+            <!-- A -->
+            <rect x="546" y="40" width="200" height="190" rx="24" fill="#d8fbfb" stroke="#251919" stroke-width="3"/>
+            <circle cx="582" cy="74" r="22" fill="#9cf6f6" stroke="#251919" stroke-width="3"/><text x="582" y="83" text-anchor="middle" font-size="24" font-weight="900">A</text>
+            <text x="616" y="82" font-size="20" font-weight="800">Ausgabe</text>
+            <rect x="566" y="108" width="100" height="66" rx="7" fill="#fff" stroke="#251919" stroke-width="3"/><rect x="575" y="117" width="82" height="48" rx="3" fill="#9cf6f6"/><path d="M616 174v10M600 186h32" stroke="#251919" stroke-width="4" stroke-linecap="round"/>
+            <rect x="682" y="112" width="40" height="62" rx="8" fill="#fff" stroke="#251919" stroke-width="3"/><circle cx="702" cy="155" r="11" fill="none" stroke="#251919" stroke-width="3"/><circle cx="702" cy="127" r="5" fill="#251919"/>
+            <text x="646" y="216" text-anchor="middle" font-size="13" font-weight="700">Monitor, Lautsprecher …</text>
+            <!-- Pfeile -->
+            <path d="M220 135h52" stroke="#251919" stroke-width="5" marker-end="url(#pf)"/>
+            <path d="M486 135h52" stroke="#251919" stroke-width="5" marker-end="url(#pf)"/>
+            <path d="M370 240v34" stroke="#251919" stroke-width="5" marker-end="url(#pf)"/>
+            <path d="M392 276v-34" stroke="#251919" stroke-width="5" marker-end="url(#pf)"/>
+            <!-- S -->
+            <rect x="280" y="284" width="200" height="66" rx="20" fill="#fde4e4" stroke="#251919" stroke-width="3"/>
+            <circle cx="312" cy="317" r="19" fill="#f5c7c7" stroke="#251919" stroke-width="3"/><text x="312" y="325" text-anchor="middle" font-size="21" font-weight="900">S</text>
+            <text x="342" y="313" font-size="18" font-weight="800">Speicherung</text><text x="342" y="333" font-size="12.5" font-weight="700">SSD, Festplatte …</text>
+            <!-- Datenpunkte -->
+            <g fill="#d9363e">
+              <circle r="7"><animateMotion dur="3s" repeatCount="indefinite" path="M180 135H600"/></circle>
+              <circle r="7"><animateMotion dur="3s" begin="-1s" repeatCount="indefinite" path="M180 135H600"/></circle>
+              <circle r="7"><animateMotion dur="3s" begin="-2s" repeatCount="indefinite" path="M180 135H600"/></circle>
+            </g>
+            <text x="560" y="310" font-size="22" fill="#251919" style="font-family:'Gochi Hand',cursive">Die Daten reisen</text><text x="560" y="334" font-size="22" fill="#251919" style="font-family:'Gochi Hand',cursive">von links nach rechts!</text>
+            <text x="20" y="310" font-size="20" fill="#251919" style="font-family:'Gochi Hand',cursive">Touchscreen = E und A</text><text x="20" y="334" font-size="20" fill="#251919" style="font-family:'Gochi Hand',cursive">zugleich!</text>
+          </svg>
+        </figure>
+        <h3>EVA im Alltag – klicke auf die Karten</h3>
+        <div class="raster r4" id="evaKarten"></div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Welches Gerät gehört wohin? <span>E · V · A · S</span></div>
+          <div class="ueben-inhalt"><div id="sortEVA"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 8 Betriebssystem ========== -->
+    <section class="station" id="s8" data-st="8">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">8</span><div><h2>Das Betriebssystem</h2><p>Der Vermittler zwischen dir, deinen Programmen und der Hardware.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="raster r2">
+          <figure class="bild">
+            <svg viewBox="0 0 520 360" role="img" aria-label="Schichten: Benutzer, Programme, Betriebssystem, Hardware">
+              <defs><marker id="pf2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#251919"/></marker></defs>
+              <rect x="20" y="14" width="360" height="64" rx="18" fill="#fde4e4" stroke="#251919" stroke-width="3"/>
+              <circle cx="58" cy="38" r="10" fill="#251919"/><path d="M40 68c2-14 34-14 36 0" fill="#251919"/>
+              <text x="92" y="44" font-size="20" font-weight="800">Du (Benutzer:in)</text><text x="92" y="64" font-size="13">tippst, klickst, schaust</text>
+              <rect x="20" y="98" width="360" height="64" rx="18" fill="#d8fbfb" stroke="#251919" stroke-width="3"/>
+              <rect x="38" y="114" width="32" height="32" rx="8" fill="#9cf6f6" stroke="#251919" stroke-width="2.5"/><path d="M46 124h16M46 131h16M46 138h10" stroke="#251919" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="92" y="128" font-size="20" font-weight="800">Programme</text><text x="92" y="148" font-size="13">Word, Excel, Browser, Spiele</text>
+              <rect x="20" y="182" width="360" height="76" rx="18" fill="#ffb347" stroke="#251919" stroke-width="4"/>
+              <circle cx="54" cy="220" r="16" fill="#fff" stroke="#251919" stroke-width="3"/><circle cx="54" cy="220" r="6" fill="#251919"/>
+              <g stroke="#251919" stroke-width="4" stroke-linecap="round"><path d="M54 198v-6M54 248v-6M32 220h-6M82 220h-6M38 204l-4-4M74 240l-4-4M70 204l4-4M38 236l-4 4"/></g>
+              <text x="92" y="214" font-size="21" font-weight="900">Betriebssystem</text><text x="92" y="236" font-size="13">Windows, macOS, Linux,</text><text x="92" y="251" font-size="13">Android, iOS</text>
+              <rect x="20" y="278" width="360" height="64" rx="18" fill="#251919" stroke="#251919" stroke-width="3"/>
+              <rect x="38" y="294" width="32" height="32" rx="5" fill="#c9b6ff"/><text x="92" y="308" font-size="20" font-weight="800" fill="#fff">Hardware</text><text x="92" y="328" font-size="13" fill="#fff">Prozessor, RAM, SSD, Drucker</text>
+              <g stroke="#251919" stroke-width="4" marker-start="url(#pf2)" marker-end="url(#pf2)"><path d="M420 30v300" /></g>
+              <text x="452" y="160" font-size="22" style="font-family:'Gochi Hand',cursive" transform="rotate(90 452 160)" text-anchor="middle">alles läuft über das Betriebssystem</text>
+            </svg>
+          </figure>
+          <div class="raster" style="align-content:start">
+            <div class="karte"><h4>📁 Dateiverwaltung</h4><p>Ordner anlegen, Dateien kopieren, verschieben, umbenennen und löschen.</p></div>
+            <div class="karte"><h4>🖨️ Geräteverwaltung</h4><p>Der USB-Stick wird erkannt, der Drucker druckt, die Lautstärke lässt sich einstellen.</p></div>
+            <div class="karte"><h4>👤 Benutzerverwaltung</h4><p>Mit Benutzername und Passwort anmelden. Jede Person hat ihr eigenes Konto.</p></div>
+          </div>
+        </div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Welche Aufgabe des Betriebssystems ist das? <span>Sortiere!</span></div>
+          <div class="ueben-inhalt"><div id="sortBS"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 9 Speicher und Bauteile ========== -->
+    <section class="station" id="s9" data-st="9">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">9</span><div><h2>Speichergrößen, Bauteile und Anschlüsse</h2><p>Vom kleinsten Bit bis zum Terabyte – und ein Blick in den PC.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <figure class="bild">
+          <svg viewBox="0 0 760 300" role="img" aria-label="Treppe der Speichergrößen von Bit bis Terabyte">
+            <g stroke="#251919" stroke-width="3">
+              <rect x="20" y="230" width="104" height="44" rx="10" fill="#d8fbfb"/>
+              <rect x="142" y="200" width="104" height="74" rx="10" fill="#c9f3f1"/>
+              <rect x="264" y="170" width="104" height="104" rx="10" fill="#e6efd9"/>
+              <rect x="386" y="134" width="104" height="140" rx="10" fill="#ffe2b5"/>
+              <rect x="508" y="98" width="104" height="176" rx="10" fill="#ffcf85"/>
+              <rect x="630" y="60" width="110" height="214" rx="10" fill="#ffb347"/>
+            </g>
+            <g font-weight="900" font-size="22" text-anchor="middle">
+              <text x="72" y="259">Bit</text><text x="194" y="230">Byte</text><text x="316" y="200">KB</text><text x="438" y="164">MB</text><text x="560" y="128">GB</text><text x="685" y="90">TB</text>
+            </g>
+            <g font-size="12" text-anchor="middle" font-weight="600">
+              <text x="194" y="250">8 Bit</text><text x="316" y="222">1000 Byte</text><text x="438" y="186">1000 KB</text><text x="560" y="150">1000 MB</text><text x="685" y="112">1000 GB</text>
+              <text x="438" y="250">ein Foto</text><text x="560" y="230">USB-Stick,</text><text x="560" y="246">RAM</text><text x="685" y="246">große</text><text x="685" y="262">Festplatte</text><text x="72" y="222">0 oder 1</text>
+            </g>
+            <g fill="none" stroke="#d9363e" stroke-width="3" stroke-linecap="round">
+              <path d="M84 222 Q 120 170 170 192"/><path d="M206 192 Q 250 140 292 162"/><path d="M328 162 Q 372 100 414 126"/><path d="M450 126 Q 494 64 536 90"/><path d="M572 90 Q 616 30 660 52"/>
+            </g>
+            <g font-size="20" fill="#d9363e" style="font-family:'Gochi Hand',cursive" text-anchor="middle">
+              <text x="118" y="176">× 8</text><text x="246" y="146">× 1000</text><text x="368" y="110">× 1000</text><text x="490" y="74">× 1000</text><text x="612" y="38">× 1000</text>
+            </g>
+          </svg>
+          <figcaption>Ab dem Byte geht es immer mal 1000 weiter. 1 TB = 1000 GB = 1 000 000 MB</figcaption>
+        </figure>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Rechen-Trainer <span>5 richtige hintereinander = Stempel</span></div>
+          <div class="ueben-inhalt"><div id="rechner"></div></div>
+        </div>
+        <h3>Ein Blick in den PC – klicke auf die Bauteile</h3>
+        <div class="mb">
+          <figure class="bild" style="box-shadow:5px 5px 0 var(--vx-orange)">
+            <svg viewBox="0 0 560 380" id="mbSvg" role="img" aria-label="Motherboard mit Bauteilen zum Anklicken">
+              <rect x="10" y="10" width="420" height="360" rx="14" fill="#1f5c45" stroke="#251919" stroke-width="3"/>
+              <g stroke="#2f7a5d" stroke-width="2" fill="none"><path d="M60 60h80v60M300 40v70h60M120 330h180v-20M380 320v-60"/><path d="M80 210h100M240 200v-30"/></g>
+              <g class="hs" data-teil="io"><rect x="12" y="26" width="42" height="178" fill="transparent"/><rect x="16" y="30" width="34" height="170" rx="4" fill="#9aa3ad" stroke="#251919" stroke-width="2.5"/><g fill="#251919"><rect x="23" y="42" width="20" height="10" rx="2"/><rect x="23" y="58" width="20" height="10" rx="2"/><rect x="23" y="78" width="20" height="14" rx="2"/><rect x="23" y="100" width="20" height="12" rx="2"/><circle cx="33" cy="128" r="5"/><circle cx="33" cy="144" r="5"/><circle cx="33" cy="160" r="5"/></g></g>
+              <g class="hs" data-teil="cpu"><rect x="150" y="60" width="120" height="120" rx="8" fill="#c9cdd2" stroke="#251919" stroke-width="3"/><rect x="170" y="80" width="80" height="80" rx="6" fill="#e9ecef" stroke="#251919" stroke-width="2.5"/><text x="210" y="126" text-anchor="middle" font-weight="900" font-size="18">CPU</text></g>
+              <g class="hs" data-teil="ram"><rect x="294" y="34" width="86" height="196" fill="transparent"/><g stroke="#251919" stroke-width="2"><rect x="300" y="40" width="13" height="160" rx="2" fill="#2b2b2b"/><rect x="320" y="40" width="13" height="160" rx="2" fill="#2b2b2b"/><rect x="340" y="40" width="13" height="160" rx="2" fill="#3a3a3a"/><rect x="360" y="40" width="13" height="160" rx="2" fill="#3a3a3a"/></g><g fill="#ffb347"><rect x="302" y="190" width="9" height="8"/><rect x="322" y="190" width="9" height="8"/></g><text x="336" y="222" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">RAM</text></g>
+              <g class="hs" data-teil="gpu"><rect x="40" y="250" width="300" height="58" rx="8" fill="#333" stroke="#251919" stroke-width="3"/><circle cx="110" cy="279" r="22" fill="#555" stroke="#9aa3ad" stroke-width="3"/><circle cx="210" cy="279" r="22" fill="#555" stroke="#9aa3ad" stroke-width="3"/><path d="M110 261v36M92 279h36M210 261v36M192 279h36" stroke="#9aa3ad" stroke-width="2"/><text x="290" y="285" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">GPU</text></g>
+              <g class="hs" data-teil="ssd"><rect x="150" y="205" width="130" height="26" rx="4" fill="#3b4752" stroke="#251919" stroke-width="2.5"/><rect x="158" y="211" width="30" height="14" fill="#9aa3ad"/><text x="236" y="223" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">SSD</text></g>
+              <g class="hs" data-teil="psu"><rect x="448" y="200" width="100" height="160" rx="10" fill="#9aa3ad" stroke="#251919" stroke-width="3"/><circle cx="498" cy="262" r="34" fill="#6d7681" stroke="#251919" stroke-width="2.5"/><path d="M498 228v68M464 262h68M474 238l48 48M522 238l-48 48" stroke="#251919" stroke-width="2"/><text x="498" y="342" text-anchor="middle" font-weight="800" font-size="13">Netzteil</text></g>
+              <path d="M448 290h-18" stroke="#251919" stroke-width="6" stroke-linecap="round"/>
+              <text x="490" y="60" text-anchor="middle" font-size="20" style="font-family:'Gochi Hand',cursive">klick mich!</text>
+              <path d="M470 70 Q 440 90 400 110" fill="none" stroke="#251919" stroke-width="2.5" stroke-dasharray="4 5"/>
+            </svg>
+          </figure>
+          <div class="karte mb-info" id="mbInfo"><h4>Klicke auf ein Bauteil</h4><p>Dann siehst du hier, was es macht und wohin es beim EVA-Prinzip gehört.</p>
+            <button class="knopf knopf-neben klein" type="button" id="mbSuch" style="margin-top:.8rem">Suchspiel starten</button></div>
+        </div>
+        <h3>Anschlüsse – klicke auf die Karten</h3>
+        <div class="raster r3" id="anschluesse"></div>
+      </div>
+    </section>
+
+    <!-- ========== 10 Tastenkombinationen ========== -->
+    <section class="station" id="s10" data-st="10">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">10</span><div><h2>Tastenkombinationen</h2><p>Damit bist du schneller – und sie kommen bei der Theorie vor.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="tasten" id="tastenListe"></div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Tasten-Memory <span>Finde alle Paare!</span></div>
+          <div class="ueben-inhalt"><div id="memory"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 11 Abschluss-Quiz ========== -->
+    <section class="station" id="s11" data-st="11">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">11</span><div><h2>Das große Abschluss-Quiz</h2><p>15 zufällige Fragen aus allen Stationen. Ab 11 richtigen Antworten bekommst du den letzten Stempel.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="ueben" style="margin-top:0">
+          <div class="ueben-kopf">Abschluss-Quiz <span>Jedes Mal andere Fragen!</span></div>
+          <div class="ueben-inhalt"><div id="endQuiz"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="fusszeile">
+    <div class="container">
+      <a class="marke" href="../" aria-label="Vallex Education – Startseite">
+        <img src="../bilder/logo-icon.png" alt="" width="36" height="36">
+        <span class="marke-text"><strong>Vallex</strong><span>EDUCATION</span></span>
+      </a>
+      <p>© 2026 Vallex Education · <a href="../impressum.html">Impressum und Datenschutz</a></p>
+    </div>
+  </footer>
+
+<script>
+"use strict";
+const $ = (s, e = document) => e.querySelector(s);
+const $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const mischen = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- Lernpass ---------- */
+const STATIONEN = ["Ablauf", "Laufwerke", "Abtippen", "Zeichen", "Absatz", "Hardware/Software", "EVA", "Betriebssystem", "Speicher", "Tasten", "Quiz"];
+const KEY = "vx-fit-schularbeit-1";
+let fertig = new Set();
+try { fertig = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch (e) { fertig = new Set(); }
+const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify([...fertig])); } catch (e) {} };
+
+function toast(t) { const el = $("#toast"); el.innerHTML = t; el.classList.add("zeigen"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("zeigen"), 3200); }
+function konfetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const farben = ["#ffb347", "#9cf6f6", "#f5c7c7", "#c9b6ff", "#251919", "#1f9d55"];
+  for (let i = 0; i < 46; i++) {
+    const k = document.createElement("i"); k.className = "konfetti";
+    k.style.left = Math.random() * 100 + "vw"; k.style.background = farben[i % farben.length];
+    k.style.animationDelay = Math.random() * .5 + "s"; k.style.animationDuration = 1.8 + Math.random() * 1.4 + "s";
+    k.style.borderRadius = i % 3 ? "2px" : "50%";
+    document.body.appendChild(k); setTimeout(() => k.remove(), 3600);
+  }
+}
+function geschafft(n) {
+  const neu = !fertig.has(n);
+  fertig.add(n); sichern(); zeichnePass();
+  if (neu) { konfetti(); toast(`Station ${n} geschafft – Stempel bekommen! 🎉${fertig.size === 11 ? " Du hast ALLE Stempel!" : ""}`); }
+}
+function zeichnePass() {
+  const n = fertig.size, p = Math.round(n / 11 * 100);
+  $(".ring .fg").style.strokeDashoffset = 263.9 * (1 - n / 11);
+  $("#ringText").textContent = p + " %";
+  $("#passText").innerHTML = `<strong>${n} von 11</strong> Stationen geschafft. ` + (n === 0 ? "Starte mit Station 1!" : n === 11 ? "Großartig – du bist bereit! 🏆" : "Weiter so!");
+  $("#stempel").innerHTML = STATIONEN.map((s, i) => `<a href="#s${i + 1}" class="${fertig.has(i + 1) ? "ok" : ""}" title="${i + 1} – ${s}">${fertig.has(i + 1) ? "✓" : i + 1}</a>`).join("");
+  $("#saNavi").innerHTML = STATIONEN.map((s, i) => `<a href="#s${i + 1}" class="${fertig.has(i + 1) ? "ok" : ""}"><b>${fertig.has(i + 1) ? "✓" : i + 1}</b>${s}</a>`).join("");
+  $$(".station").forEach(s => s.classList.toggle("fertig", fertig.has(+s.dataset.st)));
+  markiereAktiv();
+}
+$("#passReset").addEventListener("click", () => { if (confirm("Lernpass wirklich zurücksetzen?")) { fertig.clear(); sichern(); zeichnePass(); } });
+$$("[data-fertig]").forEach(b => b.addEventListener("click", () => geschafft(+b.dataset.fertig)));
+let aktiv = 1;
+function markiereAktiv() { $$("#saNavi a").forEach((a, i) => a.classList.toggle("aktiv", i + 1 === aktiv)); }
+const beob = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { aktiv = +e.target.dataset.st; markiereAktiv(); const a = $$("#saNavi a")[aktiv - 1]; if (a) a.scrollIntoView({ block: "nearest", inline: "center" }); } }); }, { rootMargin: "-45% 0px -50% 0px" });
+$$(".station").forEach(s => beob.observe(s));
+
+/* ---------- Sortierspiel ---------- */
+function sortierspiel(root, { kat, karten, station }) {
+  let deck, i, fehl, karte, msg;
+  function start() {
+    deck = mischen(karten); i = 0; fehl = 0;
+    root.innerHTML = `<div class="sg-top"><span class="sg-z"></span><div class="sg-bar"><i></i></div><span class="sg-f"></span></div>
+      <div class="sg-stage"><div class="sg-card" draggable="true" tabindex="0"></div><div class="sg-msg" aria-live="polite">Klicke auf den passenden Korb (oder Taste 1–${kat.length}).</div></div>
+      <div class="sg-buckets" style="--n:${kat.length}">${kat.map((k, n) => `<button type="button" class="sg-bucket" data-k="${k.id}" style="--c:${k.farbe}"><span class="sg-key">${n + 1}</span><strong>${k.name}</strong><small>${k.info || ""}</small><ul></ul></button>`).join("")}</div>`;
+    karte = $(".sg-card", root); msg = $(".sg-msg", root);
+    $$(".sg-bucket", root).forEach(b => {
+      b.addEventListener("click", () => wahl(b.dataset.k));
+      b.addEventListener("dragover", e => { e.preventDefault(); b.classList.add("drueber"); });
+      b.addEventListener("dragleave", () => b.classList.remove("drueber"));
+      b.addEventListener("drop", e => { e.preventDefault(); b.classList.remove("drueber"); wahl(b.dataset.k); });
+    });
+    karte.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", "x"));
+    zeige();
+  }
+  function zeige() {
+    if (i >= deck.length) return ende();
+    karte.textContent = deck[i].t; karte.className = "sg-card";
+    $(".sg-z", root).textContent = `Karte ${i + 1} von ${deck.length}`;
+    $(".sg-f", root).textContent = fehl ? `${fehl} Fehlversuch${fehl > 1 ? "e" : ""}` : "";
+    $(".sg-bar i", root).style.width = i / deck.length * 100 + "%";
+  }
+  function wahl(k) {
+    if (i >= deck.length) return;
+    const c = deck[i], b = $(`.sg-bucket[data-k="${k}"]`, root);
+    if (c.k === k) {
+      $("ul", b).insertAdjacentHTML("beforeend", `<li>${esc(c.t)}</li>`);
+      b.classList.remove("blink"); void b.offsetWidth; b.classList.add("blink");
+      msg.innerHTML = `<b class="ok-t">Richtig!</b> ${c.ex || ""}`;
+      karte.classList.add("weg"); i++; setTimeout(zeige, 300);
+    } else {
+      fehl++; karte.classList.remove("wackel"); void karte.offsetWidth; karte.classList.add("wackel");
+      const r = kat.find(x => x.id === c.k);
+      msg.innerHTML = `<b class="no-t">Nicht ganz.</b> ${c.tipp || r.tipp || "Versuch es noch einmal."}`;
+      $(".sg-f", root).textContent = `${fehl} Fehlversuch${fehl > 1 ? "e" : ""}`;
+    }
+  }
+  function ende() {
+    $(".sg-bar i", root).style.width = "100%";
+    $(".sg-stage", root).innerHTML = `<div class="ende"><div class="gross">${fehl === 0 ? "🏆" : fehl < 4 ? "🎉" : "💪"}</div><h4>${fehl === 0 ? "Perfekt – ohne Fehler!" : `Geschafft mit ${fehl} Fehlversuch${fehl > 1 ? "en" : ""}!`}</h4><p>${fehl < 4 ? "Du kennst dich aus." : "Noch eine Runde, dann sitzt es."}</p><button type="button" class="knopf knopf-haupt klein">Nochmal spielen ↻</button></div>`;
+    $(".ende button", root).addEventListener("click", start);
+    if (station) geschafft(station);
+  }
+  root.addEventListener("keydown", e => { const n = +e.key; if (n >= 1 && n <= kat.length && !e.ctrlKey && !e.altKey && e.target.tagName !== "INPUT") wahl(kat[n - 1].id); });
+  start();
+}
+
+/* ---------- Quiz ---------- */
+function quiz(root, { fragen, anzahl, station, grenze }) {
+  let qs, i, punkte;
+  function start() {
+    qs = mischen(fragen).slice(0, anzahl || fragen.length).map(q => ({ ...q, opts: q.wf ? [{ t: "wahr", k: 0 }, { t: "falsch", k: 1 }] : mischen(q.o.map((t, k) => ({ t, k }))) }));
+    i = 0; punkte = 0; zeige();
+  }
+  function zeige() {
+    if (i >= qs.length) return ende();
+    const q = qs[i];
+    root.innerHTML = `<div class="qz-kopf"><span>Frage ${i + 1} von ${qs.length}</span><span>✓ ${punkte}</span></div><div class="sg-bar"><i style="width:${i / qs.length * 100}%"></i></div>
+      <div class="qz-frage">${q.wf ? "Wahr oder falsch? " : ""}${q.q}</div>
+      <div class="qz-opts">${q.opts.map(o => `<button type="button" data-k="${o.k}">${o.t}</button>`).join("")}</div>
+      <div class="qz-ex"></div><div class="qz-weiter"></div>`;
+    $$(".qz-opts button", root).forEach(b => b.addEventListener("click", () => antwort(b)));
+  }
+  function antwort(b) {
+    const q = qs[i], k = +b.dataset.k, richtig = q.a ?? 0, ok = k === richtig;
+    if (ok) punkte++;
+    $$(".qz-opts button", root).forEach(x => { x.disabled = true; if (+x.dataset.k === richtig) x.classList.add("r"); });
+    if (!ok) b.classList.add("f");
+    const ex = $(".qz-ex", root); ex.innerHTML = `<b class="${ok ? "ok-t" : "no-t"}">${ok ? "Richtig!" : "Leider falsch."}</b> ${q.ex || ""}`; ex.classList.add("zeigen");
+    $(".qz-kopf span:last-child", root).textContent = "✓ " + punkte;
+    const w = document.createElement("button"); w.type = "button"; w.className = "knopf knopf-haupt klein"; w.textContent = i + 1 < qs.length ? "Weiter →" : "Ergebnis anzeigen";
+    w.addEventListener("click", () => { i++; zeige(); }); $(".qz-weiter", root).appendChild(w); w.focus();
+  }
+  function ende() {
+    const p = punkte / qs.length, ok = punkte >= (grenze || Math.ceil(qs.length * .7));
+    root.innerHTML = `<div class="ende"><div class="gross">${p === 1 ? "🏆" : ok ? "🎉" : "💪"}</div><h4>${punkte} von ${qs.length} richtig</h4><p>${p === 1 ? "Alles richtig – stark!" : ok ? "Sehr gut – Stempel verdient!" : `Für den Stempel brauchst du ${grenze || Math.ceil(qs.length * .7)} richtige. Probier es gleich nochmal!`}</p><button type="button" class="knopf knopf-haupt klein">Neue Runde ↻</button></div>`;
+    $(".ende button", root).addEventListener("click", start);
+    if (ok && station) geschafft(station);
+  }
+  start();
+}
+
+/* ---------- Station 2: Explorer ---------- */
+(function () {
+  const root = $("#explorer");
+  const ICON = {
+    pc: '<svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="21" rx="3" fill="#cfe3fb" stroke="#2b5797" stroke-width="2"/><path d="M14 34h12M20 28v6" stroke="#2b5797" stroke-width="2.5"/></svg>',
+    drive: f => `<svg viewBox="0 0 40 40"><rect x="4" y="12" width="32" height="18" rx="4" fill="${f}" stroke="#44546a" stroke-width="2"/><circle cx="30" cy="21" r="2.4" fill="#3b8ee0"/><path d="M9 21h12" stroke="#44546a" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+    ordner: '<svg viewBox="0 0 40 40"><path d="M4 11a3 3 0 0 1 3-3h9l4 4h13a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#ffcf5a" stroke="#c48d12" stroke-width="1.8"/></svg>',
+    word: '<svg viewBox="0 0 40 40"><path d="M9 4h16l7 7v25H9z" fill="#fff" stroke="#2b5797" stroke-width="2"/><rect x="5" y="15" width="17" height="15" rx="2" fill="#2b5797"/><text x="13.5" y="27" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">W</text></svg>',
+    pdf: '<svg viewBox="0 0 40 40"><path d="M9 4h16l7 7v25H9z" fill="#fff" stroke="#c0392b" stroke-width="2"/><rect x="5" y="17" width="22" height="12" rx="2" fill="#c0392b"/><text x="16" y="26.5" text-anchor="middle" fill="#fff" font-size="8" font-weight="900">PDF</text></svg>',
+    stern: '<svg viewBox="0 0 40 40"><path d="M20 5l4.5 9.5 10.5 1.3-7.7 7.2 2 10.4L20 28.3l-9.3 5.1 2-10.4L5 15.8l10.5-1.3z" fill="#ffcf5a" stroke="#c48d12" stroke-width="1.8"/></svg>'
+  };
+  const SCHRITTE = [
+    ["Öffne links <strong>Dieser PC</strong>.", s => s.ort !== "start"],
+    ["Öffne das Laufwerk <strong>Lehrerangaben (L:)</strong>.", s => s.ort === "L" || s.ort === "LM"],
+    ["Öffne den Ordner <strong>M.VALLE</strong>.", s => s.ort === "LM"],
+    ["Markiere die Datei <strong>Uebung_Wasser.docx</strong>.", s => s.sel === "Uebung_Wasser.docx"],
+    ["Kopiere sie mit <kbd>Strg</kbd> + <kbd>C</kbd>.", s => !!s.ablage],
+    ["Wechsle in <strong>dein Laufwerk (Z:)</strong>.", s => s.ort === "Z"],
+    ["Füge die Datei mit <kbd>Strg</kbd> + <kbd>V</kbd> ein.", s => s.z.includes("Uebung_Wasser.docx") || s.umbenannt],
+    ["Markiere sie, drücke <kbd>F2</kbd> und nenne sie <strong>Nachname_Vorname_Wasser</strong>.", s => s.umbenannt]
+  ];
+  let s;
+  const NAMEN = { start: "Schnellzugriff", pc: "Dieser PC", L: "Dieser PC › Lehrerangaben (L:)", LM: "Dieser PC › Lehrerangaben (L:) › M.VALLE", Z: "Dieser PC › Dein Laufwerk (Z:)" };
+  function neu() { s = { ort: "start", sel: null, ablage: null, z: ["Notizen.docx"], umbenannt: false, edit: false, schritt: 0, fertig: false }; bauen(); }
+  function bauen() {
+    root.innerHTML = `<div class="ex-wrap"><div class="ex" tabindex="0" aria-label="Simulierter Datei-Explorer">
+      <div class="ex-titel"><i></i><i></i><i></i>&nbsp; Datei-Explorer</div>
+      <div class="ex-leiste"><button type="button" data-a="copy">📋 Kopieren (Strg + C)</button><button type="button" data-a="paste">📥 Einfügen (Strg + V)</button><button type="button" data-a="rename">✏️ Umbenennen (F2)</button><button type="button" data-a="hoch">⬆ Nach oben</button></div>
+      <div class="ex-pfad"></div>
+      <div class="ex-main"><div class="ex-side">
+        <button type="button" data-o="start">${ICON.stern}Schnellzugriff</button>
+        <button type="button" data-o="pc">${ICON.pc}Dieser PC</button>
+        <button type="button" data-o="L">${ICON.drive("#f5c7c7")}Lehrerangaben (L:)</button>
+        <button type="button" data-o="Z">${ICON.drive("#9cf6f6")}Dein Laufwerk (Z:)</button>
+      </div><div class="ex-feld"></div></div></div>
+      <div><ol class="ex-schritte"></ol><button type="button" class="knopf knopf-neben klein" id="exNeu">Von vorne beginnen ↻</button></div></div>`;
+    $$(".ex-side button", root).forEach(b => b.addEventListener("click", () => gehe(b.dataset.o)));
+    $$(".ex-leiste button", root).forEach(b => b.addEventListener("click", () => aktion(b.dataset.a)));
+    $(".ex", root).addEventListener("keydown", e => {
+      if (s.edit) return;
+      const k = e.key.toLowerCase();
+      if (e.ctrlKey && k === "c") { e.preventDefault(); aktion("copy"); }
+      else if (e.ctrlKey && k === "v") { e.preventDefault(); aktion("paste"); }
+      else if (e.key === "F2") { e.preventDefault(); aktion("rename"); }
+    });
+    $("#exNeu").addEventListener("click", neu);
+    zeichne();
+  }
+  function gehe(o) { s.ort = o; s.sel = null; s.edit = false; zeichne(); }
+  function inhalt() {
+    if (s.ort === "start") return [{ n: "Zuletzt verwendet ist leer. Öffne links Dieser PC.", typ: "info" }];
+    if (s.ort === "pc") return [{ n: "Lokaler Datenträger (C:)", typ: "drive", f: "#e4e8ef", frei: 40 }, { n: "Lehrerangaben (L:)", typ: "drive", f: "#f5c7c7", o: "L", frei: 70 }, { n: "Dein Laufwerk (Z:)", typ: "drive", f: "#9cf6f6", o: "Z", frei: 15 }];
+    if (s.ort === "L") return [{ n: "K.BERGER", typ: "ordner" }, { n: "M.VALLE", typ: "ordner", o: "LM" }, { n: "S.HOFER", typ: "ordner" }];
+    if (s.ort === "LM") return [{ n: "Uebung_Wasser.docx", typ: "word" }, { n: "Merkblatt.pdf", typ: "pdf" }];
+    if (s.ort === "Z") return s.z.map(n => ({ n, typ: "word" }));
+    return [];
+  }
+  function zeichne() {
+    $(".ex-pfad", root).textContent = "📁 " + NAMEN[s.ort];
+    $$(".ex-side button", root).forEach(b => b.classList.toggle("an", b.dataset.o === s.ort || (s.ort === "LM" && b.dataset.o === "L")));
+    const feld = $(".ex-feld", root);
+    feld.innerHTML = inhalt().map(it => {
+      if (it.typ === "info") return `<p style="color:#6b7a90;font-size:.85rem">${it.n}</p>`;
+      if (it.typ === "drive") return `<button type="button" class="ex-item ex-drive" data-n="${it.n}" data-o="${it.o || ""}">${ICON.drive(it.f)}<span>${it.n}<span class="bar"><i style="width:${100 - it.frei}%"></i></span></span></button>`;
+      const editing = s.edit && s.sel === it.n;
+      return `<button type="button" class="ex-item ${s.sel === it.n ? "sel" : ""}" data-n="${esc(it.n)}" data-o="${it.o || ""}" data-typ="${it.typ}">${ICON[it.typ]}${editing ? `<input value="${esc(it.n.replace(/\.docx$/, ""))}" aria-label="Neuer Dateiname">` : esc(it.n)}</button>`;
+    }).join("");
+    $$(".ex-item", feld).forEach(b => b.addEventListener("click", () => {
+      if (s.edit) return;
+      if (b.dataset.o) return gehe(b.dataset.o);
+      if (b.dataset.typ === "ordner") return toast("Dieser Ordner gehört einer anderen Lehrkraft. Du brauchst <b>M.VALLE</b>.");
+      if (b.classList.contains("ex-drive")) return toast("Auf C: suchst du heute nichts. Nimm L: oder Z:.");
+      s.sel = b.dataset.n; zeichne(); $(".ex", root).focus();
+    }));
+    const inp = $("input", feld);
+    if (inp) {
+      inp.focus(); inp.select();
+      inp.addEventListener("keydown", e => {
+        e.stopPropagation();
+        if (e.key === "Enter") {
+          const v = inp.value.trim().replace(/\.docx$/i, "");
+          if (!/^[^_\s]+_[^_\s]+_Wasser$/i.test(v)) { toast("Der Name muss so aufgebaut sein: <b>Nachname_Vorname_Wasser</b> – mit Unterstrichen, ohne Leerzeichen."); return; }
+          s.z = s.z.map(n => n === s.sel ? v + ".docx" : n); s.sel = v + ".docx"; s.edit = false;
+          s.umbenannt = true;
+          if (/^nachname_vorname_/i.test(v)) toast("Passt! Bei der Schularbeit schreibst du natürlich deinen echten Namen. 😉");
+          zeichne();
+        } else if (e.key === "Escape") { s.edit = false; zeichne(); }
+      });
+    }
+    // Schritte
+    while (s.schritt < SCHRITTE.length && SCHRITTE[s.schritt][1](s)) s.schritt++;
+    $(".ex-schritte", root).innerHTML = SCHRITTE.map((x, n) => `<li class="${n < s.schritt ? "erledigt" : n === s.schritt ? "jetzt" : ""}">${x[0]}</li>`).join("");
+    if (s.schritt >= SCHRITTE.length && !s.fertig) { s.fertig = true; toast("Super! Die Datei liegt richtig benannt in Z:. 🎉"); geschafft(2); }
+  }
+  function aktion(a) {
+    if (a === "hoch") { if (s.ort === "LM") gehe("L"); else if (s.ort === "L" || s.ort === "Z") gehe("pc"); return; }
+    if (a === "copy") {
+      if (!s.sel) return toast("Markiere zuerst eine Datei (einmal anklicken).");
+      s.ablage = s.sel; toast(`„${esc(s.sel)}“ ist kopiert. Jetzt in dein Laufwerk Z: wechseln!`); zeichne(); return;
+    }
+    if (a === "paste") {
+      if (!s.ablage) return toast("Du hast noch nichts kopiert.");
+      if (s.ort === "L" || s.ort === "LM") return toast("⛔ Halt! In <b>L:</b> wird nie gespeichert. Wechsle in <b>dein Laufwerk Z:</b>.");
+      if (s.ort !== "Z") return toast("Öffne zuerst dein Laufwerk <b>Z:</b>, dann einfügen.");
+      if (s.z.includes(s.ablage)) return toast("Die Datei ist schon in Z:.");
+      s.z.push(s.ablage); s.sel = s.ablage; toast("Eingefügt! Jetzt noch umbenennen mit <b>F2</b>."); zeichne(); return;
+    }
+    if (a === "rename") {
+      if (s.ort !== "Z") return toast(s.ort === "LM" ? "In L: darfst du nichts umbenennen. Zuerst nach Z: kopieren!" : "Markiere zuerst die Datei in Z:.");
+      if (!s.sel || s.sel === "Notizen.docx") return toast("Markiere zuerst die kopierte Datei.");
+      s.edit = true; zeichne();
+    }
+  }
+  neu();
+})();
+
+/* ---------- Station 3: Tipp-Trainer ---------- */
+(function () {
+  const root = $("#tipp");
+  const TEXTE = [
+    { name: "Wandertag", t: ["Unser Wandertag", "Im Mai wandert unsere Klasse auf den Kahlenberg. Der Weg ist 6 km lang und dauert etwa zwei Stunden. Oben haben wir eine tolle Aussicht über ganz Wien.", "Bitte nehmt Folgendes mit:", "eine Jause", "eine Trinkflasche", "feste Schuhe", "Wir treffen uns um 8 Uhr beim Schultor. Bei Regen bleiben wir in der Schule!"] },
+    { name: "Klassenzimmer", t: ["Unser Klassenzimmer", "Unser Klassenzimmer ist 60 m2 groß und hat drei große Fenster. Neben der Tafel hängt ein Beamer, und in der Ecke steht ein Regal mit vielen Büchern.", "Damit es gemütlich bleibt, gilt:", "Fenster in der Pause öffnen", "Müll richtig trennen", "Sessel am Ende hochstellen", "So fühlen sich alle wohl. Danke für eure Mithilfe!"] },
+    { name: "Fahrrad", t: ["Mit dem Rad zur Schule", "Wer mit dem Fahrrad in die Schule fährt, spart jeden Tag CO2 und bleibt fit. In Wien gibt es mehr als 1.500 km Radwege.", "Ein sicheres Fahrrad braucht:", "Licht vorne und hinten", "eine laute Klingel", "gute Bremsen", "Setz außerdem immer einen Helm auf. Gute Fahrt!"] }
+  ];
+  let akt = 0, start = null, uhr = null;
+  const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
+  function bauen() {
+    const T = TEXTE[akt].t, ziel = T.join("\n");
+    root.innerHTML = `<div class="tt-wahl">${TEXTE.map((x, n) => `<button type="button" class="${n === akt ? "an" : ""}" data-n="${n}">Text ${n + 1}: ${x.name}</button>`).join("")}</div>
+      <div class="tt-vorlage" aria-label="Vorlage">${[...ziel].map(c => c === "\n" ? `<span class="nl">↵</span>\n` : `<span>${esc(c)}</span>`).join("")}</div>
+      <textarea class="tt-eingabe" spellcheck="false" autocomplete="off" placeholder="Hier tippen … Die Zeit startet beim ersten Buchstaben. Enter nur am Absatzende (↵)!" aria-label="Deine Abschrift"></textarea>
+      <div class="tt-stats"><div>⏱ <strong class="t-zeit">0:00</strong></div><div>Anschläge/Min.: <strong class="t-anschl">0</strong></div><div>Fehler bisher: <strong class="t-fehl">0</strong></div><button type="button" class="knopf knopf-haupt klein t-fertig">Fertig – auswerten</button><button type="button" class="knopf knopf-neben klein t-neu">Neu starten ↻</button></div>
+      <div class="tt-ergebnis" aria-live="polite"></div>`;
+    $$(".tt-wahl button", root).forEach(b => b.addEventListener("click", () => { akt = +b.dataset.n; reset(); }));
+    const ta = $(".tt-eingabe", root), spans = $$(".tt-vorlage span", root);
+    ta.addEventListener("paste", e => { e.preventDefault(); toast("Einfügen gilt nicht – selbst tippen! 😉"); });
+    ta.addEventListener("input", () => {
+      if (!start && ta.value) { start = Date.now(); uhr = setInterval(stats, 500); }
+      const v = ta.value;
+      spans.forEach((sp, k) => { sp.className = (sp.classList.contains("nl") ? "nl " : "") + (k < v.length ? (v[k] === ziel[k] ? "c" : "w") : k === v.length ? "cur" : ""); });
+      stats();
+    });
+    $(".t-fertig", root).addEventListener("click", auswerten);
+    $(".t-neu", root).addEventListener("click", reset);
+    function stats() {
+      const v = ta.value, sek = start ? (Date.now() - start) / 1000 : 0;
+      $(".t-zeit", root).textContent = Math.floor(sek / 60) + ":" + String(Math.floor(sek % 60)).padStart(2, "0");
+      $(".t-anschl", root).textContent = sek > 3 ? Math.round(v.length / sek * 60) : 0;
+      const wi = v.trim() ? v.trim().split(/\s+/) : [], wz = ziel.split(/\s+/);
+      $(".t-fehl", root).textContent = wi.length ? lev(wi.slice(0, -1), wz.slice(0, Math.max(0, wi.length - 1))) : 0;
+    }
+    function auswerten() {
+      clearInterval(uhr);
+      const v = ta.value.replace(/\r/g, ""), wi = v.trim() ? v.trim().split(/\s+/) : [], wz = ziel.split(/\s+/);
+      if (wi.length < wz.length * .5) { $(".tt-ergebnis", root).innerHTML = `<div class="merke">Du bist noch nicht fertig. Tippe den ganzen Text ab und klicke dann auf „Fertig“.</div>`; return; }
+      const zeilen = v.split("\n"), leer = zeilen.filter(z => !z.trim()).length - (v.endsWith("\n") ? 1 : 0);
+      const absaetze = zeilen.filter(z => z.trim()).length, enterF = Math.abs(absaetze - T.length) + Math.max(0, leer);
+      const f = lev(wi, wz) + enterF, sek = start ? (Date.now() - start) / 1000 : 0;
+      const g = f <= 5, s = f <= 2;
+      $(".tt-ergebnis", root).innerHTML = `<div class="karte"><h4>${s ? "🏆 Ausgezeichnet!" : g ? "🎉 Gut gemacht!" : "💪 Noch einmal üben!"}</h4>
+        <p><strong>${f} Fehler</strong> (davon ${enterF} bei Absätzen/Enter) · Zeit: ${Math.floor(sek / 60)}:${String(Math.floor(sek % 60)).padStart(2, "0")} Minuten</p>
+        <p>Bei der Schularbeit wären das: ${g ? "● 2 P. ✓" : "● 0 P."} ${s ? "und ★ 2 P. ✓" : ""}</p>
+        ${enterF ? "<p>Tipp: Enter nur am Ende eines Absatzes, keine leeren Zeilen.</p>" : ""}</div>`;
+      if (g) geschafft(3);
+    }
+  }
+  function reset() { clearInterval(uhr); start = null; bauen(); }
+  bauen();
+})();
+
+/* ---------- Station 4: Format-Quiz ---------- */
+const P = (stil, txt) => `<span class="probe"><span style="${stil}">${txt}</span></span>`;
+quiz($("#formatQuiz"), {
+  station: 4, anzahl: 10, grenze: 8,
+  fragen: [
+    { q: "Welches Format hat das Wort?" + P("font-weight:700", "Schulgarten"), o: ["fett", "kursiv", "unterstrichen", "Kapitälchen"], ex: "Dicke Buchstaben = fett (F)." },
+    { q: "Welches Format hat das Wort?" + P("font-style:italic", "Bibliothek"), o: ["kursiv", "fett", "durchgestrichen", "Zeichenabstand"], ex: "Schräge Buchstaben = kursiv (K)." },
+    { q: "Wie wurde die 2 formatiert?" + P("", "40 m<sup>2</sup>"), o: ["hochgestellt", "tiefgestellt", "kleinerer Schriftgrad", "Zeichenabstand"], ex: "Die 2 sitzt oben und ist klein: hochgestellt (x²)." },
+    { q: "Wie wurde die 2 formatiert?" + P("", "CO<sub>2</sub>"), o: ["tiefgestellt", "hochgestellt", "Kapitälchen", "kursiv"], ex: "Die 2 sitzt unten: tiefgestellt (x₂)." },
+    { q: "Welches Format siehst du?" + P("background:#ffff00", "frisches Gemüse"), o: ["Texthervorhebung", "Schriftfarbe", "Rahmen", "Kapitälchen"], ex: "Wie mit einem Textmarker: Texthervorhebung." },
+    { q: "Welches Format siehst du?" + P("letter-spacing:.35em", "ADVENT"), o: ["Zeichenabstand erweitert", "Blocksatz", "Schriftgrad", "Erstzeileneinzug"], ex: "Die Buchstaben stehen weiter auseinander: Dialogfeld Schriftart → Erweitert → Abstand." },
+    { q: "Welches Format siehst du?" + P("font-variant:small-caps", "Kapitälchen"), o: ["Kapitälchen", "Großbuchstaben getippt", "fett", "hochgestellt"], ex: "Kleine Großbuchstaben heißen Kapitälchen (Strg + D → Effekte)." },
+    { q: "Welches Format siehst du?" + P("text-decoration:line-through", "4,00 €"), o: ["durchgestrichen", "unterstrichen", "Rahmen", "Schattierung"], ex: "Ein Strich durch die Mitte = durchgestrichen." },
+    { q: "Welches Format siehst du?" + P("color:#c00000", "Achtung"), o: ["Schriftfarbe", "Texthervorhebung", "Schattierung", "fett"], ex: "Die Buchstaben selbst sind rot: Schriftfarbe." },
+    { q: "Welches Format siehst du?" + P("text-decoration:underline", "Wichtig"), o: ["unterstrichen", "Rahmenlinie unten", "durchgestrichen", "kursiv"], ex: "Eine Linie nur unter den Wörtern = unterstrichen (U). Eine Rahmenlinie geht über den ganzen Absatz." },
+    { q: "Wie öffnest du das Dialogfeld Schriftart?", o: ["Strg + D", "Strg + S", "Strg + F", "F2"], ex: "Strg + D öffnet das Dialogfeld Schriftart." },
+    { q: "Was musst du tun, bevor du ein Zeichenformat einstellst?", o: ["Den Text markieren", "Die Datei schließen", "Enter drücken", "Das Lineal einblenden"], ex: "Zeichenformate gelten nur für markierte Zeichen." }
+  ]
+});
+
+/* ---------- Station 5: Mini-Seiten, Labor, Sortieren ---------- */
+(function () {
+  const L = [100, 92, 97, 60], r = (w, extra = "") => `<i style="width:${w}%;${extra}"></i>`;
+  const blatt = (inner, t) => `<figure><div class="blatt">${inner}</div>${t}</figure>`;
+  $("#miniAusrichtung").innerHTML = [
+    ["flex-start", "linksbündig <kbd>Strg</kbd>+<kbd>L</kbd>", [80, 95, 70, 88]],
+    ["center", "zentriert <kbd>Strg</kbd>+<kbd>E</kbd>", [80, 95, 70, 88]],
+    ["flex-end", "rechtsbündig <kbd>Strg</kbd>+<kbd>R</kbd>", [80, 95, 70, 88]],
+    ["stretch", "Blocksatz <kbd>Strg</kbd>+<kbd>B</kbd>", [100, 100, 100, 55]]
+  ].map(([a, t, ws]) => blatt(ws.map((w, k) => `<i style="width:${w}%;align-self:${a === "stretch" ? (k === 3 ? "flex-start" : "stretch") : a}"></i>`).join(""), t)).join("");
+  $("#miniEinzug").innerHTML = [
+    ["Erstzeileneinzug", [["18%", 80], ["0", 100], ["0", 100], ["0", 60]]],
+    ["Hängender Einzug", [["0", 100], ["18%", 82], ["18%", 82], ["18%", 50]]],
+    ["Einzug links und rechts", [["14%", 72], ["14%", 72], ["14%", 72], ["14%", 45]]],
+    ["ohne Einzug", [["0", 100], ["0", 100], ["0", 100], ["0", 60]]]
+  ].map(([t, z]) => blatt(z.map(([m, w], k) => `<i class="${(t !== "ohne Einzug" && m !== "0") ? "hi" : ""}" style="margin-left:${m};width:${w}%"></i>`).join(""), t)).join("");
+
+  // Labor
+  const root = $("#labor");
+  const std = () => ({ font: "Arial", size: 11, b: false, i: false, u: false, color: "000000", hl: "", align: "left", lh: 1, after: 6, li: 0, re: 0, sonder: "", rahmen: "", schatt: "", liste: "" });
+  const st = { titel: { ...std(), size: 14, b: true }, absatz: std(), liste: std() };
+  st.liste.liste = "punkt";
+  let ziel = "titel";
+  const MISS = [
+    ["<strong>Überschrift:</strong> Verdana, 20 pt, fett, Schriftfarbe Blau, zentriert", () => { const t = st.titel; return t.font === "Verdana" && t.size === 20 && t.b && t.color === "0070C0" && t.align === "center"; }],
+    ["<strong>Absatz:</strong> Blocksatz, Zeilenabstand 1,5, Erstzeileneinzug", () => { const t = st.absatz; return t.align === "justify" && t.lh === 1.5 && t.sonder === "erste"; }],
+    ["<strong>Liste:</strong> Aufzählungszeichen Häkchen, Schriftfarbe Grün", () => st.liste.liste === "haken" && st.liste.color === "008000"],
+    ["<strong>Absatz:</strong> Rahmenlinien außen, Schattierung hellgelb, Einzug links und rechts 1 cm", () => { const t = st.absatz; return t.rahmen === "aussen" && t.schatt === "FFF2CC" && t.li === 1 && t.re === 1; }]
+  ];
+  let geschafftLab = false;
+  const OPT = {
+    font: ["Arial", "Verdana", "Georgia", "Times New Roman", "Courier New"], size: [10, 11, 12, 14, 16, 18, 20, 24],
+    color: [["000000", "Schwarz"], ["C00000", "Rot"], ["008000", "Grün"], ["0070C0", "Blau"], ["7030A0", "Lila"]],
+    hl: [["", "keine"], ["ffff00", "Gelb"], ["00ffff", "Türkis"], ["00ff00", "Hellgrün"]],
+    align: [["left", "links"], ["center", "zentriert"], ["right", "rechts"], ["justify", "Blocksatz"]],
+    lh: [[1, "1,0"], [1.15, "1,15"], [1.5, "1,5"], [2, "2,0"]], after: [[0, "0 pt"], [6, "6 pt"], [12, "12 pt"]],
+    li: [[0, "0 cm"], [1, "1 cm"], [2, "2 cm"]], re: [[0, "0 cm"], [1, "1 cm"], [2, "2 cm"]],
+    sonder: [["", "ohne"], ["erste", "Erste Zeile"], ["haengend", "Hängend"]],
+    rahmen: [["", "ohne"], ["unten", "unten"], ["aussen", "außen"]],
+    schatt: [["", "ohne"], ["FFF2CC", "hellgelb"], ["D9D9D9", "hellgrau"], ["DDEBF7", "hellblau"]],
+    liste: [["", "ohne"], ["punkt", "•"], ["haken", "✓"], ["zahl", "1. 2. 3."]]
+  };
+  const seg = (feld, arr) => `<span class="seg">${arr.map(([v, t]) => `<button type="button" data-f="${feld}" data-v="${v}">${t}</button>`).join("")}</span>`;
+  root.innerHTML = `<div class="missionen">${MISS.map((m, n) => `<div class="mission ${n ? "zu" : ""}">Mission ${n + 1}: ${m[0]}</div>`).join("")}</div>
+    <div class="lab"><div class="lab-papier">
+      <div data-z="titel">Unser Schulfest</div>
+      <div data-z="absatz">Am Freitag feiern wir unser großes Schulfest. Alle Klassen bereiten etwas vor: Es gibt Spiele im Turnsaal, Musik im Hof und ein Buffet mit Kuchen. Der Reinerlös geht an unsere Partnerschule.</div>
+      <ul data-z="liste"><li>Kinderschminken</li><li>Tombola</li><li>Kuchenbuffet</li></ul>
+    </div>
+    <div class="lab-steuer">
+      <div class="lab-ziel"><strong style="align-self:center;font-size:.9rem">Was bearbeitest du?</strong><button type="button" data-ziel="titel">Überschrift</button><button type="button" data-ziel="absatz">Absatz</button><button type="button" data-ziel="liste">Liste</button></div>
+      <div class="lab-gruppe z"><h4><span class="tag z">Zeichen</span> Zeichenformate</h4>
+        <div class="lab-zeile"><span>Schriftart</span><select data-f="font">${OPT.font.map(f => `<option>${f}</option>`).join("")}</select> <select data-f="size" aria-label="Schriftgrad">${OPT.size.map(f => `<option value="${f}">${f} pt</option>`).join("")}</select></div>
+        <div class="lab-zeile"><span>Schriftschnitt</span><span class="seg"><button type="button" data-t="b"><b>F</b></button><button type="button" data-t="i"><i>K</i></button><button type="button" data-t="u"><u>U</u></button></span></div>
+        <div class="lab-zeile"><span>Schriftfarbe</span>${OPT.color.map(([c, t]) => `<button type="button" class="farbe" data-f="color" data-v="${c}" title="${t}" aria-label="${t}" style="background:#${c}"></button>`).join("")}</div>
+        <div class="lab-zeile"><span>Hervorhebung</span>${seg("hl", OPT.hl)}</div>
+      </div>
+      <div class="lab-gruppe a"><h4><span class="tag a">Absatz</span> Absatzformate</h4>
+        <div class="lab-zeile"><span>Ausrichtung</span>${seg("align", OPT.align)}</div>
+        <div class="lab-zeile"><span>Zeilenabstand</span>${seg("lh", OPT.lh)}</div>
+        <div class="lab-zeile"><span>Abstand nach</span>${seg("after", OPT.after)}</div>
+        <div class="lab-zeile"><span>Einzug links</span>${seg("li", OPT.li)}</div>
+        <div class="lab-zeile"><span>Einzug rechts</span>${seg("re", OPT.re)}</div>
+        <div class="lab-zeile"><span>Sondereinzug</span>${seg("sonder", OPT.sonder)}</div>
+        <div class="lab-zeile"><span>Rahmen</span>${seg("rahmen", OPT.rahmen)}</div>
+        <div class="lab-zeile"><span>Schattierung</span>${seg("schatt", OPT.schatt)}</div>
+        <div class="lab-zeile"><span>Liste</span>${seg("liste", OPT.liste)}</div>
+      </div>
+      <button type="button" class="knopf knopf-neben klein" id="labReset">Alles zurücksetzen ↻</button>
+    </div></div>`;
+  const zahl = f => ["size", "lh", "after", "li", "re"].includes(f);
+  function anwenden() {
+    const CM = 22;
+    ["titel", "absatz", "liste"].forEach(z => {
+      const t = st[z], el = $(`[data-z="${z}"]`, root);
+      Object.assign(el.style, {
+        fontFamily: t.font, fontSize: t.size * 1.33 + "px", fontWeight: t.b ? 700 : 400, fontStyle: t.i ? "italic" : "normal",
+        textDecoration: t.u ? "underline" : "none", color: "#" + t.color, textAlign: t.align, lineHeight: 1.2 * t.lh,
+        marginBottom: t.after * 1.33 + "px", marginLeft: t.li * CM + "px", marginRight: t.re * CM + "px",
+        textIndent: t.sonder === "erste" ? CM + "px" : t.sonder === "haengend" ? -CM + "px" : "0",
+        paddingLeft: t.sonder === "haengend" ? CM + "px" : (t.rahmen === "aussen" || t.schatt ? "6px" : "0"),
+        paddingRight: t.rahmen === "aussen" || t.schatt ? "6px" : "0",
+        border: t.rahmen === "aussen" ? "1.5px solid #000" : "none", borderBottom: t.rahmen ? "1.5px solid #000" : "none",
+        background: t.schatt ? "#" + t.schatt : "transparent"
+      });
+      const inner = z === "liste" ? $$("li", el) : [el];
+      if (z !== "liste") el.innerHTML = t.hl ? `<span style="background:#${t.hl}">${el.textContent}</span>` : el.textContent;
+      if (z === "liste") {
+        el.style.listStyle = "none";
+        $$("li", el).forEach((li, n) => {
+          const txt = li.textContent.replace(/^(\d+\.|•|✓)\s*/, "");
+          const m = t.liste === "punkt" ? "•" : t.liste === "haken" ? "✓" : t.liste === "zahl" ? (n + 1) + "." : "";
+          li.innerHTML = (m ? `<span style="display:inline-block;width:${CM}px">${m}</span>` : "") + (t.hl ? `<span style="background:#${t.hl}">${txt}</span>` : txt);
+        });
+      }
+    });
+    // Steuerung anzeigen
+    const t = st[ziel];
+    $$(".lab-ziel button", root).forEach(b => b.classList.toggle("an", b.dataset.ziel === ziel));
+    $$("[data-z]", root).forEach(e => e.classList.toggle("ziel", e.dataset.z === ziel));
+    $('select[data-f="font"]', root).value = t.font; $('select[data-f="size"]', root).value = t.size;
+    $$("[data-t]", root).forEach(b => b.classList.toggle("an", t[b.dataset.t]));
+    $$("button[data-f]", root).forEach(b => b.classList.toggle("an", String(t[b.dataset.f]) === b.dataset.v));
+    // Missionen
+    let erste = MISS.findIndex(m => !m[1]());
+    $$(".mission", root).forEach((m, n) => { const ok = MISS[n][1](); m.classList.toggle("ok", ok); m.classList.toggle("zu", !ok && n !== erste); });
+    if (erste === -1 && !geschafftLab) { geschafftLab = true; geschafft(5); }
+  }
+  $$(".lab-ziel button", root).forEach(b => b.addEventListener("click", () => { ziel = b.dataset.ziel; anwenden(); }));
+  $$("[data-z]", root).forEach(e => e.addEventListener("click", () => { ziel = e.dataset.z; anwenden(); }));
+  $$("select[data-f]", root).forEach(s => s.addEventListener("change", () => { st[ziel][s.dataset.f] = zahl(s.dataset.f) ? +s.value : s.value; anwenden(); }));
+  $$("[data-t]", root).forEach(b => b.addEventListener("click", () => { st[ziel][b.dataset.t] = !st[ziel][b.dataset.t]; anwenden(); }));
+  $$("button[data-f]", root).forEach(b => b.addEventListener("click", () => { const f = b.dataset.f; st[ziel][f] = zahl(f) ? +b.dataset.v : b.dataset.v; anwenden(); }));
+  $("#labReset").addEventListener("click", () => { st.titel = { ...std(), size: 14, b: true }; st.absatz = std(); st.liste = { ...std(), liste: "punkt" }; anwenden(); });
+  anwenden();
+
+  sortierspiel($("#sortZA"), {
+    station: 5,
+    kat: [{ id: "z", name: "Zeichenformat", info: "gilt für markierte Zeichen", farbe: "#ffe2b5", tipp: "Das ändert nur die Zeichen selbst – also ein Zeichenformat." },
+          { id: "a", name: "Absatzformat", info: "gilt für den ganzen Absatz", farbe: "#d8fbfb", tipp: "Das betrifft den ganzen Absatz – also ein Absatzformat." }],
+    karten: [["fett", "z"], ["kursiv", "z"], ["Schriftfarbe", "z"], ["Schriftgrad", "z"], ["Schriftart", "z"], ["Texthervorhebung", "z"], ["hochgestellt", "z"], ["Zeichenabstand", "z"], ["Kapitälchen", "z"],
+             ["Blocksatz", "a"], ["zentriert", "a"], ["Zeilenabstand 1,5", "a"], ["Erstzeileneinzug", "a"], ["Abstand nach 6 pt", "a"], ["Aufzählungszeichen", "a"], ["Rahmenlinie unten", "a"], ["Schattierung", "a"], ["Hängender Einzug", "a"]].map(([t, k]) => ({ t, k }))
+  });
+})();
+
+/* ---------- Station 6, 7, 8: Sortierspiele ---------- */
+sortierspiel($("#sortHS"), {
+  station: 6,
+  kat: [{ id: "h", name: "Hardware", info: "kann man angreifen", farbe: "#ffe2b5", tipp: "Das kannst du angreifen – also Hardware." },
+        { id: "s", name: "Software", info: "Programme und Apps", farbe: "#d8fbfb", tipp: "Das ist ein Programm – also Software." }],
+  karten: [["Maus", "h"], ["Tastatur", "h"], ["Monitor", "h"], ["Drucker", "h"], ["Prozessor", "h"], ["Arbeitsspeicher (RAM)", "h"], ["USB-Stick", "h"], ["Grafikkarte", "h"], ["Webcam", "h"],
+           ["Word", "s"], ["Windows", "s"], ["Browser", "s"], ["Spiele-App", "s"], ["Android", "s"], ["Excel", "s"], ["Taschenrechner-App", "s"], ["Antivirenprogramm", "s"]].map(([t, k]) => ({ t, k }))
+});
+sortierspiel($("#sortEVA"), {
+  station: 7,
+  kat: [{ id: "e", name: "E – Eingabe", info: "etwas eingeben", farbe: "#ffe2b5", tipp: "Damit gibst du etwas in den Computer ein: Eingabe." },
+        { id: "v", name: "V – Verarbeitung", info: "rechnet im Inneren", farbe: "#ede5ff", tipp: "Das arbeitet im Inneren und verarbeitet die Daten." },
+        { id: "a", name: "A – Ausgabe", info: "zeigt oder gibt aus", farbe: "#d8fbfb", tipp: "Damit gibt der Computer etwas aus: Ausgabe." },
+        { id: "s", name: "S – Speicherung", info: "bewahrt Daten auf", farbe: "#fde4e4", tipp: "Darauf bleiben Daten dauerhaft gespeichert." }],
+  karten: [["Tastatur", "e"], ["Maus", "e"], ["Mikrofon", "e"], ["Webcam", "e"], ["Scanner", "e"], ["Prozessor (CPU)", "v"], ["Arbeitsspeicher (RAM)", "v"], ["Grafikkarte", "v"],
+           ["Monitor", "a"], ["Drucker", "a"], ["Lautsprecher", "a"], ["Beamer", "a"], ["Kopfhörer", "a"], ["Festplatte", "s"], ["SSD", "s"], ["USB-Stick", "s"], ["Speicherkarte", "s"]].map(([t, k]) => ({ t, k }))
+});
+sortierspiel($("#sortBS"), {
+  station: 8,
+  kat: [{ id: "d", name: "Dateiverwaltung", info: "Ordner und Dateien", farbe: "#ffe2b5", tipp: "Es geht um Dateien oder Ordner: Dateiverwaltung." },
+        { id: "g", name: "Geräteverwaltung", info: "Drucker, USB, Ton …", farbe: "#d8fbfb", tipp: "Es geht um ein Gerät: Geräteverwaltung." },
+        { id: "b", name: "Benutzerverwaltung", info: "Konten und Anmeldung", farbe: "#fde4e4", tipp: "Es geht um Personen, Konten oder Passwörter: Benutzerverwaltung." }],
+  karten: [["Neuen Ordner anlegen", "d"], ["Datei umbenennen", "d"], ["Datei in einen anderen Ordner verschieben", "d"], ["Datei in den Papierkorb löschen", "d"],
+           ["USB-Stick anstecken – er wird sofort erkannt", "g"], ["Ein Dokument am Drucker ausdrucken", "g"], ["Lautstärke der Lautsprecher einstellen", "g"], ["Eine neue Maus funktioniert sofort", "g"],
+           ["Mit Benutzername und Passwort anmelden", "b"], ["Passwort ändern", "b"], ["Jede Person hat ein eigenes Konto", "b"], ["Vom PC abmelden", "b"]].map(([t, k]) => ({ t, k }))
+});
+
+/* ---------- Flip-Karten ---------- */
+function flipKarten(root, karten) {
+  root.innerHTML = karten.map(k => `<button type="button" class="flip" aria-label="${esc(k.name)} – Karte umdrehen"><div class="flip-in"><div class="flip-v">${k.vorne}<strong>${k.name}</strong><small>Klicken zum Umdrehen</small></div><div class="flip-r">${k.hinten}</div></div></button>`).join("");
+  $$(".flip", root).forEach(f => f.addEventListener("click", () => f.classList.toggle("um")));
+}
+flipKarten($("#evaKarten"), [
+  { name: "Handy-Foto", vorne: '<span class="em">📱</span>', hinten: '<span><b class="e">E</b> Kamera nimmt das Bild auf</span><span><b class="v">V</b> Prozessor macht daraus ein Foto</span><span><b class="a">A</b> Foto am Display</span><span><b class="s">S</b> Foto in der Galerie</span>' },
+  { name: "Taschenrechner", vorne: '<span class="em">🧮</span>', hinten: '<span><b class="e">E</b> Zahlen eintippen</span><span><b class="v">V</b> Er rechnet</span><span><b class="a">A</b> Ergebnis am Display</span>' },
+  { name: "Spielkonsole", vorne: '<span class="em">🎮</span>', hinten: '<span><b class="e">E</b> Controller drücken</span><span><b class="v">V</b> Konsole berechnet das Spiel</span><span><b class="a">A</b> Bild am Fernseher, Ton</span><span><b class="s">S</b> Spielstand speichern</span>' },
+  { name: "Sprachnachricht", vorne: '<span class="em">🎙️</span>', hinten: '<span><b class="e">E</b> ins Mikrofon sprechen</span><span><b class="v">V</b> Handy wandelt die Stimme um</span><span><b class="s">S</b> wird gespeichert und verschickt</span><span><b class="a">A</b> Lautsprecher beim Freund</span>' }
+]);
+
+/* ---------- Station 9: Rechner, Motherboard, Anschlüsse ---------- */
+(function () {
+  const root = $("#rechner");
+  let serie = 0, aufg;
+  const Z = a => a[Math.floor(Math.random() * a.length)];
+  function neue() {
+    const typ = Z([0, 1, 2, 3, 4, 5]);
+    if (typ === 0) { const n = Z([2, 3, 4, 8, 16, 32]); aufg = { t: `${n} GB = ? MB`, l: n * 1000 }; }
+    else if (typ === 1) { const n = Z([2, 3, 5, 7, 9]); aufg = { t: `${n * 1000} KB = ? MB`, l: n }; }
+    else if (typ === 2) { const n = Z([1, 2, 3, 4, 8]); aufg = { t: `${n * 8} Bit = ? Byte`, l: n }; }
+    else if (typ === 3) { const n = Z([1, 2, 4]); aufg = { t: `${n} TB = ? GB`, l: n * 1000 }; }
+    else if (typ === 4) { const n = Z([2, 3, 4, 5]); aufg = { t: `${n} Byte = ? Bit`, l: n * 8 }; }
+    else { const n = Z([5, 6, 8, 12]); aufg = { t: `${n} MB = ? KB`, l: n * 1000 }; }
+    zeichne("");
+  }
+  function zeichne(msg) {
+    root.innerHTML = `<div class="rt"><span>${aufg.t.replace("?", "")}</span><input type="number" inputmode="numeric" aria-label="Deine Antwort"><button type="button" class="knopf knopf-haupt klein">Prüfen</button></div>
+      <div aria-live="polite">${msg}</div><div class="serie">${[0, 1, 2, 3, 4].map(n => `<i class="${n < serie ? "ok" : ""}">${n < serie ? "✓" : n + 1}</i>`).join("")}</div>`;
+    const inp = $("input", root), b = $("button", root);
+    const pruef = () => {
+      if (inp.value === "") return;
+      if (+inp.value === aufg.l) { serie++; if (serie >= 5) { geschafft(9); serie = 0; neue(); zeichne('<b class="ok-t">5 richtig hintereinander – Stempel! 🎉</b> Du kannst weiterüben.'); return; } neue(); zeichne('<b class="ok-t">Richtig!</b> Weiter so.'); }
+      else { const l = aufg.l; serie = 0; neue(); zeichne(`<b class="no-t">Leider falsch.</b> Richtig wäre ${l.toLocaleString("de-AT")}. Merke: 1 Byte = 8 Bit, sonst immer × 1000. Die Serie beginnt von vorne.`); }
+    };
+    b.addEventListener("click", pruef); inp.addEventListener("keydown", e => { if (e.key === "Enter") pruef(); });
+    if (msg) inp.focus();
+  }
+  neue();
+
+  const TEILE = {
+    cpu: ["Prozessor (CPU)", "Das „Gehirn“ des Computers. Er rechnet und verarbeitet alle Daten. Er sitzt im <strong>CPU-Sockel</strong> am Motherboard.", "V – Verarbeitung"],
+    ram: ["Arbeitsspeicher (RAM)", "Hier liegen die Daten, mit denen gerade gearbeitet wird. Steckt in den <strong>RAM-Slots</strong>. Ohne Strom ist alles weg!", "V – Verarbeitung"],
+    gpu: ["Grafikkarte (GPU)", "Berechnet das Bild für den Monitor. Wichtig für Spiele und Videos.", "V – Verarbeitung"],
+    ssd: ["SSD", "Speichert Daten dauerhaft – auch ohne Strom. Schneller als eine Festplatte (HDD).", "S – Speicherung"],
+    psu: ["Netzteil", "Versorgt alle Teile des Computers mit Strom.", "Stromversorgung"],
+    io: ["Anschlüsse (Rückseite)", "Hier steckst du USB-Geräte, Monitor (HDMI, DisplayPort), Netzwerkkabel (LAN) und Kopfhörer an.", "Verbindung zur Außenwelt"]
+  };
+  const info = $("#mbInfo");
+  let such = null;
+  $$("#mbSvg .hs").forEach(g => g.addEventListener("click", () => {
+    const k = g.dataset.teil, [n, t, ev] = TEILE[k];
+    $$("#mbSvg .hs").forEach(x => x.classList.toggle("an", x === g));
+    if (such) {
+      if (k === such.liste[such.i]) { such.i++; if (such.i >= such.liste.length) { info.innerHTML = `<h4>🏆 Alle gefunden!</h4><p>Du kennst dich im PC aus.</p><button class="knopf knopf-neben klein" type="button" id="mbSuch">Nochmal suchen</button>`; such = null; $("#mbSuch").addEventListener("click", suchStart); konfetti(); } else suchFrage('<b class="ok-t">Richtig!</b>'); }
+      else suchFrage('<b class="no-t">Das ist ' + n + '.</b> Versuch es noch einmal.');
+      return;
+    }
+    info.innerHTML = `<h4>${n}</h4><p>${t}</p><span class="ev">${ev}</span><br><button class="knopf knopf-neben klein" type="button" id="mbSuch" style="margin-top:.8rem">Suchspiel starten</button>`;
+    $("#mbSuch").addEventListener("click", suchStart);
+  }));
+  function suchStart() { such = { liste: mischen(Object.keys(TEILE)), i: 0 }; suchFrage(""); }
+  function suchFrage(m) { info.innerHTML = `<h4>🔍 Suchspiel (${such.i + 1}/${such.liste.length})</h4><p style="font-size:1.15rem">Klicke auf: <strong>${TEILE[such.liste[such.i]][0]}</strong></p><p>${m}</p>`; }
+  $("#mbSuch").addEventListener("click", suchStart);
+
+  const ik = {
+    usb: '<svg viewBox="0 0 84 56"><rect x="10" y="16" width="64" height="24" rx="3" fill="#251919"/><rect x="16" y="21" width="52" height="8" fill="#9aa3ad"/></svg>',
+    hdmi: '<svg viewBox="0 0 84 56"><path d="M8 16h68v14l-8 10H16L8 30z" fill="#251919"/><path d="M15 21h54v7l-5 6H20l-5-6z" fill="#9aa3ad"/></svg>',
+    dp: '<svg viewBox="0 0 84 56"><path d="M10 16h64v24H20l-10-10z" fill="#251919"/><path d="M16 21h52v14H23l-7-7z" fill="#9aa3ad"/></svg>',
+    vga: '<svg viewBox="0 0 84 56"><path d="M6 14h72l-7 28H13z" fill="#2b5797"/><g fill="#fff"><circle cx="20" cy="22" r="2.4"/><circle cx="30" cy="22" r="2.4"/><circle cx="40" cy="22" r="2.4"/><circle cx="50" cy="22" r="2.4"/><circle cx="60" cy="22" r="2.4"/><circle cx="25" cy="29" r="2.4"/><circle cx="35" cy="29" r="2.4"/><circle cx="45" cy="29" r="2.4"/><circle cx="55" cy="29" r="2.4"/><circle cx="30" cy="36" r="2.4"/><circle cx="40" cy="36" r="2.4"/><circle cx="50" cy="36" r="2.4"/></g></svg>',
+    lan: '<svg viewBox="0 0 84 56"><rect x="22" y="8" width="40" height="38" rx="3" fill="#251919"/><rect x="28" y="14" width="28" height="22" fill="#9aa3ad"/><rect x="36" y="36" width="12" height="6" fill="#9aa3ad"/><g stroke="#ffb347" stroke-width="2"><path d="M31 14v8M35 14v8M39 14v8M43 14v8M47 14v8M51 14v8"/></g></svg>',
+    klinke: '<svg viewBox="0 0 84 56"><circle cx="42" cy="28" r="18" fill="#7fd36b" stroke="#251919" stroke-width="3"/><circle cx="42" cy="28" r="6" fill="#251919"/></svg>'
+  };
+  flipKarten($("#anschluesse"), [
+    { name: "USB", vorne: ik.usb, hinten: "<strong>USB</strong><span>Daten übertragen und Geräte mit Strom versorgen: Maus, Tastatur, USB-Stick, Handy.</span>" },
+    { name: "HDMI", vorne: ik.hdmi, hinten: "<strong>HDMI</strong><span>Bild <em>und</em> Ton zum Monitor, Fernseher oder Beamer.</span>" },
+    { name: "DisplayPort", vorne: ik.dp, hinten: "<strong>DisplayPort</strong><span>Bild zum Monitor – eine Ecke ist abgeschrägt.</span>" },
+    { name: "VGA", vorne: ik.vga, hinten: "<strong>VGA</strong><span>Älterer Anschluss nur für das Bild. Oft blau mit 15 Stiften.</span>" },
+    { name: "LAN", vorne: ik.lan, hinten: "<strong>LAN</strong><span>Netzwerkkabel – Internet per Kabel.</span>" },
+    { name: "Klinke (3,5 mm)", vorne: ik.klinke, hinten: "<strong>Klinke</strong><span>Ton: Kopfhörer oder Lautsprecher. Oft grün.</span>" }
+  ]);
+})();
+
+/* ---------- Station 10: Tasten ---------- */
+(function () {
+  const T = [["Strg + S", "speichern"], ["Strg + C", "kopieren"], ["Strg + X", "ausschneiden"], ["Strg + V", "einfügen"], ["Strg + Z", "rückgängig"], ["Strg + A", "alles markieren"],
+             ["Strg + D", "Dialogfeld Schriftart"], ["Strg + E", "zentrieren"], ["Strg + B", "Blocksatz"], ["Strg + P", "drucken"], ["Windows + E", "Datei-Explorer"], ["F2", "umbenennen"], ["Windows + L", "PC sperren"]];
+  const kb = s => s.split(" + ").map(x => `<kbd>${x}</kbd>`).join(" + ");
+  $("#tastenListe").innerHTML = T.map(([k, w]) => `<div><span>${kb(k)}</span><strong>${w}</strong></div>`).join("");
+  const root = $("#memory");
+  let offen = [], paare = 0, zuege = 0, sperre = false;
+  function start() {
+    const wahl = mischen(T).slice(0, 6);
+    const karten = mischen(wahl.flatMap(([k, w], n) => [{ t: k, p: n }, { t: w, p: n }]));
+    offen = []; paare = 0; zuege = 0; sperre = false;
+    root.innerHTML = `<div class="qz-kopf"><span>Finde die 6 Paare: Taste + Wirkung</span><span class="m-z">Züge: 0</span></div><div class="memo">${karten.map(k => `<button type="button" data-p="${k.p}" aria-label="verdeckte Karte">${esc(k.t)}</button>`).join("")}</div><div class="m-ende"></div>`;
+    $$(".memo button", root).forEach(b => b.addEventListener("click", () => klick(b)));
+  }
+  function klick(b) {
+    if (sperre || b.classList.contains("offen") || b.classList.contains("paar")) return;
+    b.classList.add("offen"); b.setAttribute("aria-label", b.textContent); offen.push(b);
+    if (offen.length < 2) return;
+    zuege++; $(".m-z", root).textContent = "Züge: " + zuege;
+    const [x, y] = offen;
+    if (x.dataset.p === y.dataset.p) {
+      x.classList.add("paar"); y.classList.add("paar"); offen = []; paare++;
+      if (paare === 6) { $(".m-ende", root).innerHTML = `<div class="ende"><div class="gross">🧠</div><h4>Alle Paare in ${zuege} Zügen!</h4><button type="button" class="knopf knopf-haupt klein">Nochmal mit anderen Tasten ↻</button></div>`; $(".m-ende button", root).addEventListener("click", start); geschafft(10); }
+    } else { sperre = true; setTimeout(() => { x.classList.remove("offen"); y.classList.remove("offen"); x.setAttribute("aria-label", "verdeckte Karte"); y.setAttribute("aria-label", "verdeckte Karte"); offen = []; sperre = false; }, 900); }
+  }
+  start();
+})();
+
+/* ---------- Station 11: Abschluss-Quiz ---------- */
+quiz($("#endQuiz"), {
+  station: 11, anzahl: 15, grenze: 11,
+  fragen: [
+    { q: "In welchem Laufwerk speicherst du deine Schularbeit?", o: ["Z: – dein Laufwerk", "L: – Lehrerangaben", "C: – Lokaler Datenträger", "auf dem Desktop"], ex: "Deine Dateien gehören immer in dein eigenes Laufwerk Z:." },
+    { q: "Wofür ist das Laufwerk L: (Lehrerangaben)?", o: ["Dort holst du Angaben und Dateien.", "Dort speicherst du deine Arbeit.", "Dort liegen deine Fotos.", "Das ist dein USB-Stick."], ex: "Aus L: holst du nur. Gespeichert wird in Z:." },
+    { wf: true, q: "Mit F2 kannst du eine markierte Datei umbenennen.", a: 0, ex: "Richtig: Datei anklicken, F2, neuen Namen tippen, Enter." },
+    { q: "Welcher Dateiname passt zur Vorgabe „Nachname_Vorname_SA1“?", o: ["Huber_Lena_SA1", "Lena Huber SA1", "SA1_Huber", "huber-lena"], ex: "Genau die Reihenfolge der Vorgabe, mit Unterstrichen." },
+    { q: "Woran erkennst du am Ende, dass alles passt?", o: ["Die Datei ist in Z: und Word ist geschlossen.", "Word ist noch offen.", "Die Datei liegt in L:.", "Die Datei liegt im Papierkorb."], ex: "Gespeichert, geschlossen, in Z: nachgeschaut." },
+    { q: "Wann drückst du beim Abtippen Enter?", o: ["Nur am Ende eines Absatzes", "Am Ende jeder Zeile", "Nach jedem Satz", "Nie"], ex: "Word bricht die Zeilen von selbst um." },
+    { wf: true, q: "Zwischen zwei Wörtern stehen zwei Leerzeichen.", a: 1, ex: "Es steht immer genau ein Leerzeichen." },
+    { q: "Mit welcher Schaltfläche siehst du Absatzmarken und Leerzeichen?", o: ["¶", "A", "x²", "Pinsel"], ex: "Die Schaltfläche ¶ (Start) blendet die Formatierungszeichen ein." },
+    { q: "Welches ist ein Zeichenformat?", o: ["Schriftfarbe", "Zeilenabstand", "Erstzeileneinzug", "Blocksatz"], ex: "Die anderen drei sind Absatzformate." },
+    { q: "Wie stellst du die 2 bei „m2“ richtig dar?", o: ["hochgestellt", "tiefgestellt", "fett", "größerer Schriftgrad"], ex: "Quadratmeter: m² – die 2 ist hochgestellt." },
+    { q: "Wie stellst du die 2 bei „CO2“ richtig dar?", o: ["tiefgestellt", "hochgestellt", "kursiv", "Kapitälchen"], ex: "Kohlendioxid: CO₂ – die 2 ist tiefgestellt." },
+    { q: "Wo erweiterst du den Zeichenabstand?", o: ["Dialogfeld Schriftart → Erweitert", "Fenster Absatz → Einzug", "Ansicht → Lineal", "Einfügen → Tabelle"], ex: "Strg + D → Registerkarte Erweitert → Abstand: Erweitert." },
+    { wf: true, q: "Ein Zeichenformat gilt nur für die markierten Zeichen.", a: 0, ex: "Deshalb zuerst markieren, dann formatieren." },
+    { q: "Was macht der Pinsel „Format übertragen“?", o: ["Er überträgt eine Formatierung auf eine andere Stelle.", "Er malt ein Bild.", "Er löscht alle Formate.", "Er speichert die Datei."], ex: "Formatierten Text markieren, Pinsel klicken, Zieltext markieren." },
+    { q: "Welches ist ein Absatzformat?", o: ["Zeilenabstand", "fett", "Schriftgrad", "Texthervorhebung"], ex: "Der Zeilenabstand gilt für den ganzen Absatz." },
+    { q: "Nur die erste Zeile eines Absatzes rückt ein. Wie heißt das?", o: ["Erstzeileneinzug", "Hängender Einzug", "Einzug rechts", "Blocksatz"], ex: "Fenster Absatz → Sondereinzug: Erste Zeile." },
+    { q: "Alle Zeilen außer der ersten rücken ein. Wie heißt das?", o: ["Hängender Einzug", "Erstzeileneinzug", "Einzug links", "zentriert"], ex: "Fenster Absatz → Sondereinzug: Hängend." },
+    { q: "Der Text ist links und rechts genau bündig. Welche Ausrichtung ist das?", o: ["Blocksatz", "zentriert", "linksbündig", "rechtsbündig"], ex: "Blocksatz: Strg + B." },
+    { wf: true, q: "Für ein Absatzformat reicht es, wenn der Cursor im Absatz steht.", a: 0, ex: "Absatzformate gelten immer für den ganzen Absatz." },
+    { q: "Wo stellst du „Abstand nach 6 pt“ ein?", o: ["Fenster Absatz", "Dialogfeld Schriftart", "Ansicht", "Datei → Drucken"], ex: "Fenster Absatz → Abstand: Nach." },
+    { q: "Ein ganzer Absatz bekommt eine graue Hintergrundfarbe. Wie heißt das?", o: ["Schattierung", "Texthervorhebung", "Schriftfarbe", "Rahmen"], ex: "Schattierung färbt den Hintergrund des Absatzes (Farbeimer)." },
+    { q: "Wie bekommt eine Liste Häkchen statt Punkten?", o: ["Aufzählungszeichen → kleiner Pfeil → Häkchen", "Nummerierung → 1. 2. 3.", "Bei jeder Zeile ein Symbol einfügen", "Ein V tippen"], ex: "Beim Aufzählungszeichen über den kleinen Pfeil ein anderes Zeichen wählen." },
+    { q: "Mit welcher Tastenkombination zentrierst du einen Absatz?", o: ["Strg + E", "Strg + Z", "Strg + C", "Strg + R"], ex: "Strg + E = zentriert, Strg + R = rechtsbündig." },
+    { q: "Was ist Hardware?", o: ["Alle Teile, die man angreifen kann", "Alle Programme", "Nur das Internet", "Nur das Betriebssystem"], ex: "Hardware kannst du angreifen." },
+    { q: "Welches davon ist Software?", o: ["Browser", "Tastatur", "Grafikkarte", "Monitor"], ex: "Der Browser ist ein Programm." },
+    { wf: true, q: "Das Betriebssystem ist Software.", a: 0, ex: "Windows, macOS & Co. sind Programme – also Software." },
+    { q: "Welches ist KEIN Betriebssystem?", o: ["Excel", "Windows", "Android", "macOS"], ex: "Excel ist Anwendungssoftware." },
+    { q: "Wofür steht EVA?", o: ["Eingabe – Verarbeitung – Ausgabe", "Eingabe – Verbindung – Anzeige", "Erstellen – Verschieben – Ablegen", "Energie – Verbrauch – Akku"], ex: "Dazu kommt oft noch S für Speicherung." },
+    { q: "Welches Gerät ist ein Eingabegerät?", o: ["Mikrofon", "Monitor", "Drucker", "Lautsprecher"], ex: "Ins Mikrofon gibst du deine Stimme ein." },
+    { q: "Welches Gerät ist ein Ausgabegerät?", o: ["Beamer", "Scanner", "Maus", "Webcam"], ex: "Der Beamer gibt das Bild aus." },
+    { q: "Welches Bauteil verarbeitet die Daten?", o: ["Prozessor (CPU)", "Monitor", "USB-Stick", "Tastatur"], ex: "Die CPU ist das Gehirn des Computers." },
+    { q: "Wo bleiben Daten auch ohne Strom gespeichert?", o: ["SSD", "Arbeitsspeicher (RAM)", "Prozessor", "Monitor"], ex: "Der RAM vergisst alles, wenn der Strom weg ist. Die SSD nicht." },
+    { q: "Welches Gerät ist Eingabe- und Ausgabegerät zugleich?", o: ["Touchscreen", "Drucker", "Maus", "Lautsprecher"], ex: "Du tippst darauf (E) und siehst das Bild (A)." },
+    { q: "Du meldest dich mit Benutzername und Passwort an. Welche Aufgabe des Betriebssystems ist das?", o: ["Benutzerverwaltung", "Dateiverwaltung", "Geräteverwaltung", "Textverarbeitung"], ex: "Es geht um Personen und Konten." },
+    { q: "Du verschiebst eine Datei in einen anderen Ordner. Welche Aufgabe des Betriebssystems ist das?", o: ["Dateiverwaltung", "Benutzerverwaltung", "Geräteverwaltung", "Verarbeitung"], ex: "Es geht um Dateien und Ordner." },
+    { q: "Ein USB-Stick wird sofort erkannt. Welche Aufgabe des Betriebssystems ist das?", o: ["Geräteverwaltung", "Dateiverwaltung", "Benutzerverwaltung", "Ausgabe"], ex: "Es geht um ein Gerät." },
+    { q: "Wie viele Bit sind 1 Byte?", o: ["8", "10", "100", "1000"], ex: "1 Byte = 8 Bit." },
+    { q: "2 GB sind …", o: ["2000 MB", "200 MB", "20 MB", "2 TB"], ex: "1 GB = 1000 MB." },
+    { q: "Was ist am größten?", o: ["1 TB", "900 GB", "5000 MB", "999 KB"], ex: "1 TB = 1000 GB – größer als 900 GB." },
+    { q: "5000 KB sind …", o: ["5 MB", "50 MB", "500 MB", "5 GB"], ex: "1000 KB = 1 MB." },
+    { q: "Wo sitzt der Prozessor?", o: ["im CPU-Sockel am Motherboard", "im RAM-Slot", "im USB-Anschluss", "im Netzteil"], ex: "Der Arbeitsspeicher steckt in den RAM-Slots." },
+    { q: "Welcher Anschluss überträgt Bild und Ton zum Monitor?", o: ["HDMI", "LAN", "VGA", "Klinke"], ex: "VGA nur Bild, Klinke nur Ton, LAN ist Netzwerk." },
+    { q: "Was macht das Netzteil?", o: ["Es versorgt den PC mit Strom.", "Es verbindet den PC mit dem Internet.", "Es speichert Daten.", "Es berechnet das Bild."], ex: "Ohne Netzteil kein Strom." },
+    { q: "Mit welcher Tastenkombination speicherst du?", o: ["Strg + S", "Strg + P", "Strg + A", "Strg + F"], ex: "S wie speichern – drücke sie oft!" },
+    { q: "Was macht Strg + Z?", o: ["rückgängig", "zentrieren", "einfügen", "speichern"], ex: "Strg + Z macht den letzten Schritt rückgängig." },
+    { q: "Womit fügst du Kopiertes ein?", o: ["Strg + V", "Strg + C", "Strg + X", "Strg + E"], ex: "Strg + C kopiert, Strg + V fügt ein." }
+  ]
+});
+
+zeichnePass();
+</script>
+</body>
+</html>
