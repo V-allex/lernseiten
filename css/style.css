@@ -339,3 +339,13 @@ a.thema:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--vx
 .demo-info { margin-top: .6rem; font-size: .92rem; font-weight: 600; min-height: 1.5em; }
 .demo-info.warn { color: #b3261e; }
 @media (max-width: 560px) { .lehr .schritte li { grid-template-columns: 30px 1fr; } .lehr .schritte li::before { width: 30px; height: 30px; } }
+
+/* ---------- Hinweis-Banner Schularbeit ---------- */
+.sa-banner { display: flex; align-items: center; gap: 1rem; text-decoration: none; background: var(--vx-orange); border: 2px solid var(--vx-dunkel); border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: 5px 5px 0 var(--vx-dunkel); transition: transform .15s ease, box-shadow .15s ease; }
+.sa-banner:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--vx-dunkel); }
+.sa-banner-icon { flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--vx-dunkel); color: var(--vx-orange); display: grid; place-items: center; font-size: 1.6rem; }
+.sa-banner-text { display: flex; flex-direction: column; line-height: 1.35; }
+.sa-banner-text strong { font-size: 1.15rem; font-weight: 900; }
+.sa-banner-text span { font-size: .95rem; }
+.sa-banner-los { margin-left: auto; flex: none; font-weight: 800; background: #fff; border: 2px solid var(--vx-dunkel); border-radius: 999px; padding: .4rem .9rem; }
+@media (max-width: 560px) { .sa-banner { flex-wrap: wrap; } .sa-banner-los { margin-left: 0; } }
