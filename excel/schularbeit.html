@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mario Valle">
+  <title>Fit für die Excel-Schularbeit – Vallex Education</title>
+  <meta name="description" content="Lernen und üben für die 1. Excel-Schularbeit der 2. Klasse: Grundbegriffe, Formeln, Funktionen, Bezüge, Prozent und USt, Zellformate, Gestalten, Diagramme und Listen.">
+  <meta name="theme-color" content="#ffb347">
+  <link rel="icon" type="image/png" href="../bilder/favicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+
+    :root { --e:#ffb347; --v:#c9b6ff; --a:#9cf6f6; --s:#f5c7c7; --ok:#1f9d55; --no:#d9363e; --ok-bg:#e3f6ea; --no-bg:#fdecec; }
+    .sa-hero { padding: clamp(2.2rem, 6vw, 4.5rem) 0 2.5rem; position: relative; overflow: hidden; }
+    .sa-hero::before { content:""; position:absolute; width:520px; height:520px; border-radius:50%; background: radial-gradient(circle, var(--vx-tuerkis) 0%, rgba(156,246,246,0) 68%); right:-140px; top:-160px; opacity:.55; pointer-events:none; }
+    .sa-hero .container { display:grid; grid-template-columns: 1.2fr .8fr; gap: clamp(1.5rem, 4vw, 3rem); align-items:center; position:relative; }
+    .sa-label { display:inline-flex; align-items:center; gap:.5rem; font-weight:700; font-size:.9rem; background:#fff; border:2px solid var(--vx-dunkel); border-radius:999px; padding:.3rem .9rem; }
+    .sa-label i { width:.55rem; height:.55rem; border-radius:50%; background:var(--vx-orange); }
+    .sa-hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.7rem); line-height:1.05; letter-spacing:-.03em; font-weight:900; margin:1rem 0 .9rem; }
+    .sa-hero h1 .hand { color:#c46f00; font-size:1.08em; }
+    .sa-hero p.intro { font-size:1.12rem; color:var(--vx-text-leise); max-width:36rem; }
+    .sa-hero .knoepfe { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem; }
+    .pass { background:#fff; border:2px solid var(--vx-dunkel); border-radius:24px; box-shadow:6px 6px 0 var(--vx-orange); padding:1.3rem 1.3rem 1.1rem; }
+    .pass h2 { font-size:1.2rem; display:flex; justify-content:space-between; align-items:center; }
+    .pass h2 .hand { font-weight:400; font-size:1.3rem; color:#c46f00; }
+    .pass-top { display:flex; gap:1rem; align-items:center; margin:.6rem 0 .9rem; }
+    .ring { width:92px; height:92px; flex:none; }
+    .ring circle { fill:none; stroke-width:10; }
+    .ring .bg { stroke:var(--vx-linie); } .ring .fg { stroke:var(--vx-orange); stroke-linecap:round; transition: stroke-dashoffset .8s ease; transform: rotate(-90deg); transform-origin:50% 50%; }
+    .ring text { font-weight:900; font-size:22px; text-anchor:middle; dominant-baseline:central; fill:var(--vx-dunkel); }
+    .stempel { display:grid; grid-template-columns: repeat(6, 1fr); gap:.45rem; }
+    .stempel a { aspect-ratio:1; border-radius:50%; border:2px dashed #cbb9a8; display:grid; place-items:center; font-weight:800; font-size:.85rem; text-decoration:none; color:#a38f80; transition: transform .2s; }
+    .stempel a.ok { border:2px solid var(--vx-dunkel); background:var(--vx-orange); color:var(--vx-dunkel); transform: rotate(-8deg); }
+    .stempel a:hover { transform: scale(1.08); }
+    .pass-reset { background:none; border:0; color:var(--vx-text-leise); font:inherit; font-size:.8rem; text-decoration:underline; cursor:pointer; margin-top:.7rem; }
+
+    .sa-navi { position:sticky; top:72px; z-index:40; background:rgba(255,248,239,.94); backdrop-filter:blur(8px); border-block:1px solid var(--vx-linie); }
+    .sa-navi .container { display:flex; gap:.4rem; overflow-x:auto; padding:.55rem 0; scrollbar-width:thin; }
+    .sa-navi a { flex:none; text-decoration:none; font-weight:650; font-size:.88rem; padding:.38rem .8rem; border-radius:999px; border:2px solid transparent; white-space:nowrap; }
+    .sa-navi a b { display:inline-grid; place-items:center; width:1.45rem; height:1.45rem; border-radius:50%; background:var(--vx-orange-hell); margin-right:.35rem; font-size:.75rem; }
+    .sa-navi a.aktiv { border-color:var(--vx-dunkel); background:#fff; }
+    .sa-navi a.ok b { background:var(--ok); color:#fff; }
+
+    .station { padding: clamp(2.5rem, 6vw, 4rem) 0; border-bottom:1px solid var(--vx-linie); scroll-margin-top:120px; }
+    .station:nth-of-type(even) { background:#fff; }
+    .st-kopf { display:flex; gap:1rem; align-items:flex-start; margin-bottom:1.6rem; }
+    .st-nr { flex:none; width:58px; height:58px; border-radius:18px; border:2px solid var(--vx-dunkel); background:var(--vx-orange); display:grid; place-items:center; font-weight:900; font-size:1.4rem; box-shadow:3px 3px 0 var(--vx-dunkel); }
+    .st-kopf h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing:-.02em; line-height:1.15; }
+    .st-kopf p { color:var(--vx-text-leise); margin-top:.25rem; }
+    .st-ok { display:none; margin-left:auto; flex:none; font-family:var(--schrift-hand); font-size:1.3rem; color:var(--ok); border:2px solid var(--ok); border-radius:12px; padding:.1rem .7rem; transform:rotate(4deg); }
+    .station.fertig .st-ok { display:block; }
+    .station h3 { font-size:1.2rem; margin:1.6rem 0 .7rem; letter-spacing:-.01em; }
+    .raster { display:grid; gap:1rem; }
+    .r2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .r3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .r4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .karte { background:#fff; border:2px solid var(--vx-dunkel); border-radius:18px; padding:1rem 1.1rem; }
+    .station:nth-of-type(even) .karte { background:var(--vx-creme); }
+    .karte h4 { font-size:1.05rem; margin-bottom:.3rem; }
+    .karte p, .karte li { font-size:.97rem; }
+    .karte ul { padding-left:1.1rem; }
+    .merke { border:2px solid var(--vx-dunkel); border-radius:18px; background:var(--vx-orange-hell); padding:.9rem 1.1rem .9rem 3.4rem; position:relative; margin:1rem 0; }
+    .merke::before { content:"!"; position:absolute; left:.9rem; top:.85rem; width:1.7rem; height:1.7rem; border-radius:50%; background:var(--vx-dunkel); color:#fff; display:grid; place-items:center; font-weight:900; }
+    .merke.blau { background:#dcfafa; }
+    kbd { display:inline-block; border:1.5px solid var(--vx-dunkel); border-bottom-width:3.5px; border-radius:7px; padding:0 .4rem; background:#fff; font-family:inherit; font-size:.86em; font-weight:750; line-height:1.5; white-space:nowrap; }
+    .tag { display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; border-radius:6px; padding:.05rem .4rem; border:1.5px solid var(--vx-dunkel); vertical-align:middle; }
+    .tag.z { background:var(--e); } .tag.a { background:var(--a); }
+    .bild { background:#fff; border:2px solid var(--vx-dunkel); border-radius:22px; padding:clamp(.6rem,2vw,1.2rem); box-shadow:5px 5px 0 var(--vx-tuerkis); }
+    .bild svg { width:100%; height:auto; }
+    .bild figcaption { font-family:var(--schrift-hand); font-size:1.2rem; text-align:center; margin-top:.3rem; }
+    .ueben { margin-top:1.6rem; border:2px solid var(--vx-dunkel); border-radius:24px; background:#fff; overflow:hidden; box-shadow:6px 6px 0 var(--vx-orange); }
+    .station:nth-of-type(even) .ueben { background:var(--vx-creme); }
+    .ueben-kopf { background:var(--vx-dunkel); color:#fff; padding:.7rem 1.1rem; display:flex; align-items:center; gap:.6rem; font-weight:800; }
+    .ueben-kopf span { font-family:var(--schrift-hand); font-weight:400; color:var(--vx-orange); font-size:1.15rem; margin-left:auto; }
+    .ueben-inhalt { padding:1.1rem; }
+    .knopf.klein { padding:.5rem .95rem; border-radius:11px; font-size:.95rem; cursor:pointer; }
+    button.knopf { cursor:pointer; }
+
+    /* Zeitleiste Ablauf */
+    .ablauf { display:grid; grid-template-columns: repeat(3,1fr); gap:1rem; }
+    .teil { border:2px solid var(--vx-dunkel); border-radius:20px; padding:1.1rem; background:#fff; position:relative; }
+    .teil .nr { position:absolute; top:-14px; left:14px; background:var(--vx-dunkel); color:#fff; font-weight:800; border-radius:999px; padding:.1rem .7rem; font-size:.85rem; }
+    .teil svg { width:54px; height:54px; margin:.4rem 0 .5rem; }
+    .teil h4 { font-size:1.2rem; }
+    .teil .werte { display:flex; gap:.5rem; margin-top:.6rem; flex-wrap:wrap; }
+    .teil .werte span { font-weight:800; font-size:.85rem; background:var(--vx-orange-hell); border-radius:8px; padding:.15rem .5rem; }
+    .zeitbalken { display:flex; height:46px; border:2px solid var(--vx-dunkel); border-radius:14px; overflow:hidden; margin:1.4rem 0 .4rem; font-weight:800; font-size:.9rem; }
+    .zeitbalken div { display:grid; place-items:center; border-right:2px solid var(--vx-dunkel); }
+    .zeitbalken div:last-child { border-right:0; }
+    .noten { display:grid; grid-template-columns: repeat(4,1fr); gap:.6rem; align-items:end; height:190px; margin-top:.6rem; }
+    .noten div { border:2px solid var(--vx-dunkel); border-radius:12px 12px 4px 4px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding:.5rem .3rem; text-align:center; font-size:.85rem; font-weight:700; }
+    .noten div strong { font-size:1.05rem; }
+
+    /* Sortierspiel */
+    .sg-top { display:flex; align-items:center; gap:.8rem; font-weight:700; font-size:.9rem; }
+    .sg-bar { flex:1; height:10px; border-radius:99px; background:var(--vx-linie); overflow:hidden; }
+    .sg-bar i { display:block; height:100%; width:0; background:var(--vx-orange); transition: width .3s; }
+    .sg-stage { min-height:150px; display:grid; place-items:center; gap:.5rem; padding:1.2rem 0 .8rem; text-align:center; }
+    .sg-card { font-size:clamp(1.3rem,3vw,1.7rem); font-weight:850; background:#fff; border:2px solid var(--vx-dunkel); border-radius:18px; padding:1rem 1.8rem; box-shadow:4px 4px 0 var(--vx-dunkel); cursor:grab; user-select:none; animation: kommt .3s ease; max-width:100%; }
+    .sg-card.weg { animation: weg .3s ease forwards; }
+    .sg-card.wackel { animation: wackel .4s ease; border-color:var(--no); }
+    @keyframes kommt { from { transform: translateY(-14px) scale(.92); opacity:0 } }
+    @keyframes weg { to { transform: translateY(60px) scale(.6); opacity:0 } }
+    @keyframes wackel { 20%,60% { transform:translateX(-9px) } 40%,80% { transform:translateX(9px) } }
+    .sg-msg { min-height:1.6rem; font-size:.95rem; }
+    .ok-t { color:var(--ok); } .no-t { color:var(--no); }
+    .sg-buckets { display:grid; grid-template-columns: repeat(var(--n), minmax(0,1fr)); gap:.7rem; }
+    .sg-bucket { font:inherit; text-align:left; background:var(--c); border:2px solid var(--vx-dunkel); border-radius:18px; padding:.75rem .85rem; cursor:pointer; min-height:120px; display:flex; flex-direction:column; transition: transform .15s; position:relative; }
+    .sg-bucket:hover, .sg-bucket.drueber { transform: translateY(-3px); box-shadow:0 6px 0 var(--vx-dunkel); }
+    .sg-bucket.blink { animation: blink .45s; }
+    @keyframes blink { 50% { box-shadow:0 0 0 6px var(--ok); } }
+    .sg-bucket strong { font-size:1.05rem; }
+    .sg-bucket small { font-size:.8rem; color:#4a3a37; }
+    .sg-key { position:absolute; right:.6rem; top:.5rem; font-size:.7rem; font-weight:800; border:1.5px solid var(--vx-dunkel); border-radius:6px; padding:0 .3rem; background:#fff; }
+    .sg-bucket ul { list-style:none; padding:0; margin-top:.4rem; display:flex; flex-wrap:wrap; gap:.25rem; }
+    .sg-bucket li { font-size:.75rem; background:rgba(255,255,255,.75); border-radius:6px; padding:.05rem .35rem; font-weight:650; }
+    .ende { text-align:center; padding:1rem; }
+    .ende .gross { font-size:3rem; line-height:1; }
+    .ende h4 { font-size:1.35rem; margin:.4rem 0; }
+
+    /* Quiz */
+    .qz-kopf { display:flex; justify-content:space-between; font-weight:700; font-size:.9rem; margin-bottom:.4rem; }
+    .qz-frage { font-size:1.2rem; font-weight:750; margin:.8rem 0 1rem; }
+    .qz-frage .probe { display:block; margin-top:.7rem; font-weight:400; font-size:1.5rem; background:#fff; border:1.5px dashed #bba896; border-radius:12px; padding:.6rem 1rem; font-family: Georgia, serif; }
+    .qz-opts { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:.6rem; }
+    .qz-opts button { font:inherit; text-align:left; font-weight:650; background:#fff; border:2px solid var(--vx-dunkel); border-radius:14px; padding:.75rem .9rem; cursor:pointer; transition: transform .12s; }
+    .qz-opts button:hover:not(:disabled) { transform: translateY(-2px); box-shadow:0 4px 0 var(--vx-dunkel); }
+    .qz-opts button.r { background:var(--ok-bg); border-color:var(--ok); }
+    .qz-opts button.f { background:var(--no-bg); border-color:var(--no); }
+    .qz-opts button:disabled { cursor:default; }
+    .qz-ex { margin-top:.9rem; padding:.7rem .9rem; border-radius:12px; background:var(--vx-creme); border:1.5px solid var(--vx-linie); display:none; }
+    .qz-ex.zeigen { display:block; }
+    .qz-weiter { margin-top:.9rem; display:flex; justify-content:flex-end; }
+
+    /* Explorer-Simulation */
+    .ex-wrap { display:grid; grid-template-columns: 1.5fr 1fr; gap:1rem; }
+    .ex { border:2px solid var(--vx-dunkel); border-radius:14px; overflow:hidden; background:#fff; font-size:.92rem; outline:none; }
+    .ex:focus-visible { box-shadow:0 0 0 4px var(--vx-orange); }
+    .ex-titel { background:#eef1f6; padding:.4rem .7rem; display:flex; align-items:center; gap:.5rem; font-weight:700; font-size:.85rem; border-bottom:1px solid #d5dbe5; }
+    .ex-titel i { width:10px; height:10px; border-radius:50%; background:#d5dbe5; display:inline-block; }
+    .ex-titel i:nth-child(1) { background:#ff7a70; } .ex-titel i:nth-child(2) { background:#ffcc4d; } .ex-titel i:nth-child(3) { background:#5ad16b; }
+    .ex-leiste { display:flex; gap:.35rem; padding:.45rem .6rem; border-bottom:1px solid #e4e8ef; flex-wrap:wrap; }
+    .ex-leiste button { font:inherit; font-size:.82rem; font-weight:650; background:#f6f8fb; border:1px solid #d5dbe5; border-radius:8px; padding:.25rem .55rem; cursor:pointer; }
+    .ex-leiste button:hover { background:#e9eef6; }
+    .ex-pfad { padding:.35rem .7rem; font-size:.82rem; color:#44546a; border-bottom:1px solid #e4e8ef; background:#fbfcfe; }
+    .ex-main { display:grid; grid-template-columns: 170px 1fr; min-height:250px; }
+    .ex-side { border-right:1px solid #e4e8ef; padding:.5rem .35rem; background:#fbfcfe; }
+    .ex-side button { display:flex; gap:.45rem; align-items:center; width:100%; font:inherit; font-size:.84rem; text-align:left; background:none; border:0; border-radius:7px; padding:.35rem .45rem; cursor:pointer; }
+    .ex-side svg { width:22px; height:22px; flex:none; }
+    .ex-side button:hover, .ex-side button.an { background:#e5edfa; }
+    .ex-feld { padding:.7rem; display:flex; flex-wrap:wrap; gap:.6rem; align-content:flex-start; }
+    .ex-item { width:118px; font:inherit; font-size:.8rem; background:none; border:1.5px solid transparent; border-radius:9px; padding:.45rem .3rem; text-align:center; cursor:pointer; word-break:break-word; }
+    .ex-item:hover { background:#eef4fd; }
+    .ex-item.sel { background:#d7e6fb; border-color:#7aa7e6; }
+    .ex-item svg { width:44px; height:44px; margin:0 auto .25rem; }
+    .ex-item input { width:100%; font:inherit; font-size:.8rem; border:1.5px solid #3b6fc4; border-radius:4px; padding:.1rem .2rem; }
+    .ex-drive { width:200px; display:flex; gap:.5rem; align-items:center; text-align:left; }
+    .ex-drive svg { width:40px; height:40px; margin:0; flex:none; }
+    .ex-drive .bar { height:7px; background:#e4e8ef; border-radius:4px; margin-top:.25rem; overflow:hidden; }
+    .ex-drive .bar i { display:block; height:100%; background:#3b8ee0; }
+    .ex-schritte { list-style:none; padding:0; counter-reset: s; }
+    .ex-schritte li { counter-increment:s; position:relative; padding:.45rem .5rem .45rem 2.4rem; border-radius:12px; margin-bottom:.3rem; font-size:.93rem; color:#9a8a80; }
+    .ex-schritte li::before { content:counter(s); position:absolute; left:.45rem; top:.45rem; width:1.5rem; height:1.5rem; border-radius:50%; border:2px solid currentColor; display:grid; place-items:center; font-size:.75rem; font-weight:800; }
+    .ex-schritte li.jetzt { background:var(--vx-orange-hell); color:var(--vx-dunkel); font-weight:600; }
+    .ex-schritte li.erledigt { color:var(--ok); }
+    .ex-schritte li.erledigt::before { content:"✓"; background:var(--ok); border-color:var(--ok); color:#fff; }
+    .toast { position:fixed; left:50%; bottom:1.4rem; transform:translateX(-50%) translateY(150%); background:var(--vx-dunkel); color:#fff; padding:.75rem 1.2rem; border-radius:14px; font-weight:650; z-index:200; transition: transform .3s; max-width:90vw; box-shadow:4px 4px 0 var(--vx-orange); }
+    .toast:not(.zeigen) { visibility:hidden; }
+    .toast.zeigen { transform:translateX(-50%) translateY(0); }
+
+    /* Tipp-Trainer */
+    .tt-wahl { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.9rem; }
+    .tt-wahl button { font:inherit; font-weight:700; font-size:.9rem; border:2px solid var(--vx-dunkel); border-radius:999px; background:#fff; padding:.3rem .85rem; cursor:pointer; }
+    .tt-wahl button.an { background:var(--vx-dunkel); color:#fff; }
+    .tt-vorlage { font-family:"Courier New", monospace; font-size:1.02rem; line-height:1.75; background:#fffdf8; border:2px solid var(--vx-dunkel); border-radius:14px; padding:.9rem 1rem; white-space:pre-wrap; word-wrap:break-word; }
+    .tt-vorlage span.c { color:var(--ok); }
+    .tt-vorlage span.w { color:#fff; background:var(--no); border-radius:2px; }
+    .tt-vorlage span.cur { background:var(--vx-orange); border-radius:2px; }
+    .tt-vorlage span.nl { color:#c0ad9c; font-size:.8em; }
+    .tt-eingabe { width:100%; min-height:170px; margin-top:.8rem; font:inherit; font-family:"Courier New", monospace; font-size:1.02rem; line-height:1.6; border:2px solid var(--vx-dunkel); border-radius:14px; padding:.8rem 1rem; resize:vertical; background:#fff; }
+    .tt-stats { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.8rem; align-items:center; }
+    .tt-stats div { background:var(--vx-orange-hell); border-radius:12px; padding:.35rem .8rem; font-size:.9rem; }
+    .tt-stats strong { font-size:1.1rem; }
+    .tt-ergebnis { margin-top:.9rem; }
+
+    /* Formatbeispiele */
+    .fmt { display:flex; flex-direction:column; gap:.3rem; }
+    .fmt .bsp { font-family: Georgia, serif; font-size:1.45rem; min-height:2.6rem; display:flex; align-items:center; }
+    .fmt small { color:var(--vx-text-leise); font-size:.85rem; }
+    .mini { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:.8rem; }
+    .mini figure { margin:0; text-align:center; font-weight:700; font-size:.88rem; }
+    .blatt { background:#fff; border:2px solid var(--vx-dunkel); border-radius:10px; padding:.7rem .6rem; height:118px; display:flex; flex-direction:column; gap:7px; margin-bottom:.4rem; box-shadow:3px 3px 0 var(--vx-linie); }
+    .blatt i { display:block; height:7px; border-radius:4px; background:#cbbcae; }
+    .blatt i.hi { background:var(--vx-orange); }
+
+    /* Labor */
+    .lab { display:grid; grid-template-columns: 1fr 1.1fr; gap:1rem; align-items:start; }
+    .lab-papier { background:#fff; border:2px solid var(--vx-dunkel); border-radius:6px; padding:28px 26px; box-shadow:6px 6px 0 var(--vx-linie); min-height:360px; font-family: Arial, sans-serif; color:#111; position:sticky; top:140px; }
+    .lab-papier [data-z] { cursor:pointer; outline:2px dashed transparent; outline-offset:3px; border-radius:2px; transition: outline-color .2s; }
+    .lab-papier [data-z].ziel { outline-color: var(--vx-orange); }
+    .lab-papier ul { margin:0; padding-left:0; }
+    .lab-ziel { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.7rem; }
+    .lab-ziel button, .seg button { font:inherit; font-size:.85rem; font-weight:700; border:2px solid var(--vx-dunkel); background:#fff; border-radius:10px; padding:.25rem .6rem; cursor:pointer; }
+    .lab-ziel button.an, .seg button.an { background:var(--vx-dunkel); color:#fff; }
+    .lab-gruppe { border:2px solid var(--vx-dunkel); border-radius:16px; padding:.7rem .8rem; margin-bottom:.7rem; }
+    .lab-gruppe.z { background:#fff4e3; } .lab-gruppe.a { background:#e9fdfd; }
+    .lab-gruppe h4 { font-size:.95rem; margin-bottom:.5rem; display:flex; gap:.4rem; align-items:center; }
+    .lab-zeile { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .5rem; margin-bottom:.45rem; font-size:.85rem; }
+    .lab-zeile > span { min-width:7.2rem; font-weight:650; }
+    .seg { display:inline-flex; flex-wrap:wrap; gap:.25rem; }
+    .lab select { font:inherit; font-size:.85rem; border:2px solid var(--vx-dunkel); border-radius:9px; padding:.15rem .3rem; background:#fff; }
+    .farbe { width:26px; height:26px; border-radius:50%; border:2px solid var(--vx-dunkel); cursor:pointer; padding:0; }
+    .farbe.an { box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--vx-dunkel); }
+    .missionen { display:grid; gap:.5rem; margin-bottom:1rem; }
+    .mission { border:2px solid var(--vx-dunkel); border-radius:14px; padding:.55rem .8rem .55rem 2.6rem; position:relative; background:#fff; font-size:.92rem; }
+    .mission::before { content:""; position:absolute; left:.7rem; top:.6rem; width:1.3rem; height:1.3rem; border-radius:6px; border:2px solid var(--vx-dunkel); background:#fff; }
+    .mission.ok { background:var(--ok-bg); border-color:var(--ok); }
+    .mission.ok::before { content:"✓"; background:var(--ok); border-color:var(--ok); color:#fff; display:grid; place-items:center; font-weight:900; font-size:.85rem; }
+    .mission.zu { opacity:.45; }
+
+    /* Flip-Karten */
+    .flip { perspective:900px; cursor:pointer; min-height:190px; background:none; border:0; padding:0; font:inherit; text-align:left; }
+    .flip-in { position:relative; width:100%; height:100%; min-height:190px; transition: transform .55s; transform-style:preserve-3d; }
+    .flip.um .flip-in { transform: rotateY(180deg); }
+    .flip-v, .flip-r { position:absolute; inset:0; backface-visibility:hidden; border:2px solid var(--vx-dunkel); border-radius:18px; padding:1rem; display:flex; flex-direction:column; justify-content:center; }
+    .flip-v { background:#fff; align-items:center; text-align:center; gap:.4rem; }
+    .flip-v .em { font-size:2.6rem; line-height:1; }
+    .flip-v strong { font-size:1.05rem; }
+    .flip-v small { color:var(--vx-text-leise); font-size:.8rem; }
+    .flip-v svg { width:84px; height:56px; }
+    .flip-r { background:var(--vx-dunkel); color:#fff; transform: rotateY(180deg); font-size:.9rem; gap:.35rem; }
+    .flip-r b.e { color:var(--e); } .flip-r b.v { color:var(--v); } .flip-r b.a { color:var(--a); } .flip-r b.s { color:var(--s); }
+
+    /* Motherboard */
+    .mb { display:grid; grid-template-columns: 1.3fr 1fr; gap:1rem; align-items:start; }
+    .mb svg .hs { cursor:pointer; transition: filter .2s, opacity .2s; }
+    .mb svg .hs:hover, .mb svg .hs.an { filter: drop-shadow(0 0 6px #ffb347) drop-shadow(0 0 2px #ffb347); }
+    .mb-info { min-height:200px; }
+    .mb-info h4 { font-size:1.25rem; }
+    .mb-info .ev { display:inline-block; margin-top:.5rem; font-weight:800; font-size:.85rem; border:2px solid var(--vx-dunkel); border-radius:8px; padding:.1rem .5rem; }
+
+    /* Rechner, Memory */
+    .rt { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; font-size:1.35rem; font-weight:800; margin:.6rem 0; }
+    .rt input { width:8.5rem; font:inherit; border:2px solid var(--vx-dunkel); border-radius:12px; padding:.3rem .6rem; }
+    .serie { display:flex; gap:.35rem; margin-top:.5rem; }
+    .serie i { width:28px; height:28px; border-radius:50%; border:2px solid var(--vx-dunkel); background:#fff; display:grid; place-items:center; font-style:normal; font-size:.8rem; }
+    .serie i.ok { background:var(--ok); border-color:var(--ok); color:#fff; }
+    .memo { max-width:720px; margin-inline:auto; display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:.6rem; }
+    .memo button { aspect-ratio: 1.45; font:inherit; font-weight:800; font-size:.95rem; border:2px solid var(--vx-dunkel); border-radius:14px; cursor:pointer; background: repeating-linear-gradient(45deg, var(--vx-orange) 0 10px, #ffc56e 10px 20px); color:transparent; transition: transform .25s, background .25s; padding:.3rem; }
+    .memo button.offen { background:#fff; color:var(--vx-dunkel); transform: rotateY(360deg); }
+    .memo button.paar { background:var(--ok-bg); border-color:var(--ok); color:var(--vx-dunkel); }
+    .tasten { display:grid; grid-template-columns: repeat(auto-fill, minmax(210px,1fr)); gap:.6rem; }
+    .tasten div { background:#fff; border:2px solid var(--vx-dunkel); border-radius:14px; padding:.6rem .8rem; display:flex; justify-content:space-between; align-items:center; gap:.5rem; font-size:.92rem; }
+    .station:nth-of-type(even) .tasten div { background:var(--vx-creme); }
+
+    .konfetti { position:fixed; top:-12px; width:10px; height:14px; z-index:300; pointer-events:none; animation: fall 2.4s linear forwards; }
+    @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+
+    @media (max-width: 900px) {
+      .sa-hero .container, .ex-wrap, .lab, .mb { grid-template-columns: 1fr; }
+      .r3, .r4, .ablauf { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .mini { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .lab-papier { position:static; }
+    }
+    @media (max-width: 600px) {
+      .r2, .r3, .r4, .ablauf, .qz-opts { grid-template-columns: 1fr; }
+      .sg-buckets { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .memo { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .ex-main { grid-template-columns: 1fr; }
+      .ex-side { display:flex; flex-wrap:wrap; border-right:0; border-bottom:1px solid #e4e8ef; }
+      .ex-side button { width:auto; }
+      .st-kopf { flex-wrap:wrap; }
+      .stempel { grid-template-columns: repeat(6, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+  
+    /* ---- Excel-spezifisch ---- */
+    .xg { border-collapse:collapse; font-family:"Segoe UI",Arial,sans-serif; font-size:.9rem; background:#fff; }
+    .xg th, .xg td { border:1px solid #d4dcd7; padding:.3rem .55rem; min-width:64px; white-space:nowrap; }
+    .xg thead th, .xg th.rn { background:#eef2ef; color:#4a5a52; font-weight:600; text-align:center; min-width:34px; }
+    .xg td.n { text-align:right; } .xg td.h { font-weight:700; background:#e3f1e8; }
+    .xg td.k { cursor:pointer; } .xg td.k:hover { outline:2px solid #217346; outline-offset:-2px; }
+    .xg td.sel { background:#d7f0df; outline:2px solid #217346; outline-offset:-2px; }
+    .xg td.ok { background:var(--ok-bg); } .xg td.no { background:var(--no-bg); }
+    .xg td.ziel { outline:3px dashed var(--vx-orange); outline-offset:-3px; }
+    .xg-wrap { overflow:auto; border:2px solid var(--vx-dunkel); border-radius:12px; max-width:100%; }
+    .fx { display:flex; align-items:center; gap:.5rem; border:2px solid var(--vx-dunkel); border-radius:12px; background:#fff; padding:.3rem .5rem; margin:.7rem 0; }
+    .fx b { font-family:Georgia,serif; font-style:italic; color:#217346; }
+    .fx .nf { font-weight:800; min-width:3.2rem; text-align:center; border-right:1.5px solid #d4dcd7; padding-right:.5rem; }
+    .fx input { flex:1; font:inherit; font-family:Consolas,monospace; font-size:1.05rem; border:0; outline:none; background:transparent; min-width:0; }
+    .auftrag { font-weight:700; font-size:1.05rem; margin:.3rem 0 .2rem; }
+    .msg { min-height:1.6rem; margin-top:.4rem; }
+    .xl-win { width:100%; height:auto; }
+    .xl-win .hs { cursor:pointer; transition: filter .2s; } .xl-win .hs:hover { filter: drop-shadow(0 0 5px #ffb347); }
+    .xl-win .hs.ok rect, .xl-win .hs.ok path { stroke:#1f9d55; }
+    .bigq { font-size:1.15rem; font-weight:750; }
+    .downl { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap:.8rem; margin-top:1rem; }
+    .downl a { display:flex; gap:.7rem; align-items:center; text-decoration:none; color:inherit; background:#fff; border:2px solid var(--vx-dunkel); border-radius:16px; padding:.7rem .9rem; box-shadow:4px 4px 0 var(--vx-tuerkis); font-weight:700; }
+    .downl a:hover { transform: translateY(-2px); }
+    .downl small { display:block; font-weight:500; color:var(--vx-text-leise); }
+    .downl .ic { flex:none; width:42px; height:42px; border-radius:10px; display:grid; place-items:center; color:#fff; font-weight:900; font-size:.8rem; }
+    code { font-family:Consolas,monospace; background:#eef5f0; padding:0 .3rem; border-radius:5px; font-size:.92em; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="kopfzeile">
+    <div class="container">
+      <a class="marke" href="../" aria-label="Vallex Education – Startseite">
+        <img src="../bilder/logo-icon.png" alt="" width="46" height="46">
+        <span class="marke-text"><strong>Vallex</strong><span>EDUCATION</span></span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <ul class="navi">
+          <li><a href="../word/">Word</a></li>
+          <li><a href="./" aria-current="page">Excel</a></li>
+          <li><a href="../computer-grundlagen/">Computer-Grundlagen</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="sa-hero">
+      <div class="container">
+        <div>
+          <span class="sa-label"><i aria-hidden="true"></i> 2. Klasse HLW · Excel</span>
+          <h1>Fit für die Excel-Schularbeit.<br><span class="hand">Du schaffst das!</span></h1>
+          <p class="intro">11 Stationen mit allem, was du für die Schularbeit brauchst: Formeln selbst eintippen, Prozent rechnen, Formate erkennen und Diagramme verstehen. Für jede geschaffte Station gibt es einen Stempel in deinen Lernpass.</p>
+          <div class="knoepfe">
+            <a class="knopf knopf-haupt" href="#s1">Los geht’s <span aria-hidden="true">→</span></a>
+            <a class="knopf knopf-neben" href="#s11">Gleich zum Abschluss-Quiz</a>
+          </div>
+        </div>
+        <aside class="pass" aria-label="Lernpass">
+          <h2>Mein Lernpass <span class="hand">Sammle alle Stempel!</span></h2>
+          <div class="pass-top">
+            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/><text x="50" y="50" id="ringText">0 %</text></svg>
+            <p id="passText"><strong>0 von 11</strong> Stationen geschafft. Starte mit Station 1!</p>
+          </div>
+          <div class="stempel" id="stempel"></div>
+          <button class="pass-reset" id="passReset" type="button">Lernpass zurücksetzen</button>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="sa-navi" aria-label="Stationen"><div class="container" id="saNavi"></div></nav>
+
+    <!-- 1 Ablauf -->
+    <section class="station" id="s1" data-st="1">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">1</span><div><h2>So läuft die Schularbeit ab</h2><p>50 Minuten, 3 Aufgaben, 48 Punkte. Wer den Ablauf kennt, bleibt ruhig.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="ablauf">
+          <div class="teil"><span class="nr">Aufgabe 1</span>
+            <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="8" width="48" height="44" rx="5" fill="#fff" stroke="#251919" stroke-width="2.5"/><path d="M6 20h48M6 32h48M22 8v44M38 8v44" stroke="#251919" stroke-width="2"/><text x="30" y="47" text-anchor="middle" font-size="12" font-weight="900" fill="#217346">=Σ</text></svg>
+            <h4>Daten und Berechnungen</h4><p>Blätter, Daten korrigieren, <strong>Netto · USt · Brutto</strong>, Summen und Funktionen.</p><div class="werte"><span>ca. 22 Min.</span><span>17 Punkte</span></div></div>
+          <div class="teil"><span class="nr">Aufgabe 2</span>
+            <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="8" width="48" height="44" rx="5" fill="#fff" stroke="#251919" stroke-width="2.5"/><rect x="14" y="32" width="8" height="14" fill="#ffb347" stroke="#251919" stroke-width="2"/><rect x="26" y="22" width="8" height="24" fill="#9cf6f6" stroke="#251919" stroke-width="2"/><rect x="38" y="16" width="8" height="30" fill="#c9b6ff" stroke="#251919" stroke-width="2"/></svg>
+            <h4>Gestalten und Diagramm</h4><p><strong>Formate</strong>, Überschrift, Rahmen, Schattierung und ein <strong>Diagramm</strong>.</p><div class="werte"><span>ca. 15 Min.</span><span>12 Punkte</span></div></div>
+          <div class="teil"><span class="nr">Aufgabe 3</span>
+            <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="6" width="44" height="48" rx="4" fill="#fff" stroke="#251919" stroke-width="2.5"/><rect x="14" y="14" width="8" height="8" rx="2" fill="#fff" stroke="#251919" stroke-width="2"/><path d="M15.5 18l2 2 4-5" stroke="#1f9d55" stroke-width="2.5" fill="none"/><path d="M26 18h20" stroke="#251919" stroke-width="2.5" stroke-linecap="round"/><rect x="14" y="28" width="8" height="8" rx="2" fill="#fff" stroke="#251919" stroke-width="2"/><path d="M26 32h20M14 44h32" stroke="#251919" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <h4>Theorie</h4><p>Wahr/Falsch und Ankreuzen <strong>am Bogen</strong>, kurze offene Fragen als Zusatz.</p><div class="werte"><span>ca. 13 Min.</span><span>19 Punkte</span></div></div>
+        </div>
+        <div class="zeitbalken" aria-label="Zeiteinteilung: 22 Minuten Berechnungen, 15 Minuten Gestalten, 13 Minuten Theorie">
+          <div style="flex:22;background:#d7f0df">22′ Daten und Berechnungen</div><div style="flex:15;background:#9cf6f6">15′ Gestalten</div><div style="flex:13;background:#c9b6ff">13′ Theorie</div>
+        </div>
+        <div class="raster r2" style="margin-top:1.4rem">
+          <div class="karte"><h4>● Wesentliche Aufgaben – 36 Punkte</h4><p>Die brauchst du für eine positive Note. Mach sie <strong>zuerst</strong>.</p></div>
+          <div class="karte"><h4>★ Zusätzliche Aufgaben – 12 Punkte</h4><p>Die bringen dich zu Gut oder Sehr Gut. Erst wenn alle ●-Aufgaben fertig sind.</p></div>
+        </div>
+        <h3>Der Notenschlüssel</h3>
+        <div class="noten">
+          <div style="height:46%;background:#fff"><strong>Genügend</strong>ab 20 ●</div>
+          <div style="height:62%;background:#ffe2b5"><strong>Befriedigend</strong>ab 30 ●</div>
+          <div style="height:80%;background:#ffb347"><strong>Gut</strong>ab 36 ● + ★</div>
+          <div style="height:100%;background:#9cf6f6"><strong>Sehr Gut</strong>ab 42 ● + ★</div>
+        </div>
+        <div class="merke">Datei aus <strong>L:\M.VALLE</strong> öffnen, <strong>sofort</strong> in <strong>Z:</strong> als <strong>Nachname_Vorname_SA1.xlsx</strong> speichern – und zwischendurch immer wieder <kbd>Strg</kbd> + <kbd>S</kbd>.</div>
+        <h3>Die Übung im Schularbeits-Format</h3>
+        <p>Löse sie in 50 Minuten – genau so wie in der Schularbeit. Angabe ausdrucken oder am zweiten Bildschirm öffnen.</p>
+        <div class="downl">
+          <a href="uebungen/Uebung_SA1_2HSF_Angabe.docx" download><span class="ic" style="background:#2b579a">DOCX</span><span>Angabe zur Übung<small>Tierhandlung „Pfotenglück“ · 4 Seiten</small></span></a>
+          <a href="uebungen/Uebung_SA1_Pfotenglueck.xlsx" download><span class="ic" style="background:#217346">XLSX</span><span>Excel-Datei zur Übung<small>Uebung_SA1_Pfotenglueck.xlsx</small></span></a>
+        </div>
+        <p style="margin-top:1rem"><button class="knopf knopf-haupt klein" type="button" data-fertig="1">Verstanden – Stempel holen ✓</button></p>
+      </div>
+    </section>
+
+    <!-- 2 Fenster & Begriffe -->
+    <section class="station" id="s2" data-st="2">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">2</span><div><h2>Das Excel-Fenster und die Grundbegriffe</h2><p>Wer die Begriffe kennt, versteht jede Angabe.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="raster r2">
+          <figure class="bild">
+            <svg class="xl-win" id="xlWin" viewBox="0 0 520 300" role="img" aria-label="Excel-Fenster mit anklickbaren Bereichen">
+              <rect x="4" y="4" width="512" height="292" rx="12" fill="#fff" stroke="#251919" stroke-width="3"/>
+              <rect x="4" y="4" width="512" height="34" rx="12" fill="#217346"/><rect x="4" y="26" width="512" height="12" fill="#217346"/>
+              <text x="260" y="27" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Pfotenglueck.xlsx – Excel</text>
+              <g class="hs" data-t="band"><rect x="10" y="44" width="500" height="40" rx="6" fill="#f3f6f4" stroke="#251919" stroke-width="2"/><text x="20" y="69" font-size="13" font-weight="700">Start  Einfügen  Seitenlayout  Formeln  Daten …</text></g>
+              <g class="hs" data-t="nf"><rect x="10" y="92" width="70" height="24" rx="4" fill="#fff" stroke="#251919" stroke-width="2"/><text x="45" y="109" text-anchor="middle" font-size="13" font-weight="800">C4</text></g>
+              <g class="hs" data-t="bl"><rect x="88" y="92" width="422" height="24" rx="4" fill="#fff" stroke="#251919" stroke-width="2"/><text x="96" y="109" font-size="13"><tspan font-style="italic" fill="#217346">fx</tspan>  =A4*B4</text></g>
+              <g class="hs" data-t="sp"><rect x="40" y="124" width="470" height="20" fill="#eef2ef" stroke="#251919" stroke-width="1.5"/><text x="80" y="139" font-size="12" font-weight="700">A          B          C          D          E          F</text></g>
+              <g class="hs" data-t="ze"><rect x="10" y="144" width="30" height="104" fill="#eef2ef" stroke="#251919" stroke-width="1.5"/><text x="25" y="162" text-anchor="middle" font-size="12" font-weight="700">1</text><text x="25" y="184" text-anchor="middle" font-size="12" font-weight="700">2</text><text x="25" y="206" text-anchor="middle" font-size="12" font-weight="700">3</text><text x="25" y="228" text-anchor="middle" font-size="12" font-weight="700">4</text></g>
+              <path d="M40 166h470M40 188h470M40 210h470M40 232h470M118 144v104M196 144v104M274 144v104M352 144v104M430 144v104" stroke="#d4dcd7" stroke-width="1"/>
+              <g class="hs" data-t="ze2"><rect x="196" y="210" width="78" height="22" fill="#d7f0df" stroke="#217346" stroke-width="3"/></g>
+              <g class="hs" data-t="reg"><rect x="10" y="254" width="110" height="20" rx="3" fill="#fff" stroke="#251919" stroke-width="2"/><text x="65" y="268" text-anchor="middle" font-size="12" font-weight="700">November</text><rect x="122" y="254" width="70" height="20" rx="3" fill="#eef2ef" stroke="#251919" stroke-width="1.5"/><text x="157" y="268" text-anchor="middle" font-size="12">Tabelle2</text></g>
+              <g class="hs" data-t="st"><rect x="10" y="276" width="500" height="16" fill="#eef2ef" stroke="#251919" stroke-width="1.5"/><text x="500" y="288" text-anchor="end" font-size="11">Mittelwert: 25  Anzahl: 3  Summe: 75</text></g>
+            </svg>
+            <figcaption>Klick auf einen Bereich!</figcaption>
+          </figure>
+          <div>
+            <div class="karte" id="winInfo" style="min-height:150px"><h4>Was ist was?</h4><p>Klicke auf einen Teil des Excel-Fensters. Danach startet das Suchspiel unten.</p></div>
+            <div class="karte" style="margin-top:.8rem"><h4>Begriffe zum Merken</h4><ul>
+              <li><strong>Arbeitsmappe</strong> = die ganze Datei (.xlsx)</li>
+              <li><strong>Tabellenblatt</strong> = eine Seite der Mappe (Register unten)</li>
+              <li><strong>Zelladresse</strong> = Spalte + Zeile, z. B. <code>C4</code></li>
+              <li><strong>Bereich</strong> = von Ecke zu Ecke, z. B. <code>B2:C5</code></li></ul></div>
+          </div>
+        </div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Zellen und Bereiche <span>8 richtige für den Stempel</span></div>
+          <div class="ueben-inhalt"><div id="zellTrainer"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Blätter, Daten, Ausfüllen -->
+    <section class="station" id="s3" data-st="3">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">3</span><div><h2>Blätter, Daten und das Ausfüllkästchen</h2><p>Die schnellen Punkte am Anfang jeder Schularbeit.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="raster r3">
+          <div class="karte"><h4>Tabellenblätter</h4><ul><li>umbenennen: <strong>Doppelklick</strong> aufs Register</li><li>Farbe: rechte Maustaste → <strong>Registerfarbe</strong></li><li>löschen: rechte Maustaste → <strong>Löschen</strong> (kein Strg + Z!)</li></ul></div>
+          <div class="karte"><h4>Daten korrigieren</h4><ul><li>neu tippen ersetzt den Inhalt</li><li><kbd>F2</kbd> oder Doppelklick: ändern</li><li>Dezimalzahl mit <strong>Komma</strong>: <code>69,90</code></li></ul></div>
+          <div class="karte"><h4>Notiz</h4><ul><li>rechte Maustaste → <strong>Neue Notiz</strong></li><li>erkennbar am <strong>roten Dreieck</strong> rechts oben</li></ul></div>
+        </div>
+        <h3>Das Ausfüllkästchen: Kopie oder Reihe?</h3>
+        <div class="raster r2">
+          <div class="karte"><h4>wird zur Reihe</h4><p>Montag → Dienstag → Mittwoch · Jänner → Februar · Datum · <strong>zwei</strong> markierte Zahlen (5, 10 → 15, 20)</p></div>
+          <div class="karte"><h4>wird kopiert</h4><p>eine <strong>einzelne</strong> Zahl (7 → 7, 7, 7) · ein normales Wort (Hund → Hund) · mit rechter Maustaste: „Zellen kopieren“</p></div>
+        </div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Was steht danach in der Zelle? <span>7 von 9 für den Stempel</span></div>
+          <div class="ueben-inhalt"><div id="fuellQuiz"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Formeln -->
+    <section class="station" id="s4" data-st="4">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">4</span><div><h2>Formeln selbst eintippen</h2><p>Jede Formel beginnt mit <code>=</code> und rechnet mit <strong>Zelladressen</strong>, nicht mit Zahlen.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="raster r3">
+          <div class="karte"><h4><code>=C4*D4</code></h4><p>Menge × Einzelpreis = Netto. Ändert sich die Menge, rechnet Excel automatisch neu.</p></div>
+          <div class="karte"><h4><code>+ − * /</code></h4><p>Plus, Minus, Mal (Stern), Geteilt (Schrägstrich). Klammern wie in Mathe: <code>=(B4+C4)*D4</code></p></div>
+          <div class="karte"><h4>Ausfüllen</h4><p>Formel einmal schreiben, dann mit dem Ausfüllkästchen nach unten ziehen. Aus <code>C4</code> wird <code>C5</code>, <code>C6</code> …</p></div>
+        </div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Formel-Trainer <span>Tipp die Formel wie in Excel!</span></div>
+          <div class="ueben-inhalt"><div id="formelTrainer"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Funktionen -->
+    <section class="station" id="s5" data-st="5">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">5</span><div><h2>Funktionen: SUMME, MIN, MAX, MITTELWERT, ANZAHL</h2><p>Fünf Funktionen – und eine wichtige Falle.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="raster r3">
+          <div class="karte"><h4>SUMME</h4><p>addiert: <code>=SUMME(E4:E17)</code> oder Σ AutoSumme</p></div>
+          <div class="karte"><h4>MIN / MAX</h4><p>kleinster / größter Wert: <code>=MAX(E4:E17)</code></p></div>
+          <div class="karte"><h4>MITTELWERT</h4><p>Durchschnitt: <code>=MITTELWERT(E4:E17)</code></p></div>
+          <div class="karte"><h4>ANZAHL</h4><p>zählt Zellen mit <strong>Zahlen</strong> – Text zählt nicht! <code>=ANZAHL(C4:C17)</code></p></div>
+          <div class="karte"><h4>Bereich mit Doppelpunkt</h4><p><code>E4:E17</code> heißt „von E4 bis E17“.</p></div>
+          <div class="karte"><h4>Achtung Summenzeile!</h4><p>Bei MIN, MAX, MITTELWERT nur die Artikelzeilen markieren – <strong>nicht</strong> die Summe mitnehmen.</p></div>
+        </div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Funktions-Trainer <span>Alle 5 Aufträge schaffen</span></div>
+          <div class="ueben-inhalt"><div id="funkTrainer"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Bezüge -->
+    <section class="station" id="s6" data-st="6">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">6</span><div><h2>Relative und absolute Bezüge</h2><p>Der Klassiker in jeder Schularbeit: das Dollarzeichen.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="raster r2">
+          <div class="karte"><h4>Relativ: <code>C10</code></h4><p>Beim Ausfüllen nach unten wird daraus <code>C11</code>, <code>C12</code> … Für die USt ist das <strong>falsch</strong>: C11 ist leer, das Ergebnis ist 0.</p></div>
+          <div class="karte"><h4>Absolut: <code>$C$10</code></h4><p>Bleibt beim Ausfüllen fest. Für USt-Satz, Rabatt oder die Summe beim Anteil. Taste <kbd>F4</kbd> setzt die Dollarzeichen.</p></div>
+        </div>
+        <div class="merke">Frag dich: <strong>Gilt diese Zelle für alle Zeilen?</strong> Dann braucht sie Dollarzeichen.</div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Ausfüllen mit und ohne $ <span>Beide Aufträge lösen</span></div>
+          <div class="ueben-inhalt"><div id="bezugTrainer"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Prozent & USt -->
+    <section class="station" id="s7" data-st="7">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">7</span><div><h2>Prozent und Umsatzsteuer</h2><p>Netto, USt, Brutto, Anteil und Rabatt – Schritt für Schritt.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <figure class="bild">
+          <svg viewBox="0 0 640 150" role="img" aria-label="Netto plus USt ergibt Brutto">
+            <rect x="20" y="40" width="160" height="70" rx="14" fill="#d7f0df" stroke="#251919" stroke-width="3"/><text x="100" y="72" text-anchor="middle" font-size="22" font-weight="900">Netto</text><text x="100" y="96" text-anchor="middle" font-size="15">Menge × Preis</text>
+            <text x="205" y="85" text-anchor="middle" font-size="34" font-weight="900">+</text>
+            <rect x="230" y="40" width="160" height="70" rx="14" fill="#ffe2b5" stroke="#251919" stroke-width="3"/><text x="310" y="72" text-anchor="middle" font-size="22" font-weight="900">USt</text><text x="310" y="96" text-anchor="middle" font-size="15">Netto × 20 %</text>
+            <text x="415" y="85" text-anchor="middle" font-size="34" font-weight="900">=</text>
+            <rect x="440" y="40" width="180" height="70" rx="14" fill="#9cf6f6" stroke="#251919" stroke-width="3"/><text x="530" y="72" text-anchor="middle" font-size="22" font-weight="900">Brutto</text><text x="530" y="96" text-anchor="middle" font-size="15">Netto + USt</text>
+            <text x="320" y="140" text-anchor="middle" font-size="20" fill="#c46f00" style="font-family:'Gochi Hand',cursive">Beispiel: 50 € + 10 € = 60 €</text>
+          </svg>
+        </figure>
+        <div class="raster r3" style="margin-top:1rem">
+          <div class="karte"><h4>Anteil</h4><p>Teil ÷ Summe: <code>=E4/$E$18</code>, als Prozent formatieren. Alle Anteile zusammen = 100 %.</p></div>
+          <div class="karte"><h4>Rabatt</h4><p>Zuerst den Rabatt: <code>=D4*$C$21</code>, dann abziehen: <code>=D4-E4</code></p></div>
+          <div class="karte"><h4>Prozent im Kopf</h4><p>10 % = durch 10 · 20 % = doppelt so viel · 5 % = Hälfte von 10 %</p></div>
+        </div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Prozent-Trainer <span>5 richtige in Folge</span></div>
+          <div class="ueben-inhalt"><div id="prozTrainer"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Zellformate -->
+    <section class="station" id="s8" data-st="8">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">8</span><div><h2>Zellformate</h2><p>Das Format ändert nur die <strong>Anzeige</strong> – der Wert in der Zelle bleibt gleich.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="raster r4">
+          <div class="karte"><h4>Währung</h4><p><code>69,9</code> → 69,90 €</p></div>
+          <div class="karte"><h4>Prozent</h4><p><code>0,2</code> → 20 %<br><small>Falle: 20 tippen → 2000 %</small></p></div>
+          <div class="karte"><h4>Eigenes Format</h4><p><code>0 "Stk."</code>: 48 → 48 Stk.<br>Excel rechnet weiter.</p></div>
+          <div class="karte"><h4>Zahl oder Text?</h4><p>Zahl → rechtsbündig<br>Text → linksbündig</p></div>
+        </div>
+        <div class="merke">Formatieren: markieren → <kbd>Strg</kbd> + <kbd>1</kbd> → Register <strong>Zahlen</strong> → Kategorie wählen. Für „Stk.“: Kategorie <strong>Benutzerdefiniert</strong>.</div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Zahl oder Text? <span>Sortiere jede Eingabe</span></div>
+          <div class="ueben-inhalt"><div id="zahlText"></div></div>
+        </div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Was zeigt Excel an? <span>6 von 8 für den Stempel</span></div>
+          <div class="ueben-inhalt"><div id="formatQuiz"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 Gestalten & Diagramme -->
+    <section class="station" id="s9" data-st="9">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">9</span><div><h2>Gestalten und Diagramme</h2><p>Überschrift, Rahmen, Schattierung – und das passende Diagramm.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="raster r3">
+          <div class="karte"><h4>Überschrift</h4><p>A1:H1 markieren → <strong>Verbinden und zentrieren</strong>, Schriftgröße, fett.</p></div>
+          <div class="karte"><h4>Rahmen</h4><p><strong>Alle Rahmenlinien</strong>, danach <strong>dicke Rahmenlinie außen</strong>.</p></div>
+          <div class="karte"><h4>Schattierung</h4><p>Füllfarbe (Farbeimer) für Kopf- und Summenzeile. #### weg: Spalte breiter ziehen.</p></div>
+        </div>
+        <h3>Die Teile eines Diagramms</h3>
+        <div class="raster r2">
+          <figure class="bild">
+            <svg class="xl-win" id="diaSvg" viewBox="0 0 460 300" role="img" aria-label="Säulendiagramm mit anklickbaren Teilen">
+              <g class="hs" data-t="titel"><rect x="120" y="8" width="220" height="30" rx="6" fill="#fff" stroke="#251919" stroke-width="2"/><text x="230" y="29" text-anchor="middle" font-size="15" font-weight="800">Bruttoumsatz November</text></g>
+              <g class="hs" data-t="yachse"><rect x="6" y="60" width="26" height="170" rx="6" fill="#fff" stroke="#251919" stroke-width="2"/><text x="23" y="150" text-anchor="middle" font-size="13" font-weight="700" transform="rotate(-90 23 150)">Euro</text></g>
+              <path d="M60 50v190h300" stroke="#251919" stroke-width="2.5" fill="none"/>
+              <g class="hs" data-t="saeule"><rect x="85" y="110" width="40" height="130" fill="#217346" stroke="#251919" stroke-width="2"/><rect x="150" y="150" width="40" height="90" fill="#217346" stroke="#251919" stroke-width="2"/><rect x="215" y="85" width="40" height="155" fill="#217346" stroke="#251919" stroke-width="2"/><rect x="280" y="180" width="40" height="60" fill="#217346" stroke="#251919" stroke-width="2"/></g>
+              <g class="hs" data-t="beschr"><text x="105" y="104" text-anchor="middle" font-size="12" font-weight="700">1.005</text><text x="170" y="144" text-anchor="middle" font-size="12" font-weight="700">588</text><text x="235" y="79" text-anchor="middle" font-size="12" font-weight="700">1.120</text><text x="300" y="174" text-anchor="middle" font-size="12" font-weight="700">302</text><rect x="80" y="64" width="250" height="122" fill="transparent"/></g>
+              <g class="hs" data-t="kat"><rect x="70" y="244" width="270" height="22" rx="5" fill="#fff" stroke="#251919" stroke-width="1.5"/><text x="205" y="260" text-anchor="middle" font-size="12">Futter   Streu   Leine   Napf</text></g>
+              <g class="hs" data-t="xachse"><rect x="160" y="270" width="90" height="24" rx="6" fill="#fff" stroke="#251919" stroke-width="2"/><text x="205" y="287" text-anchor="middle" font-size="13" font-weight="700">Artikel</text></g>
+              <g class="hs" data-t="legende"><rect x="370" y="120" width="84" height="40" rx="6" fill="#fff" stroke="#251919" stroke-width="2"/><rect x="378" y="134" width="12" height="12" fill="#217346"/><text x="396" y="145" font-size="12">Brutto</text></g>
+            </svg>
+            <figcaption>Klick auf die Teile!</figcaption>
+          </figure>
+          <div>
+            <div class="karte" id="diaInfo" style="min-height:140px"><h4>Diagramm-Teile</h4><p>Klicke auf einen Teil des Diagramms. Wo du ihn änderst, steht dann hier.</p></div>
+            <div class="karte" style="margin-top:.8rem"><h4>Diagramm auf ein eigenes Blatt</h4><p>Diagramm anklicken → <strong>Diagrammentwurf</strong> → <strong>Diagramm verschieben</strong> → <strong>Neues Blatt</strong> und Namen eingeben (z. B. Grafik).</p></div>
+          </div>
+        </div>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Welches Diagramm passt? <span>Sortiere jede Situation</span></div>
+          <div class="ueben-inhalt"><div id="diaSort"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Listen -->
+    <section class="station" id="s10" data-st="10">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">10</span><div><h2>Listen bearbeiten</h2><p>Fenster fixieren, sortieren und filtern – kann in der Theorie vorkommen.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="raster r3">
+          <div class="karte"><h4>Fenster fixieren</h4><p>Zelle <strong>unter</strong> und <strong>rechts</strong> vom fixen Bereich anklicken → Ansicht → Fenster fixieren. D5 fixiert Zeilen 1–4 und Spalten A–C.</p></div>
+          <div class="karte"><h4>Sortieren</h4><p><strong>Eine Zelle</strong> in der Liste anklicken (nicht die Spalte!) → Daten → Sortieren. Mehrere Ebenen: „Ebene hinzufügen“.</p></div>
+          <div class="karte"><h4>Filtern</h4><p><kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>L</kbd>. Gefilterte Zeilen sind nur ausgeblendet. Alle zeigen: Daten → Löschen.</p></div>
+        </div>
+        <p style="margin-top:1rem"><a class="knopf knopf-neben klein" href="listen-bearbeiten.html">Zur Lernseite „Listen bearbeiten“ mit Mini-Excel →</a></p>
+        <div class="ueben">
+          <div class="ueben-kopf">Üben: Kurz-Quiz Listen <span>5 von 6 für den Stempel</span></div>
+          <div class="ueben-inhalt"><div id="listQuiz"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 Abschluss -->
+    <section class="station" id="s11" data-st="11">
+      <div class="container">
+        <div class="st-kopf"><span class="st-nr">11</span><div><h2>Das große Abschluss-Quiz</h2><p>15 zufällige Fragen wie im Theorieteil der Schularbeit. Ab 11 richtigen gibt es den letzten Stempel.</p></div><span class="st-ok">geschafft ✓</span></div>
+        <div class="ueben" style="margin-top:0">
+          <div class="ueben-kopf">Abschluss-Quiz <span>Jedes Mal andere Fragen!</span></div>
+          <div class="ueben-inhalt"><div id="endQuiz"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="fusszeile">
+    <div class="container">
+      <a class="marke" href="../" aria-label="Vallex Education – Startseite">
+        <img src="../bilder/logo-icon.png" alt="" width="36" height="36">
+        <span class="marke-text"><strong>Vallex</strong><span>EDUCATION</span></span>
+      </a>
+      <p>© 2026 Vallex Education · Mario Valle · <a href="../impressum.html">Impressum und Datenschutz</a></p>
+    </div>
+  </footer>
+
+<script>
+"use strict";
+const $ = (s, e = document) => e.querySelector(s);
+const $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const mischen = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- Lernpass ---------- */
+const STATIONEN = ["Ablauf", "Fenster", "Daten", "Formeln", "Funktionen", "Bezüge", "Prozent", "Formate", "Diagramme", "Listen", "Quiz"];
+const KEY = "vx-fit-excel-sa1";
+let fertig = new Set();
+try { fertig = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch (e) { fertig = new Set(); }
+const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify([...fertig])); } catch (e) {} };
+
+function toast(t) { const el = $("#toast"); el.innerHTML = t; el.classList.add("zeigen"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("zeigen"), 3200); }
+function konfetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const farben = ["#ffb347", "#9cf6f6", "#f5c7c7", "#c9b6ff", "#251919", "#1f9d55"];
+  for (let i = 0; i < 46; i++) {
+    const k = document.createElement("i"); k.className = "konfetti";
+    k.style.left = Math.random() * 100 + "vw"; k.style.background = farben[i % farben.length];
+    k.style.animationDelay = Math.random() * .5 + "s"; k.style.animationDuration = 1.8 + Math.random() * 1.4 + "s";
+    k.style.borderRadius = i % 3 ? "2px" : "50%";
+    document.body.appendChild(k); setTimeout(() => k.remove(), 3600);
+  }
+}
+function geschafft(n) {
+  const neu = !fertig.has(n);
+  fertig.add(n); sichern(); zeichnePass();
+  if (neu) { konfetti(); toast(`Station ${n} geschafft – Stempel bekommen! 🎉${fertig.size === 11 ? " Du hast ALLE Stempel!" : ""}`); }
+}
+function zeichnePass() {
+  const n = fertig.size, p = Math.round(n / 11 * 100);
+  $(".ring .fg").style.strokeDashoffset = 263.9 * (1 - n / 11);
+  $("#ringText").textContent = p + " %";
+  $("#passText").innerHTML = `<strong>${n} von 11</strong> Stationen geschafft. ` + (n === 0 ? "Starte mit Station 1!" : n === 11 ? "Großartig – du bist bereit! 🏆" : "Weiter so!");
+  $("#stempel").innerHTML = STATIONEN.map((s, i) => `<a href="#s${i + 1}" class="${fertig.has(i + 1) ? "ok" : ""}" title="${i + 1} – ${s}">${fertig.has(i + 1) ? "✓" : i + 1}</a>`).join("");
+  $("#saNavi").innerHTML = STATIONEN.map((s, i) => `<a href="#s${i + 1}" class="${fertig.has(i + 1) ? "ok" : ""}"><b>${fertig.has(i + 1) ? "✓" : i + 1}</b>${s}</a>`).join("");
+  $$(".station").forEach(s => s.classList.toggle("fertig", fertig.has(+s.dataset.st)));
+  markiereAktiv();
+}
+$("#passReset").addEventListener("click", () => { if (confirm("Lernpass wirklich zurücksetzen?")) { fertig.clear(); sichern(); zeichnePass(); } });
+$$("[data-fertig]").forEach(b => b.addEventListener("click", () => geschafft(+b.dataset.fertig)));
+let aktiv = 1;
+function markiereAktiv() { $$("#saNavi a").forEach((a, i) => a.classList.toggle("aktiv", i + 1 === aktiv)); }
+const beob = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { aktiv = +e.target.dataset.st; markiereAktiv(); const a = $$("#saNavi a")[aktiv - 1]; if (a) a.scrollIntoView({ block: "nearest", inline: "center" }); } }); }, { rootMargin: "-45% 0px -50% 0px" });
+$$(".station").forEach(s => beob.observe(s));
+
+/* ---------- Sortierspiel ---------- */
+function sortierspiel(root, { kat, karten, station }) {
+  let deck, i, fehl, karte, msg;
+  function start() {
+    deck = mischen(karten); i = 0; fehl = 0;
+    root.innerHTML = `<div class="sg-top"><span class="sg-z"></span><div class="sg-bar"><i></i></div><span class="sg-f"></span></div>
+      <div class="sg-stage"><div class="sg-card" draggable="true" tabindex="0"></div><div class="sg-msg" aria-live="polite">Klicke auf den passenden Korb (oder Taste 1–${kat.length}).</div></div>
+      <div class="sg-buckets" style="--n:${kat.length}">${kat.map((k, n) => `<button type="button" class="sg-bucket" data-k="${k.id}" style="--c:${k.farbe}"><span class="sg-key">${n + 1}</span><strong>${k.name}</strong><small>${k.info || ""}</small><ul></ul></button>`).join("")}</div>`;
+    karte = $(".sg-card", root); msg = $(".sg-msg", root);
+    $$(".sg-bucket", root).forEach(b => {
+      b.addEventListener("click", () => wahl(b.dataset.k));
+      b.addEventListener("dragover", e => { e.preventDefault(); b.classList.add("drueber"); });
+      b.addEventListener("dragleave", () => b.classList.remove("drueber"));
+      b.addEventListener("drop", e => { e.preventDefault(); b.classList.remove("drueber"); wahl(b.dataset.k); });
+    });
+    karte.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", "x"));
+    zeige();
+  }
+  function zeige() {
+    if (i >= deck.length) return ende();
+    karte.textContent = deck[i].t; karte.className = "sg-card";
+    $(".sg-z", root).textContent = `Karte ${i + 1} von ${deck.length}`;
+    $(".sg-f", root).textContent = fehl ? `${fehl} Fehlversuch${fehl > 1 ? "e" : ""}` : "";
+    $(".sg-bar i", root).style.width = i / deck.length * 100 + "%";
+  }
+  function wahl(k) {
+    if (i >= deck.length) return;
+    const c = deck[i], b = $(`.sg-bucket[data-k="${k}"]`, root);
+    if (c.k === k) {
+      $("ul", b).insertAdjacentHTML("beforeend", `<li>${esc(c.t)}</li>`);
+      b.classList.remove("blink"); void b.offsetWidth; b.classList.add("blink");
+      msg.innerHTML = `<b class="ok-t">Richtig!</b> ${c.ex || ""}`;
+      karte.classList.add("weg"); i++; setTimeout(zeige, 300);
+    } else {
+      fehl++; karte.classList.remove("wackel"); void karte.offsetWidth; karte.classList.add("wackel");
+      const r = kat.find(x => x.id === c.k);
+      msg.innerHTML = `<b class="no-t">Nicht ganz.</b> ${c.tipp || r.tipp || "Versuch es noch einmal."}`;
+      $(".sg-f", root).textContent = `${fehl} Fehlversuch${fehl > 1 ? "e" : ""}`;
+    }
+  }
+  function ende() {
+    $(".sg-bar i", root).style.width = "100%";
+    $(".sg-stage", root).innerHTML = `<div class="ende"><div class="gross">${fehl === 0 ? "🏆" : fehl < 4 ? "🎉" : "💪"}</div><h4>${fehl === 0 ? "Perfekt – ohne Fehler!" : `Geschafft mit ${fehl} Fehlversuch${fehl > 1 ? "en" : ""}!`}</h4><p>${fehl < 4 ? "Du kennst dich aus." : "Noch eine Runde, dann sitzt es."}</p><button type="button" class="knopf knopf-haupt klein">Nochmal spielen ↻</button></div>`;
+    $(".ende button", root).addEventListener("click", start);
+    if (station) geschafft(station);
+  }
+  root.addEventListener("keydown", e => { const n = +e.key; if (n >= 1 && n <= kat.length && !e.ctrlKey && !e.altKey && e.target.tagName !== "INPUT") wahl(kat[n - 1].id); });
+  start();
+}
+
+/* ---------- Quiz ---------- */
+function quiz(root, { fragen, anzahl, station, grenze }) {
+  let qs, i, punkte;
+  function start() {
+    qs = mischen(fragen).slice(0, anzahl || fragen.length).map(q => ({ ...q, opts: q.wf ? [{ t: "wahr", k: 0 }, { t: "falsch", k: 1 }] : mischen(q.o.map((t, k) => ({ t, k }))) }));
+    i = 0; punkte = 0; zeige();
+  }
+  function zeige() {
+    if (i >= qs.length) return ende();
+    const q = qs[i];
+    root.innerHTML = `<div class="qz-kopf"><span>Frage ${i + 1} von ${qs.length}</span><span>✓ ${punkte}</span></div><div class="sg-bar"><i style="width:${i / qs.length * 100}%"></i></div>
+      <div class="qz-frage">${q.wf ? "Wahr oder falsch? " : ""}${q.q}</div>
+      <div class="qz-opts">${q.opts.map(o => `<button type="button" data-k="${o.k}">${o.t}</button>`).join("")}</div>
+      <div class="qz-ex"></div><div class="qz-weiter"></div>`;
+    $$(".qz-opts button", root).forEach(b => b.addEventListener("click", () => antwort(b)));
+  }
+  function antwort(b) {
+    const q = qs[i], k = +b.dataset.k, richtig = q.a ?? 0, ok = k === richtig;
+    if (ok) punkte++;
+    $$(".qz-opts button", root).forEach(x => { x.disabled = true; if (+x.dataset.k === richtig) x.classList.add("r"); });
+    if (!ok) b.classList.add("f");
+    const ex = $(".qz-ex", root); ex.innerHTML = `<b class="${ok ? "ok-t" : "no-t"}">${ok ? "Richtig!" : "Leider falsch."}</b> ${q.ex || ""}`; ex.classList.add("zeigen");
+    $(".qz-kopf span:last-child", root).textContent = "✓ " + punkte;
+    const w = document.createElement("button"); w.type = "button"; w.className = "knopf knopf-haupt klein"; w.textContent = i + 1 < qs.length ? "Weiter →" : "Ergebnis anzeigen";
+    w.addEventListener("click", () => { i++; zeige(); }); $(".qz-weiter", root).appendChild(w); w.focus();
+  }
+  function ende() {
+    const p = punkte / qs.length, ok = punkte >= (grenze || Math.ceil(qs.length * .7));
+    root.innerHTML = `<div class="ende"><div class="gross">${p === 1 ? "🏆" : ok ? "🎉" : "💪"}</div><h4>${punkte} von ${qs.length} richtig</h4><p>${p === 1 ? "Alles richtig – stark!" : ok ? "Sehr gut – Stempel verdient!" : `Für den Stempel brauchst du ${grenze || Math.ceil(qs.length * .7)} richtige. Probier es gleich nochmal!`}</p><button type="button" class="knopf knopf-haupt klein">Neue Runde ↻</button></div>`;
+    $(".ende button", root).addEventListener("click", start);
+    if (ok && station) geschafft(station);
+  }
+  start();
+}
+
+
+
+/* ================= Excel-Werkzeuge ================= */
+const eur = n => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+const zahl = n => Number.isInteger(n) ? n.toLocaleString("de-DE") : n.toLocaleString("de-DE", { maximumFractionDigits: 2 });
+const COLS = "ABCDEFGHIJ";
+// Blatt: Objekt {"C4": 24, ...}
+function wert(sheet, ref) { const v = sheet[ref.replace(/\$/g, "")]; return typeof v === "number" ? v : (v === undefined || v === "" ? 0 : v); }
+function bereich(a, b) {
+  a = a.replace(/\$/g, ""); b = b.replace(/\$/g, "");
+  const c1 = COLS.indexOf(a[0]), c2 = COLS.indexOf(b[0]), r1 = +a.slice(1), r2 = +b.slice(1), out = [];
+  for (let c = Math.min(c1, c2); c <= Math.max(c1, c2); c++) for (let r = Math.min(r1, r2); r <= Math.max(r1, r2); r++) out.push(COLS[c] + r);
+  return out;
+}
+const FN = {
+  SUMME: a => a.filter(x => typeof x === "number").reduce((s, x) => s + x, 0),
+  MIN: a => Math.min(...a.filter(x => typeof x === "number")),
+  MAX: a => Math.max(...a.filter(x => typeof x === "number")),
+  MITTELWERT: a => { const z = a.filter(x => typeof x === "number"); return z.reduce((s, x) => s + x, 0) / z.length; },
+  ANZAHL: a => a.filter(x => typeof x === "number").length
+};
+const ALIAS = { SUM: "SUMME", AVERAGE: "MITTELWERT", COUNT: "ANZAHL", MITTEL: "MITTELWERT" };
+// rechnet eine Formel; wirft Fehler mit verständlicher Meldung
+function rechne(f, sheet) {
+  let s = f.trim().toUpperCase().replace(/\s+/g, "");
+  if (!s.startsWith("=")) throw new Error("Eine Formel beginnt immer mit =");
+  s = s.slice(1);
+  if (!s) throw new Error("Nach dem = fehlt noch etwas.");
+  if (/[^A-Z0-9$:;,.+\-*/()%]/.test(s)) throw new Error("Da ist ein Zeichen, das Excel hier nicht versteht.");
+  const used = { fn: [], refs: [] };
+  s = s.replace(/([A-ZÄÖÜ]+)\(([^()]*)\)/g, (m, name, arg) => {
+    name = ALIAS[name] || name;
+    if (!FN[name]) throw new Error(`Die Funktion „${name}“ kenne ich nicht.`);
+    used.fn.push(name);
+    const teile = arg.split(/[;,]/).filter(Boolean); let vals = [];
+    teile.forEach(t => { const m2 = t.match(/^(\$?[A-J]\$?\d+):(\$?[A-J]\$?\d+)$/); if (m2) { used.refs.push(t); vals = vals.concat(bereich(m2[1], m2[2]).map(r => wert(sheet, r))); } else if (/^\$?[A-J]\$?\d+$/.test(t)) { used.refs.push(t); vals.push(wert(sheet, t)); } else throw new Error("In der Klammer steht ein Bereich wie E4:E8."); });
+    return "(" + FN[name](vals) + ")";
+  });
+  s = s.replace(/\$?[A-J]\$?\d+/g, r => { used.refs.push(r); const v = wert(sheet, r); if (typeof v !== "number") throw new Error(`In ${r.replace(/\$/g, "")} steht Text – damit kann Excel nicht rechnen.`); return "(" + v + ")"; });
+  s = s.replace(/(\d),(\d)/g, "$1.$2").replace(/%/g, "/100");
+  if (/[A-Z]/.test(s)) throw new Error("Da steht ein Wort, das Excel nicht kennt.");
+  let v; try { v = Function('"use strict";return (' + s + ")")(); } catch (e) { throw new Error("Die Formel ist unvollständig – schau dir die Klammern und Zeichen an."); }
+  if (!isFinite(v)) throw new Error("#DIV/0! – du teilst durch eine leere Zelle oder 0.");
+  return { v, used };
+}
+// Formel beim Ausfüllen um k Zeilen verschieben (relative Zeilen)
+const verschiebe = (f, k) => f.replace(/(\$?)([A-J])(\$?)(\d+)/gi, (m, d1, c, d2, r) => d1 + c.toUpperCase() + d2 + (d2 ? r : +r + k));
+function tabelle(sheet, cols, rows, opt = {}) {
+  let h = `<div class="xg-wrap"><table class="xg"><thead><tr><th></th>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>`;
+  rows.forEach(r => {
+    h += `<tr><th class="rn">${r}</th>`;
+    cols.forEach(c => {
+      const id = c + r, v = sheet[id], fmt = (opt.fmt && opt.fmt[c]) || (x => typeof x === "number" ? zahl(x) : x);
+      const kl = [typeof v === "number" ? "n" : "", (opt.kopf || []).includes(r) ? "h" : "", opt.klick ? "k" : ""].join(" ");
+      h += `<td class="${kl}" data-z="${id}">${v === undefined || v === "" ? "" : esc(fmt(v))}</td>`;
+    });
+    h += "</tr>";
+  });
+  return h + "</tbody></table></div>";
+}
+
+/* ---------- Station 2: Fenster ---------- */
+(function () {
+  const T = {
+    band: ["Menüband", "Register wie Start, Einfügen und Daten mit allen Befehlen."],
+    nf: ["Namenfeld", "Zeigt die Adresse der aktiven Zelle – hier C4."],
+    bl: ["Bearbeitungsleiste", "Zeigt den Inhalt der Zelle – bei einer Formel die Formel, nicht das Ergebnis."],
+    sp: ["Spaltenköpfe", "Spalten heißen A, B, C … (Buchstaben)."],
+    ze: ["Zeilenköpfe", "Zeilen heißen 1, 2, 3 … (Zahlen)."],
+    ze2: ["Aktive Zelle", "Die grün umrandete Zelle ist markiert – ihre Adresse steht im Namenfeld."],
+    reg: ["Blattregister", "Die Tabellenblätter der Arbeitsmappe. Doppelklick zum Umbenennen."],
+    st: ["Statusleiste", "Zeigt Summe, Anzahl und Mittelwert der markierten Zellen."]
+  };
+  const info = $("#winInfo"); let such = null, gefunden = 0;
+  function frage(m) { info.innerHTML = `<h4>🔍 Suchspiel (${such.i + 1}/${such.l.length})</h4><p class="bigq">Klicke auf: <strong>${T[such.l[such.i]][0]}</strong></p><p>${m || ""}</p>`; }
+  $$("#xlWin .hs").forEach(g => g.addEventListener("click", () => {
+    const t = g.dataset.t;
+    if (!such) { info.innerHTML = `<h4>${T[t][0]}</h4><p>${T[t][1]}</p><button type="button" class="knopf knopf-haupt klein" id="suchGo">Suchspiel starten 🔍</button>`; $("#suchGo").onclick = () => { such = { l: mischen(Object.keys(T)), i: 0 }; frage(); }; return; }
+    if (t === such.l[such.i]) { such.i++; if (such.i >= such.l.length) { info.innerHTML = `<h4>🏆 Alle gefunden!</h4><p>Du kennst das Excel-Fenster.</p>`; such = null; } else frage(`<b class="ok-t">Richtig!</b>`); }
+    else frage(`<b class="no-t">Das ist ${T[t][0]}.</b> Such weiter!`);
+  }));
+})();
+
+/* ---------- Station 2: Zell-Trainer ---------- */
+(function () {
+  const root = $("#zellTrainer"); let n = 0, ok = 0, auf;
+  const sheet = {}; const cols = ["A", "B", "C", "D", "E", "F"], rows = [1, 2, 3, 4, 5, 6, 7];
+  function neu() {
+    const art = n % 2 === 0 ? "zelle" : "bereich";
+    if (art === "zelle") { auf = { art, z: cols[Math.floor(Math.random() * 6)] + rows[Math.floor(Math.random() * 7)] }; }
+    else { const c1 = Math.floor(Math.random() * 4), c2 = c1 + 1 + Math.floor(Math.random() * 2), r1 = 1 + Math.floor(Math.random() * 4), r2 = r1 + 1 + Math.floor(Math.random() * 3); auf = { art, a: cols[c1] + r1, b: cols[c2] + r2, n: (c2 - c1 + 1) * (r2 - r1 + 1) }; }
+    zeichne();
+  }
+  function zeichne(m = "") {
+    root.innerHTML = `<div class="qz-kopf"><span>Auftrag ${n + 1}</span><span>✓ ${ok}</span></div>` +
+      (auf.art === "zelle" ? `<p class="auftrag">Klicke auf die Zelle <code>${auf.z}</code>.</p>` : `<p class="auftrag">Wie viele Zellen hat der Bereich <code>${auf.a}:${auf.b}</code>? Tipp: Klicke die Zellen zum Mitzählen an.</p><div class="rt">Anzahl: <input id="zt" inputmode="numeric" aria-label="Anzahl der Zellen"><button type="button" class="knopf knopf-haupt klein" id="ztOk">Prüfen</button></div>`) +
+      tabelle(sheet, cols, rows, { klick: true }) + `<div class="msg">${m}</div>`;
+    $$("td", root).forEach(td => td.addEventListener("click", () => {
+      if (auf.art === "zelle") { const r = td.dataset.z === auf.z; td.classList.add(r ? "ok" : "no"); if (r) { ok++; n++; weiter(`<b class="ok-t">Richtig – ${auf.z}!</b> Spalte ${auf.z[0]}, Zeile ${auf.z.slice(1)}.`); } else { $(".msg", root).innerHTML = `<b class="no-t">Das ist ${td.dataset.z}.</b> Zuerst der Buchstabe (Spalte), dann die Zahl (Zeile).`; } }
+      else td.classList.toggle("sel");
+    }));
+    if (auf.art === "bereich") { const go = () => { const v = +$("#zt", root).value; if (v === auf.n) { ok++; n++; zeigBereich(); weiter(`<b class="ok-t">Richtig – ${auf.n} Zellen!</b>`); } else $(".msg", root).innerHTML = `<b class="no-t">Nicht ganz.</b> Zähle Spalten × Zeilen.`; }; $("#ztOk", root).onclick = go; $("#zt", root).onkeydown = e => { if (e.key === "Enter") go(); }; }
+  }
+  function zeigBereich() { bereich(auf.a, auf.b).forEach(z => { const td = $(`td[data-z="${z}"]`, root); if (td) td.classList.add("sel"); }); }
+  function weiter(m) {
+    $(".msg", root).innerHTML = m; $(".qz-kopf span:last-child", root).textContent = "✓ " + ok;
+    if (ok >= 8) { geschafft(2); $(".msg", root).innerHTML += ` <button type="button" class="knopf knopf-neben klein" id="ztNeu">Weiter üben</button>`; $("#ztNeu", root).onclick = neu; return; }
+    setTimeout(neu, 1100);
+  }
+  neu();
+})();
+
+/* ---------- Station 3: Ausfüll-Quiz ---------- */
+const Z = (a, b) => `<span class="probe" style="font-family:inherit;font-size:1.05rem">${a}<br><small>${b}</small></span>`;
+quiz($("#fuellQuiz"), {
+  station: 3, anzahl: 9, grenze: 7,
+  fragen: [
+    { q: "In A1 steht „Montag“. Du ziehst A1 mit dem Ausfüllkästchen bis A3. Was steht in A3?", o: ["Mittwoch", "Montag", "Dienstag", "Freitag"], ex: "Wochentage werden zur Reihe: Montag, Dienstag, Mittwoch." },
+    { q: "In B1 steht die Zahl 7. Du ziehst B1 bis B4. Was steht in B4?", o: ["7", "10", "8", "28"], ex: "Eine einzelne Zahl wird kopiert." },
+    { q: "B1 = 5, B2 = 10. Du markierst beide und ziehst bis B4. Was steht in B4?", o: ["20", "10", "15", "5"], ex: "Zwei Zahlen geben den Abstand vor: 5, 10, 15, 20." },
+    { q: "In A1 steht „Jänner“. Du ziehst bis A4. Was steht in A4?", o: ["April", "Jänner", "März", "Februar"], ex: "Monate werden zur Reihe." },
+    { q: "In C2 steht „Hund“. Du ziehst bis C5. Was steht in C5?", o: ["Hund", "Hund4", "nichts", "Katze"], ex: "Ein normales Wort wird einfach kopiert." },
+    { q: "In E4 steht =C4*D4. Du ziehst bis E6. Welche Formel steht in E6?", o: ["=C6*D6", "=C4*D4", "=C5*D5", "=E6*D6"], ex: "Relative Bezüge passen sich an: zwei Zeilen tiefer → C6 und D6." },
+    { q: "Du willst Montag bis Freitag ohne Wochenende. Wie ziehst du?", o: ["Mit der rechten Maustaste → „Wochentage ausfüllen“", "Mit gedrückter Strg-Taste", "Doppelklick auf die Zelle", "Das geht nicht"], ex: "Rechte Maustaste ziehen und „Wochentage ausfüllen“ wählen." },
+    { q: "Woran erkennst du eine Zelle mit Notiz?", o: ["Rotes Dreieck rechts oben", "Grünes Dreieck links oben", "Fette Schrift", "Gelbe Füllfarbe"], ex: "Ein rotes Dreieck rechts oben zeigt eine Notiz." },
+    { q: "Wie benennst du ein Tabellenblatt am schnellsten um?", o: ["Doppelklick auf das Blattregister", "Strg + S", "Doppelklick auf A1", "Entf drücken"], ex: "Doppelklick aufs Register, Namen tippen, Enter." },
+    { q: "Ein Tabellenblatt wurde gelöscht. Hilft Strg + Z?", o: ["Nein, das geht nicht rückgängig", "Ja, immer", "Nur am Mac", "Nur wenn es leer war"], ex: "Gelöschte Blätter kommen nicht zurück – vorher zweimal schauen!" },
+    { q: "Wie tippst du den Preis 69,90 € richtig ein?", o: ["69,90", "69.90", "69,90 Euro", "€69,90"], ex: "Nur die Zahl mit Komma – das €-Zeichen kommt über das Format." }
+  ]
+});
+
+/* ---------- Station 4: Formel-Trainer ---------- */
+(function () {
+  const root = $("#formelTrainer");
+  const S = { A3: "Artikel", B3: "Menge", C3: "Preis", D3: "Netto", A4: "Hundebett", B4: 11, C4: 49.9, A5: "Nagerheu", B5: 58, C5: 3.9, A6: "Kratzbaum", B6: 6, C6: 69.9, A7: "Leckerli", B7: 72, C7: 3.5 };
+  const A = [
+    { z: "D4", t: "Berechne in <code>D4</code> den Nettobetrag (Menge × Preis).", soll: s => s.B4 * s.C4, refs: ["B4", "C4"] },
+    { z: "D5", t: "Berechne in <code>D5</code> den Nettobetrag für das Nagerheu.", soll: s => s.B5 * s.C5, refs: ["B5", "C5"] },
+    { z: "E4", t: "Wie viel kosten 2 Hundebetten mehr? Rechne in <code>E4</code>: (Menge + 2) × Preis. Klammern!", soll: s => (s.B4 + 2) * s.C4, refs: ["B4", "C4"] },
+    { z: "B9", t: "Rechne in <code>B9</code>: Wie viele Stück sind es insgesamt? (B4 bis B7 addieren – mit Plus)", soll: s => s.B4 + s.B5 + s.B6 + s.B7, refs: ["B4", "B5", "B6", "B7"] },
+    { z: "E6", t: "Wie viel kostet ein Kratzbaum pro Stück, wenn du den Preis durch 2 teilst (Aktion „halber Preis“)? Rechne in <code>E6</code>.", soll: s => s.C6 / 2, refs: ["C6"] }
+  ];
+  let i = 0;
+  function zeige(m = "") {
+    const a = A[i], sh = { ...S }; for (let k = 0; k < i; k++) sh[A[k].z] = A[k].soll(S);
+    root.innerHTML = `<div class="qz-kopf"><span>Auftrag ${Math.min(i + 1, A.length)} von ${A.length}</span><span>${i >= A.length ? "🏆" : ""}</span></div>` +
+      (a ? `<p class="auftrag">${a.t}</p><div class="fx"><span class="nf">${a.z}</span><b>fx</b><input id="fIn" placeholder="=..." autocomplete="off" spellcheck="false" aria-label="Formel"><button type="button" class="knopf knopf-haupt klein" id="fOk">Enter ↵</button></div>` : `<p class="auftrag">🏆 Alle Formeln richtig! Du rechnest wie ein Profi.</p>`) +
+      tabelle(sh, ["A", "B", "C", "D", "E"], [3, 4, 5, 6, 7, 8, 9], { kopf: [3] }) + `<div class="msg">${m}</div>`;
+    if (a) { const td = $(`td[data-z="${a.z}"]`, root); td.classList.add("ziel"); const inp = $("#fIn", root); inp.focus({ preventScroll: true }); const go = () => pruefe(inp.value); $("#fOk", root).onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); }; }
+    else { geschafft(4); const b = document.createElement("button"); b.type = "button"; b.className = "knopf knopf-neben klein"; b.textContent = "Nochmal ↻"; b.onclick = () => { i = 0; zeige(); }; $(".msg", root).appendChild(b); }
+  }
+  function pruefe(f) {
+    const a = A[i]; const sh = { ...S };
+    try {
+      const r = rechne(f, sh);
+      if (!r.used.refs.length) return $(".msg", root).innerHTML = `<b class="no-t">Ergebnis stimmt vielleicht – aber verwende Zelladressen statt Zahlen!</b> Sonst rechnet Excel bei Änderungen nicht neu.`;
+      if (Math.abs(r.v - a.soll(S)) < 0.005) { i++; zeige(`<b class="ok-t">Richtig!</b> Ergebnis: ${zahl(Math.round(r.v * 100) / 100)}`); }
+      else $(".msg", root).innerHTML = `<b class="no-t">Excel rechnet ${zahl(Math.round(r.v * 100) / 100)} – das ist nicht das gesuchte Ergebnis.</b> Prüfe die Zelladressen.`;
+    } catch (e) { $(".msg", root).innerHTML = `<b class="no-t">${esc(e.message)}</b>`; }
+  }
+  zeige();
+})();
+
+/* ---------- Station 5: Funktions-Trainer ---------- */
+(function () {
+  const root = $("#funkTrainer");
+  const S = { A3: "Artikel", B3: "Netto", A4: "Hundefutter", B4: 837.6, A5: "Katzenstreu", B5: 490.2, A6: "Hundeleine", B6: 715.2, A7: "Vogelfutter", B7: 254.8, A8: "Nagerheu", B8: 226.2, A9: "Summe", B9: 2524 };
+  const A = [
+    { z: "D4", t: "Höchster Nettobetrag in <code>D4</code>", fn: "MAX", soll: 837.6 },
+    { z: "D5", t: "Niedrigster Nettobetrag in <code>D5</code>", fn: "MIN", soll: 226.2 },
+    { z: "D6", t: "Durchschnitt in <code>D6</code> – ohne die Summenzeile!", fn: "MITTELWERT", soll: 504.8 },
+    { z: "D7", t: "Anzahl der Artikel in <code>D7</code> (zähle die Beträge B4:B8)", fn: "ANZAHL", soll: 5 },
+    { z: "D8", t: "Summe der Nettobeträge in <code>D8</code> (zur Kontrolle von B9)", fn: "SUMME", soll: 2524 }
+  ];
+  let i = 0;
+  function zeige(m = "") {
+    const a = A[i], sh = { ...S, C4: "Max", C5: "Min", C6: "Schnitt", C7: "Anzahl", C8: "Summe" }; for (let k = 0; k < i; k++) sh[A[k].z] = A[k].soll;
+    root.innerHTML = `<div class="qz-kopf"><span>Auftrag ${Math.min(i + 1, 5)} von 5</span></div>` +
+      (a ? `<p class="auftrag">${a.t}</p><div class="fx"><span class="nf">${a.z}</span><b>fx</b><input id="fnIn" placeholder="=FUNKTION(B4:B8)" autocomplete="off" spellcheck="false" aria-label="Formel"><button type="button" class="knopf knopf-haupt klein" id="fnOk">Enter ↵</button></div>` : `<p class="auftrag">🏆 Alle fünf Funktionen sitzen!</p>`) +
+      tabelle(sh, ["A", "B", "C", "D"], [3, 4, 5, 6, 7, 8, 9], { kopf: [3, 9], fmt: { B: x => typeof x === "number" ? eur(x) : x, D: x => typeof x === "number" ? (Number.isInteger(x) && x < 10 ? x : eur(x)) : x } }) + `<div class="msg">${m}</div>`;
+    if (a) { $(`td[data-z="${a.z}"]`, root).classList.add("ziel"); const inp = $("#fnIn", root); inp.focus({ preventScroll: true }); const go = () => pruefe(inp.value); $("#fnOk", root).onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); }; }
+    else { geschafft(5); const b = document.createElement("button"); b.type = "button"; b.className = "knopf knopf-neben klein"; b.textContent = "Nochmal ↻"; b.onclick = () => { i = 0; zeige(); }; $(".msg", root).appendChild(b); }
+  }
+  function pruefe(f) {
+    const a = A[i];
+    try {
+      const r = rechne(f, S);
+      if (!r.used.fn.includes(a.fn)) return $(".msg", root).innerHTML = `<b class="no-t">Verwende die Funktion ${a.fn}.</b>`;
+      if (r.used.refs.some(x => /9/.test(x.replace(/\$/g, "").slice(1)))) return $(".msg", root).innerHTML = `<b class="no-t">Achtung: Du hast die Summenzeile (Zeile 9) mitmarkiert!</b> Nimm nur B4:B8.`;
+      if (Math.abs(r.v - a.soll) < 0.005) { i++; zeige(`<b class="ok-t">Richtig!</b> ${a.fn} ergibt ${a.fn === "ANZAHL" ? r.v : eur(r.v)}.`); }
+      else $(".msg", root).innerHTML = `<b class="no-t">Ergebnis ${zahl(Math.round(r.v * 100) / 100)} – prüfe den Bereich.</b>`;
+    } catch (e) { $(".msg", root).innerHTML = `<b class="no-t">${esc(e.message)}</b>`; }
+  }
+  zeige();
+})();
+
+/* ---------- Station 6: Bezugs-Trainer ---------- */
+(function () {
+  const root = $("#bezugTrainer");
+  const S = { A3: "Artikel", B3: "Netto", C3: "USt", D3: "Anteil", A4: "Futter", B4: 837.6, A5: "Streu", B5: 490.2, A6: "Leine", B6: 715.2, A7: "Napf", B7: 368.9, A8: "Summe", B8: 2411.9, A10: "USt-Satz", B10: 0.2 };
+  const A = [
+    { z: "C4", spalte: "C", t: "Berechne in <code>C4</code> die USt (Netto × USt-Satz aus <code>B10</code>). Die Formel wird danach automatisch bis C7 <strong>ausgefüllt</strong>.", soll: r => S["B" + r] * 0.2, fehl: "Beim Ausfüllen wurde aus B10 → B11, B12 … – die sind leer, also 0! Setze Dollarzeichen: $B$10" },
+    { z: "D4", spalte: "D", t: "Berechne in <code>D4</code> den Anteil am Netto (Netto ÷ Summe in <code>B8</code>). Auch diese Formel wird bis D7 ausgefüllt.", soll: r => S["B" + r] / 2411.9, fehl: "Beim Ausfüllen wurde aus B8 → B9, B10 … – darum stimmt es nicht. Die Summe braucht Dollarzeichen: $B$8" }
+  ];
+  let i = 0, fertigWerte = {};
+  function zeige(m = "", filled = {}) {
+    const a = A[i], sh = { ...S, ...fertigWerte, ...filled };
+    root.innerHTML = `<div class="qz-kopf"><span>Auftrag ${Math.min(i + 1, 2)} von 2</span></div>` +
+      (a ? `<p class="auftrag">${a.t}</p><div class="fx"><span class="nf">${a.z}</span><b>fx</b><input id="bIn" placeholder="=..." autocomplete="off" spellcheck="false" aria-label="Formel"><button type="button" class="knopf knopf-haupt klein" id="bOk">Enter und ausfüllen ↓</button></div>` : `<p class="auftrag">🏆 Du weißt, wann du Dollarzeichen brauchst!</p>`) +
+      tabelle(sh, ["A", "B", "C", "D"], [3, 4, 5, 6, 7, 8, 9, 10], { kopf: [3], fmt: { B: x => typeof x === "number" ? (x < 1 ? Math.round(x * 100) + " %" : eur(x)) : x, C: x => typeof x === "number" ? eur(x) : x, D: x => typeof x === "number" ? (x * 100).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " %" : x } }) + `<div class="msg">${m}</div>`;
+    if (a) { $(`td[data-z="${a.z}"]`, root).classList.add("ziel"); const inp = $("#bIn", root); const go = () => pruefe(inp.value); $("#bOk", root).onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); }; }
+    else { geschafft(6); }
+  }
+  function pruefe(f) {
+    const a = A[i], filled = {}, formeln = []; let alle = true;
+    try {
+      for (let r = 4; r <= 7; r++) {
+        const fr = verschiebe(f, r - 4); formeln.push(`${a.spalte}${r}: <code>${esc(fr.toUpperCase())}</code>`);
+        const res = rechne(fr, S); filled[a.spalte + r] = res.v;
+        if (Math.abs(res.v - a.soll(r)) > 0.0005) alle = false;
+      }
+      if (!rechne(f, S).used.refs.length) return zeige(`<b class="no-t">Verwende Zelladressen statt Zahlen.</b>`);
+      if (alle) { i++; Object.assign(fertigWerte, filled); zeige(`<b class="ok-t">Perfekt ausgefüllt!</b><br>${formeln.join(" · ")}`, filled); }
+      else if (Math.abs(filled[a.spalte + 4] - a.soll(4)) < 0.0005) zeige(`<b class="no-t">Die erste Zeile stimmt, aber beim Ausfüllen geht es schief.</b> ${a.fehl}<br>${formeln.join(" · ")}`, filled);
+      else zeige(`<b class="no-t">Schon die erste Formel stimmt nicht.</b> Prüfe, welche Zellen du verwendest.`, filled);
+    } catch (e) { zeige(`<b class="no-t">${esc(e.message)}</b><br>${formeln.join(" · ")}`, filled); }
+  }
+  zeige();
+})();
+
+/* ---------- Station 7: Prozent-Trainer ---------- */
+(function () {
+  const root = $("#prozTrainer"); let serie = 0, auf;
+  const R = a => a[Math.floor(Math.random() * a.length)];
+  function neu() {
+    const typ = R(["ust", "brutto", "anteil", "rabatt", "netto"]);
+    if (typ === "ust") { const n = R([20, 30, 40, 50, 60, 80, 120, 150, 200, 250]); auf = { q: `Ein Artikel kostet <strong>${n} €</strong> netto. Wie hoch ist die <strong>USt (20 %)</strong>?`, a: n * .2, e: "€", ex: `${n} × 20 % = ${zahl(n * .2)} €` }; }
+    if (typ === "brutto") { const n = R([10, 25, 40, 50, 75, 90, 100, 300]); auf = { q: `Netto <strong>${n} €</strong>, USt 20 %. Wie hoch ist der <strong>Bruttopreis</strong>?`, a: n * 1.2, e: "€", ex: `USt = ${zahl(n * .2)} €, Brutto = ${n} + ${zahl(n * .2)} = ${zahl(n * 1.2)} €` }; }
+    if (typ === "anteil") { const s = R([200, 400, 500, 800, 1000]), t = s * R([.1, .2, .25, .4, .5]); auf = { q: `Ein Artikel bringt <strong>${t} €</strong>, alle zusammen <strong>${s} €</strong>. Wie viel <strong>Prozent</strong> ist das?`, a: t / s * 100, e: "%", ex: `${t} ÷ ${s} = ${zahl(t / s)} → ${zahl(t / s * 100)} %` }; }
+    if (typ === "rabatt") { const p = R([20, 40, 50, 80, 100, 60]), r = R([10, 20, 25, 50]); auf = { q: `Preis <strong>${p} €</strong>, Rabatt <strong>${r} %</strong>. Wie hoch ist der <strong>Aktionspreis</strong>?`, a: p - p * r / 100, e: "€", ex: `Rabatt = ${p} × ${r} % = ${zahl(p * r / 100)} €, Aktionspreis = ${p} − ${zahl(p * r / 100)} = ${zahl(p - p * r / 100)} €` }; }
+    if (typ === "netto") { const m = R([3, 4, 5, 6, 8, 10, 12]), p = R([2.5, 4, 9.9, 12, 15, 19.9]); auf = { q: `<strong>${m} Stück</strong> zu je <strong>${zahl(p)} €</strong>. Wie hoch ist der <strong>Nettobetrag</strong>?`, a: m * p, e: "€", ex: `${m} × ${zahl(p)} = ${zahl(m * p)} €` }; }
+    zeige();
+  }
+  function zeige(m = "") {
+    root.innerHTML = `<div class="qz-kopf"><span>Serie: ${serie} von 5</span><span>${serie >= 5 ? "🏆" : ""}</span></div><p class="bigq">${auf.q}</p>
+      <div class="rt"><input id="pIn" inputmode="decimal" aria-label="Ergebnis"> ${auf.e} <button type="button" class="knopf knopf-haupt klein" id="pOk">Prüfen</button></div>
+      <div class="serie">${[0, 1, 2, 3, 4].map(k => `<i class="${k < serie ? "ok" : ""}">${k < serie ? "✓" : ""}</i>`).join("")}</div><div class="msg">${m}</div>`;
+    const inp = $("#pIn", root); const go = () => pruefe(inp.value); $("#pOk", root).onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); };
+  }
+  function pruefe(v) {
+    const x = parseFloat(String(v).replace(/[€%\s]/g, "").replace(/\./g, "").replace(",", "."));
+    if (isNaN(x)) return $(".msg", root).innerHTML = `<b class="no-t">Gib eine Zahl ein.</b>`;
+    if (Math.abs(x - auf.a) < 0.006) { serie++; if (serie >= 5) geschafft(7); const alt = auf; neu(); $(".msg", root).innerHTML = `<b class="ok-t">Richtig!</b> ${alt.ex}`; }
+    else { serie = 0; const alt = auf; neu(); $(".msg", root).innerHTML = `<b class="no-t">Leider falsch.</b> Lösung: ${alt.ex}. Die Serie beginnt neu.`; }
+  }
+  neu();
+})();
+
+/* ---------- Station 8: Zahl oder Text, Format-Quiz ---------- */
+sortierspiel($("#zahlText"), {
+  kat: [{ id: "z", name: "Zahl", info: "Excel kann damit rechnen", farbe: "#d7f0df" }, { id: "t", name: "Text", info: "Excel kann damit nicht rechnen", farbe: "#ffe2b5" }],
+  karten: [
+    { t: "69,90", k: "z", ex: "Dezimalzahl mit Komma." }, { t: "8 kg", k: "t", ex: "Zahl mit Einheit getippt = Text." }, { t: "24.12.2026", k: "z", ex: "Ein Datum ist für Excel eine Zahl." },
+    { t: "1100 Wien", k: "t", ex: "Postleitzahl + Ort = Text." }, { t: "15 %", k: "z", ex: "Prozent ist eine Zahl (0,15)." }, { t: "Leckerli", k: "t", ex: "Ein Wort ist Text." },
+    { t: "48 Stk.", k: "t", ex: "Mit „Stk.“ getippt = Text. Besser: Format 0 \"Stk.\"" }, { t: "3,5", k: "z", ex: "Zahl." }, { t: "0664 1234567", k: "t", ex: "Mit Leerzeichen und führender 0 – Text." }, { t: "1.200", k: "z", ex: "Tausenderpunkt – Excel erkennt 1200." }
+  ]
+});
+const PZ = (wert, fmt) => `<span class="probe" style="font-family:inherit;font-size:1rem">Wert in der Zelle: <code>${wert}</code> · Format: <strong>${fmt}</strong></span>`;
+quiz($("#formatQuiz"), {
+  station: 8, anzahl: 8, grenze: 6,
+  fragen: [
+    { q: "Was zeigt Excel an?" + PZ("0,2", "Prozent"), o: ["20 %", "0,2 %", "2 %", "200 %"], ex: "0,2 = 20 %." },
+    { q: "Du tippst zuerst 20, dann formatierst du als Prozent. Was erscheint?", o: ["2000 %", "20 %", "0,2 %", "2 %"], ex: "Die Prozent-Falle: Excel rechnet 20 × 100 %." },
+    { q: "Was zeigt Excel an?" + PZ("48", 'Benutzerdefiniert 0 "Stk."'), o: ["48 Stk.", "48", "Stk. 48", "48,00 Stk."], ex: "Das Format hängt „Stk.“ an – der Wert bleibt 48." },
+    { q: "Was zeigt Excel an?" + PZ("69,9", "Währung"), o: ["69,90 €", "69,9", "70 €", "€ 69,9"], ex: "Währung zeigt 2 Dezimalstellen und das €-Zeichen." },
+    { q: "Was zeigt Excel an?" + PZ("0,1375", "Prozent, 1 Dezimalstelle"), o: ["13,8 %", "0,1 %", "13,75 %", "14 %"], ex: "13,75 % auf eine Stelle gerundet angezeigt: 13,8 %." },
+    { q: "In einer Zelle steht ####. Was bedeutet das?", o: ["Die Spalte ist zu schmal", "Die Formel ist falsch", "Die Datei ist kaputt", "Text statt Zahl"], ex: "Doppelklick auf die Spaltengrenze macht sie breit genug." },
+    { q: "Eine Zelle zeigt 3,00 €, der Wert ist 2,996. Womit rechnet Excel?", o: ["Mit 2,996", "Mit 3,00", "Mit 3", "Gar nicht"], ex: "Das Format ändert nur die Anzeige, nicht den Wert." },
+    { q: "Wie öffnest du das Fenster „Zellen formatieren“?", o: ["Strg + 1", "Strg + F", "Strg + D", "F4"], ex: "Strg + 1 – dort findest du auch „Benutzerdefiniert“." },
+    { q: "Wo stehen Zahlen in einer Zelle, wenn du nichts änderst?", o: ["rechtsbündig", "linksbündig", "zentriert", "oben"], ex: "Zahlen rechts, Text links – so erkennst du Text-Zahlen." },
+    { q: "Was zeigt Excel an?" + PZ("1234,5", "Zahl, Tausendertrennzeichen, 2 Dezimalstellen"), o: ["1.234,50", "1234,5", "1.234,5 €", "1.235"], ex: "Tausenderpunkt und zwei Dezimalstellen." }
+  ]
+});
+
+/* ---------- Station 9: Diagramm ---------- */
+(function () {
+  const T = { titel: ["Diagrammtitel", "Diagramm anklicken → + (Diagrammelemente) → Diagrammtitel. Text direkt anklicken und ändern."], yachse: ["Achsentitel (vertikal)", "+ → Achsentitel. Beschreibt die Werte, z. B. „Euro“."],
+    xachse: ["Achsentitel (horizontal)", "+ → Achsentitel. Beschreibt die Kategorien, z. B. „Artikel“."], saeule: ["Datenreihe (Säulen)", "Die Werte als Säulen. Rechte Maustaste → Datenreihen formatieren für die Farbe."],
+    beschr: ["Datenbeschriftungen", "+ → Datenbeschriftungen. Zeigt die Werte direkt an – beim Kreis auch in Prozent."], kat: ["Kategorien (Rubriken)", "Die Artikelnamen aus der markierten Spalte."],
+    legende: ["Legende", "+ → Legende ein/aus, Position z. B. unten. Bei nur einer Datenreihe oft unnötig."] };
+  $$("#diaSvg .hs").forEach(g => g.addEventListener("click", e => { e.stopPropagation(); const t = T[g.dataset.t]; $("#diaInfo").innerHTML = `<h4>${t[0]}</h4><p>${t[1]}</p>`; }));
+})();
+sortierspiel($("#diaSort"), {
+  station: 9,
+  kat: [{ id: "s", name: "Säulen / Balken", info: "Werte vergleichen", farbe: "#d7f0df" }, { id: "k", name: "Kreis", info: "Anteile von 100 %", farbe: "#ffe2b5" }, { id: "l", name: "Linie", info: "Entwicklung über die Zeit", farbe: "#c9b6ff" }],
+  karten: [
+    { t: "Umsatz der 14 Artikel vergleichen", k: "s" }, { t: "Wie teilt sich der Gesamtumsatz auf die Artikel auf?", k: "k" }, { t: "Temperatur von Jänner bis Dezember", k: "l" },
+    { t: "Anteil der Zahlungsarten (bar, Karte, online)", k: "k" }, { t: "Netto und Brutto je Artikel nebeneinander", k: "s" }, { t: "Besucherzahlen der letzten 10 Jahre", k: "l" },
+    { t: "Welche Klasse hat am meisten gesammelt?", k: "s" }, { t: "Wie viel Prozent der Klasse fahren mit Bus, U-Bahn, Rad?", k: "k" }
+  ]
+});
+
+/* ---------- Station 10: Listen ---------- */
+quiz($("#listQuiz"), {
+  station: 10, anzahl: 6, grenze: 5,
+  fragen: [
+    { q: "Welche Zelle klickst du an, um die Zeilen 1–4 und die Spalten A–C zu fixieren?", o: ["D5", "C4", "A1", "E5"], ex: "Die Zelle unter und rechts vom fixen Bereich: D5." },
+    { q: "Was passiert mit Zeilen, die ein Filter nicht anzeigt?", o: ["Sie sind nur ausgeblendet", "Sie werden gelöscht", "Sie kommen ans Ende", "Sie werden rot"], ex: "Mit Daten → Löschen siehst du wieder alle." },
+    { q: "Was klickst du vor dem Sortieren an?", o: ["Eine Zelle in der Liste", "Die ganze Spalte", "Nur die Überschrift", "Die Zeilennummer"], ex: "Dann erkennt Excel die ganze Liste und die Zeilen bleiben zusammen." },
+    { q: "Mit welchem Tastenkürzel schaltest du den Filter ein?", o: ["Strg + Umschalt + L", "Strg + F", "Strg + L", "Alt + F"], ex: "Strg + Umschalt + L oder Daten → Filtern." },
+    { q: "Zwei Häkchen in derselben Filterspalte (Wien und Tirol) bedeuten …", o: ["Wien oder Tirol", "Wien und Tirol gleichzeitig", "keines von beiden", "nur Wien"], ex: "Mehrere Häkchen in einer Spalte = „oder“." },
+    { q: "Woran erkennst du, dass gefiltert ist?", o: ["Blaue Zeilennummern und ein Trichter", "Rote Zellen", "Die Datei heißt anders", "Gar nicht"], ex: "Blaue, nicht fortlaufende Zeilennummern und ein Trichter beim Pfeil." },
+    { q: "Du sortierst nach Bundesland und innerhalb davon nach Umsatz. Was brauchst du?", o: ["Daten → Sortieren → Ebene hinzufügen", "Zwei Filter", "Strg + Z", "Fenster fixieren"], ex: "Mehrere Ebenen im Dialog Sortieren." }
+  ]
+});
+
+/* ---------- Station 11: Abschluss ---------- */
+quiz($("#endQuiz"), {
+  station: 11, anzahl: 15, grenze: 11,
+  fragen: [
+    { wf: true, q: "Der Bereich B2:C5 umfasst 8 Zellen.", a: 0, ex: "2 Spalten × 4 Zeilen = 8." },
+    { wf: true, q: "Der Bereich A1:D2 umfasst 6 Zellen.", a: 1, ex: "4 Spalten × 2 Zeilen = 8." },
+    { wf: true, q: "Ein Zellformat ändert den Wert in der Zelle.", a: 1, ex: "Nur die Anzeige ändert sich." },
+    { wf: true, q: "Text wird automatisch linksbündig angezeigt.", a: 0, ex: "Text links, Zahlen rechts." },
+    { wf: true, q: "Tippst du 20 und formatierst als Prozent, erscheint 20 %.", a: 1, ex: "Es erscheint 2000 % – richtig wäre 0,2." },
+    { wf: true, q: "Mit F4 setzt du in einer Formel die Dollarzeichen.", a: 0, ex: "F4 macht aus A1 → $A$1." },
+    { wf: true, q: "ANZAHL zählt auch Zellen mit Text.", a: 1, ex: "ANZAHL zählt nur Zahlen." },
+    { wf: true, q: "Für Anteile von 100 % passt ein Kreisdiagramm.", a: 0, ex: "Kreis = Aufteilung eines Ganzen." },
+    { wf: true, q: "Das Namenfeld zeigt die Adresse der aktiven Zelle.", a: 0, ex: "Links neben der Bearbeitungsleiste." },
+    { wf: true, q: "In der Bearbeitungsleiste siehst du bei einer Formel nur das Ergebnis.", a: 1, ex: "Dort steht die Formel, in der Zelle das Ergebnis." },
+    { wf: true, q: "Eine Notiz erkennst du an einem roten Dreieck rechts oben.", a: 0, ex: "Richtig – Maus darüber zeigt die Notiz." },
+    { wf: true, q: "Eine einzelne Zahl wird mit dem Ausfüllkästchen zur Reihe 1, 2, 3.", a: 1, ex: "Eine einzelne Zahl wird kopiert." },
+    { wf: true, q: "Ein gelöschtes Tabellenblatt holst du mit Strg + Z zurück.", a: 1, ex: "Das geht nicht rückgängig." },
+    { wf: true, q: "Für die Entwicklung über mehrere Monate passt ein Liniendiagramm.", a: 0, ex: "Linie = Verlauf über die Zeit." },
+    { q: "Ein Artikel kostet 50 € netto. USt (20 %) und Brutto?", o: ["USt 10 € · Brutto 60 €", "USt 10 € · Brutto 40 €", "USt 20 € · Brutto 70 €", "USt 2 € · Brutto 52 €"], ex: "50 × 20 % = 10 €, 50 + 10 = 60 €." },
+    { q: "Ein Artikel kostet 80 € netto. USt (20 %) und Brutto?", o: ["USt 16 € · Brutto 96 €", "USt 16 € · Brutto 64 €", "USt 20 € · Brutto 100 €", "USt 4 € · Brutto 84 €"], ex: "80 × 20 % = 16 €, 80 + 16 = 96 €." },
+    { q: "Du kopierst =E4*C20 von F4 nach F5. Was steht in F5?", o: ["=E5*C21", "=E4*C20", "=E5*C20", "=F5*C21"], ex: "Beide Bezüge sind relativ – darum ist C21 leer und das Ergebnis 0." },
+    { q: "Welche Formel ist für die USt richtig, wenn sie ausgefüllt wird?", o: ["=E4*$C$20", "=E4*C20", "=$E$4*C20", "=E4*20"], ex: "Der USt-Satz gilt für alle Zeilen → $C$20." },
+    { q: "Du kopierst =E4/E18 von H4 nach H5. Was passiert?", o: ["=E5/E19 → #DIV/0!", "=E5/E18 → richtig", "=E4/E18 → gleiches Ergebnis", "Fehlermeldung beim Kopieren"], ex: "E19 ist leer – Division durch 0. Richtig wäre $E$18." },
+    { q: "Welche Eingabe speichert Excel als Text?", o: ["8 kg", "3,90", "24.12.2026", "15 %"], ex: "Zahl mit Einheit = Text." },
+    { q: "Welche Funktion berechnet den Durchschnitt?", o: ["MITTELWERT", "ANZAHL", "SUMME", "MAX"], ex: "=MITTELWERT(E4:E17)" },
+    { q: "Warum nimmt man =C4*D4 statt =24*34,9?", o: ["Das Ergebnis passt sich bei Änderungen automatisch an", "Es sieht schöner aus", "Zahlen sind in Formeln verboten", "Sonst wird nicht gespeichert"], ex: "Mit Zelladressen rechnet Excel bei jeder Änderung neu – und du kannst ausfüllen." },
+    { q: "In A4 steht „Montag“, B4 = 4, B5 = 8. Du ziehst A4 bis A6 und B4:B5 bis B6. Was steht in Zeile 6?", o: ["A6: Mittwoch · B6: 12", "A6: Montag · B6: 8", "A6: Dienstag · B6: 12", "A6: Mittwoch · B6: 4"], ex: "Wochentage → Reihe, zwei Zahlen → Abstand 4." },
+    { q: "Wie bekommst du „48 Stk.“ angezeigt, ohne dass Excel das Rechnen verlernt?", o: ['Benutzerdefiniertes Format 0 "Stk."', "„48 Stk.“ eintippen", "Notiz einfügen", "Spalte breiter machen"], ex: "Format statt Eintippen – der Wert bleibt eine Zahl." },
+    { q: "Wie verschiebst du ein Diagramm auf ein eigenes Blatt?", o: ["Diagrammentwurf → Diagramm verschieben → Neues Blatt", "Strg + X und Strg + V in A1", "Rechte Maustaste aufs Register → Verschieben", "Gar nicht"], ex: "Im Dialog „Diagramm verschieben“ den Namen eingeben." },
+    { q: "Was berechnest du mit =E4/$E$18?", o: ["Den Anteil am Gesamtumsatz", "Die USt", "Den Bruttobetrag", "Den Rabatt"], ex: "Teil ÷ Summe = Anteil, als Prozent formatieren." }
+  ]
+});
+
+zeichnePass();
+</script>
+</body>
+</html>
