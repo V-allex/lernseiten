@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz: Das EVA-Prinzip in Wirtschaft & Informatik</title>
+<link rel="icon" type="image/png" href="../../bilder/favicon.png">
+  <style>
+    :root {
+      --primary: #251919;
+      --primary-hover: #251919;
+      --primary-light: #fff1dc;
+      --accent-e: #5c4b48;
+      --accent-v: #d97706;
+      --accent-a: #059669;
+      --success: #16a34a;
+      --error: #dc2626;
+      --bg: #fff1dc;
+      --card-bg: #ffffff;
+      --text: #251919;
+      --text-muted: #5c4b48;
+      --border: #fff1dc;
+      --border-focus: #5c4b48;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Card styling */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    header.quiz-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* EVA Visual mini banner */
+    .eva-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .eva-step {
+      padding: 10px 6px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .step-e { background: #fff1dc; color: #5c4b48; border: 1px solid #ffe2b5; }
+    .step-v { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .step-a { background: #d1fae5; color: #251919; border: 1px solid #a7f3d0; }
+
+    /* Inputs */
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(30, 58, 138, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #fff1dc;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #fff1dc;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background: #15803d;
+    }
+
+    /* Quiz Flow */
+    .progress-bar-container {
+      background: #fff1dc;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #5c4b48, #5c4b48);
+      width: 10%;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .points-tag {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      border: 1px solid #fde68a;
+    }
+
+    .question-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      color: #251919;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .option-card:hover {
+      border-color: #ffe2b5;
+      background: #fff1dc;
+    }
+
+    .option-card.selected {
+      border-color: var(--border-focus);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    }
+
+    .option-radio {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #5c4b48;
+      border-radius: 50%;
+      margin-right: 12px;
+      display: grid;
+      place-content: center;
+      flex-shrink: 0;
+      transition: 0.2s border-color;
+    }
+
+    .option-radio::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      transform: scale(0);
+      transition: 0.15s transform ease-in-out;
+      background: var(--primary);
+    }
+
+    .option-card.selected .option-radio {
+      border-color: var(--primary);
+    }
+
+    .option-card.selected .option-radio::before {
+      transform: scale(1);
+    }
+
+    .option-text {
+      font-size: 0.96rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Result View */
+    .result-score-box {
+      text-align: center;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, #251919 0%, #5c4b48 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    .result-score-box h2 {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .score-percent {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .score-fraction {
+      font-size: 1.1rem;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .feedback-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: 700;
+      font-size: 0.9rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .student-meta-summary {
+      background: #fff1dc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .review-item.correct {
+      border-left: 5px solid var(--success);
+    }
+
+    .review-item.incorrect {
+      border-left: 5px solid var(--error);
+    }
+
+    .review-q-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .review-status {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .status-correct {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status-incorrect {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .review-answer-row {
+      font-size: 0.88rem;
+      margin: 4px 0;
+    }
+
+    .review-explanation {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: #fff1dc;
+      font-size: 0.85rem;
+      color: #251919;
+    }
+
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .print-tip {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* Print / PDF Stylesheet */
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        color: #000000 !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      .card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      #screen-start, #screen-quiz, .action-group, .print-tip, .nav-buttons {
+        display: none !important;
+      }
+
+      #screen-result {
+        display: block !important;
+      }
+
+      .result-score-box {
+        background: #fff1dc !important;
+        color: #000000 !important;
+        border: 2px solid #251919 !important;
+        padding: 16px !important;
+      }
+
+      .result-score-box h2 {
+        color: #251919 !important;
+      }
+
+      .score-percent {
+        color: #251919 !important;
+      }
+
+      .feedback-pill {
+        background: #fff1dc !important;
+        color: #251919 !important;
+        border: 1px solid #ffe2b5 !important;
+      }
+
+      .review-item {
+        page-break-inside: avoid;
+        border: 1px solid #ffe2b5 !important;
+        margin-bottom: 10px !important;
+      }
+
+      .signature-block {
+        display: block !important;
+        margin-top: 30px;
+        page-break-inside: avoid;
+      }
+
+      .signature-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-top: 40px;
+      }
+
+      .signature-line {
+        border-top: 1px solid #000000;
+        text-align: center;
+        padding-top: 6px;
+        font-size: 0.85rem;
+      }
+    }
+
+    .signature-block {
+      display: none;
+    }
+
+    /* Small screens tweak */
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+      .card {
+        padding: 16px;
+      }
+      h1 {
+        font-size: 1.35rem;
+      }
+      .student-meta-summary {
+        grid-template-columns: 1fr;
+      }
+      .eva-banner {
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="vx-leiste" aria-label="Vallex Education">
+  <a class="vx-marke" href="../../index.html" aria-label="Vallex Education – Startseite"><img src="../../bilder/logo-icon.png" alt="" width="38" height="38"><span><strong>Vallex</strong><span>EDUCATION</span></span></a>
+  <a class="vx-zurueck" href="../index.html">← Computer-Grundlagen</a>
+</header>
+
+
+<div class="container">
+  
+  <!-- START SCREEN -->
+  <section id="screen-start" class="card">
+    <header class="quiz-header">
+      <span class="badge">1. Klasse HLW · Computer-Grundlagen</span>
+      <h1>Quiz: Das EVA-Prinzip</h1>
+      <p class="subtitle">Eingabe – Verarbeitung – Ausgabe in Wirtschaft und Praxis</p>
+    </header>
+
+    <div class="eva-banner">
+      <div class="eva-step step-e">E • Eingabe<br><span style="font-weight:400; font-size:0.75rem;">Input & Sensoren</span></div>
+      <div class="eva-step step-v">V • Verarbeitung<br><span style="font-weight:400; font-size:0.75rem;">CPU, Logik & RAM</span></div>
+      <div class="eva-step step-a">A • Ausgabe<br><span style="font-weight:400; font-size:0.75rem;">Output & Belege</span></div>
+    </div>
+
+    <div style="background: #fff1dc; border-radius: 8px; padding: 12px 14px; margin-bottom: 20px; font-size: 0.88rem; color: #251919;">
+      <strong>Hinweise zum Quiz:</strong>
+      <ul style="margin-left: 20px; margin-top: 4px;">
+        <li>10 praxisnahe Aufgaben (jeweils 2 Punkte = <strong>20 Gesamtpunkte</strong>).</li>
+        <li>Smartphone-optimiert & direkt im Browser ausführbar.</li>
+        <li>Das offizielle Ergebnisprotokoll kann am Ende als <strong>PDF</strong> gespeichert werden.</li>
+      </ul>
+    </div>
+
+    <form id="start-form" onsubmit="startQuiz(event)">
+      <div class="form-group">
+        <label for="student-name">Vor- und Nachname der Schülerin / des Schülers *</label>
+        <input type="text" id="student-name" placeholder="z. B. Anna Musterfrau" required autocomplete="name">
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="form-group">
+          <label for="student-class">Klasse</label>
+          <input type="text" id="student-class" value="1. HLW" required>
+        </div>
+        <div class="form-group">
+          <label for="quiz-date">Datum</label>
+          <input type="text" id="quiz-date" readonly>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="margin-top: 8px;">
+        Quiz jetzt starten &rarr;
+      </button>
+    </form>
+  </section>
+
+  <!-- QUIZ QUESTIONS SCREEN -->
+  <section id="screen-quiz" class="card" style="display: none;">
+    <div class="quiz-topbar">
+      <span id="question-indicator">Frage 1 von 10</span>
+      <span class="points-tag" id="question-points">2 Punkte</span>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="quiz-progress-fill"></div>
+    </div>
+
+    <div id="question-container">
+      <h2 class="question-title" id="q-title">Fragetext lädt...</h2>
+      <div class="options-list" id="options-container">
+        <!-- Rendered options dynamically -->
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button type="button" class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()" disabled>&larr; Zurück</button>
+      <button type="button" class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Weiter &rarr;</button>
+    </div>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="screen-result" class="card" style="display: none;">
+    <header class="quiz-header" style="margin-bottom: 16px;">
+      <span class="badge">Offizielles Prüfungsprotokoll</span>
+      <h1>Ergebnis: EVA-Prinzip Quiz</h1>
+      <p class="subtitle">Computer-Grundlagen</p>
+    </header>
+
+    <div class="result-score-box">
+      <h2>Gesamtergebnis</h2>
+      <div class="score-percent" id="res-percent">0%</div>
+      <div class="score-fraction" id="res-points">0 von 20 Punkten</div>
+      <div class="feedback-pill" id="res-badge">Note / Einstufung</div>
+    </div>
+
+    <div class="student-meta-summary">
+      <div><strong>Schüler:in:</strong> <span id="res-name">-</span></div>
+      <div><strong>Klasse:</strong> <span id="res-class">1. HLW</span></div>
+      <div><strong>Datum:</strong> <span id="res-date">-</span></div>
+      <div><strong>Status:</strong> <span id="res-status" style="color: #16a34a; font-weight:700;">Abgeschlossen</span></div>
+    </div>
+
+    <h3 style="font-size: 1.1rem; margin-bottom: 12px; color: #251919;">Detaillierte Auswertung & Korrektur</h3>
+    <div id="review-list">
+      <!-- Dynamic review cards -->
+    </div>
+
+    <!-- Print only signature block -->
+    <div class="signature-block">
+      <div class="signature-grid">
+        <div class="signature-line">Datum & Unterschrift Schüler:in</div>
+        <div class="signature-line">Datum & Unterschrift Lehrkraft</div>
+      </div>
+    </div>
+
+    <div class="action-group">
+      <button type="button" class="btn btn-success" onclick="downloadResultPDF()">
+        &#128190; Ergebnis als PDF speichern / drucken
+      </button>
+      <div class="print-tip">Tipp: Im erscheinenden Dialog einfach <em>"Als PDF speichern"</em> wählen.</div>
+      <button type="button" class="btn btn-secondary" onclick="restartQuiz()">
+        &#8635; Quiz wiederholen
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // 10 Curated questions tailored for 1. HLW (2 points each = 20 points)
+  const questions = [
+    {
+      id: 1,
+      title: "Wofür steht die Abkürzung „EVA“ in der Informatik?",
+      points: 2,
+      options: [
+        "Eingabe – Verarbeitung – Ausgabe",
+        "Elektronische Voll-Automatisierung",
+        "Empfang – Verschlüsselung – Analyse",
+        "Externe Virtuelle Anwendung"
+      ],
+      correct: 0,
+      explanation: "EVA steht für die grundlegende Abfolge jedes Rechensystems: Daten werden eingegeben (E), verarbeitet (V) und anschließend ausgegeben (A)."
+    },
+    {
+      id: 2,
+      title: "Welche Kernaufgabe hat der Schritt „Eingabe“ (Input)?",
+      points: 2,
+      options: [
+        "Dauerhafte Speicherung von Rechnungen auf einer Server-Festplatte",
+        "Aufnahme von Rohdaten, Signalen und Benutzerbefehlen in das Computersystem",
+        "Grafische Darstellung von Diagrammen auf dem Flachbildschirm",
+        "Ausführung logischer Rechenschritte im Prozessor"
+      ],
+      correct: 1,
+      explanation: "Bei der Eingabe werden Daten aus der Außenwelt (z. B. durch Tastendruck, Scan oder Sensor) vom Computer erfasst."
+    },
+    {
+      id: 3,
+      title: "Welche Hardware-Komponente ist das zentrale Rechenwerk des PCs und übernimmt die VERARBEITUNG?",
+      points: 2,
+      options: [
+        "Hauptprozessor (CPU)",
+        "Barcode-Handscanner",
+        "Thermodrucker",
+        "Computermaus"
+      ],
+      correct: 0,
+      explanation: "Die CPU (Central Processing Unit) verarbeitet Befehle und führt mathematische sowie logische Berechnungen durch."
+    },
+    {
+      id: 4,
+      title: "Welches der folgenden Geräte ist ein reines AUSGABE-Gerät (Output)?",
+      points: 2,
+      options: [
+        "NFC-Kartenlesegerät am Bezahlterminal",
+        "Beleg- / Rechnungsdrucker",
+        "Maus am Büroarbeitsplatz",
+        "Webcam für Videokonferenzen"
+      ],
+      correct: 1,
+      explanation: "Der Drucker liefert Informationen aus dem System auf Papier nach außen (Ausgabe)."
+    },
+    {
+      id: 5,
+      title: "Praxis Handel: An einer Supermarktkasse wird ein Barcode-Handscanner eingesetzt. Welcher Station entspricht das Scannen der Ware?",
+      points: 2,
+      options: [
+        "Eingabe (E)",
+        "Verarbeitung (V)",
+        "Ausgabe (A)",
+        "Speicherung (S)"
+      ],
+      correct: 0,
+      explanation: "Der Scanner liest den EAN-Barcode optisch ein und überträgt die Artikelnummer als Eingabe in das Kassensystem."
+    },
+    {
+      id: 6,
+      title: "Warum stellt ein Touchscreen (z. B. am Bestellterminal oder Smartphone) eine Besonderheit im EVA-Prinzip dar?",
+      points: 2,
+      options: [
+        "Er führt eigenständig komplexe Kalkulationen ohne Prozessor aus.",
+        "Er vereint Eingabe (Berührungssensor) und Ausgabe (Bildschirm) in einer einzigen Komponente.",
+        "Er dient ausschließlich der dauerhaften Datenspeicherung.",
+        "Er ist überhaupt kein Bestandteil eines IT-Systems."
+      ],
+      correct: 1,
+      explanation: "Die Berührungsmatrix nimmt Eingaben auf, während das LCD/OLED-Display die Ergebnisse visuell ausgibt (E/A-Gerät)."
+    },
+    {
+      id: 7,
+      title: "Das Modell wird im Wirtschaftsunterricht oft zum „EVAS-Prinzip“ erweitert. Wofür steht das „S“?",
+      points: 2,
+      options: [
+        "Stromversorgung (Netzteil, Akku)",
+        "Sicherheit (Antiviren-Programm, Firewall)",
+        "Speicherung (SSD, Festplatte, RAM)",
+        "Schnittstelle (USB, Bluetooth, HDMI)"
+      ],
+      correct: 2,
+      explanation: "EVAS ergänzt die Speicherung (S), da ein Computer Daten und Programme während und nach der Verarbeitung temporär oder permanent ablegen muss."
+    },
+    {
+      id: 8,
+      title: "Gastronomie-Szenario: Eine Servicekraft tippt auf dem mobilen Terminal eine Getränkebestellung ein. Welcher Schritt gehört hier zur VERARBEITUNG?",
+      points: 2,
+      options: [
+        "Das Antippen der Display-Schaltfläche 'Apfelsaft gespritzt'",
+        "Das Ausdrucken des Bons auf dem Thekendrucker",
+        "Die Kassensoftware prüft den Tisch, bucht den Betrag und sendet den Druckauftrag an die Schank",
+        "Das physische Einschenken des Glases durch den Barkeeper"
+      ],
+      correct: 2,
+      explanation: "Die Softwarelogik, Buchungsprüfung und Datenweiterleitung im Kassenserver stellen die Verarbeitung (V) dar."
+    },
+    {
+      id: 9,
+      title: "Excel-Praxis: In einer Tabellenkalkulation wird die Formel =SUMME(C2:C20) ausgeführt. Welcher Teilschritt stellt die EINGABE dar?",
+      points: 2,
+      options: [
+        "Das Eintippen der Zahlen und der Formel über die Tastatur in die Zellen",
+        "Das Berechnen der Gesamtsumme im Hintergrund durch die Recheneinheit",
+        "Das fertige Resultat, das in der Zelle C21 angezeigt wird",
+        "Das Ausdrucken der Tabelle auf dem Bürodrucker"
+      ],
+      correct: 0,
+      explanation: "Das Erfassen der Werte und Eingeben der Formel über die Tastatur ist der Input (Eingabe)."
+    },
+    {
+      id: 10,
+      title: "Multifunktionsgerät im HLW-Sekretariat: Beim Kopieren eines Vertrags legt man das Blatt auf das Glas. Welcher Schritt ist das Scannerglas mit Bildsensor?",
+      points: 2,
+      options: [
+        "Ausgabe (Output)",
+        "Eingabe (Input)",
+        "Zentraler Speicher",
+        "Recheneinheit (CPU)"
+      ],
+      correct: 1,
+      explanation: "Das Scannerglas bzw. der optische Sensor tastet das Originaldokument ab und führt die Bildinformationen dem System als Eingabe zu."
+    }
+  ];
+
+  let currentQuestionIndex = 0;
+  let userAnswers = new Array(questions.length).fill(null);
+  let studentData = {
+    name: "",
+    schoolClass: "1. HLW",
+    date: ""
+  };
+
+  // Initialize date on load
+  window.addEventListener("DOMContentLoaded", () => {
+    const today = new Date();
+    const formattedDate = today.toLocaleDateString("de-AT", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric"
+    });
+    document.getElementById("quiz-date").value = formattedDate;
+  });
+
+  function startQuiz(event) {
+    event.preventDefault();
+    const nameInput = document.getElementById("student-name").value.trim();
+    if (!nameInput) {
+      alert("Bitte gib deinen Namen ein.");
+      return;
+    }
+
+    studentData.name = nameInput;
+    studentData.schoolClass = document.getElementById("student-class").value.trim() || "1. HLW";
+    studentData.date = document.getElementById("quiz-date").value;
+
+    document.getElementById("screen-start").style.display = "none";
+    document.getElementById("screen-quiz").style.display = "block";
+    renderQuestion(0);
+  }
+
+  function renderQuestion(index) {
+    currentQuestionIndex = index;
+    const q = questions[index];
+
+    // Header info
+    document.getElementById("question-indicator").textContent = `Frage ${index + 1} von ${questions.length}`;
+    document.getElementById("question-points").textContent = `${q.points} Punkte`;
+    document.getElementById("q-title").textContent = `${index + 1}. ${q.title}`;
+
+    // Progress bar
+    const progressPercent = ((index + 1) / questions.length) * 100;
+    document.getElementById("quiz-progress-fill").style.width = `${progressPercent}%`;
+
+    // Render options
+    const optionsContainer = document.getElementById("options-container");
+    optionsContainer.innerHTML = "";
+
+    q.options.forEach((optText, optIdx) => {
+      const card = document.createElement("div");
+      card.className = "option-card" + (userAnswers[index] === optIdx ? " selected" : "");
+      card.onclick = () => selectOption(optIdx);
+
+      const radio = document.createElement("div");
+      radio.className = "option-radio";
+
+      const text = document.createElement("div");
+      text.className = "option-text";
+      text.textContent = optText;
+
+      card.appendChild(radio);
+      card.appendChild(text);
+      optionsContainer.appendChild(card);
+    });
+
+    // Navigation buttons state
+    document.getElementById("btn-prev").disabled = (index === 0);
+    const nextBtn = document.getElementById("btn-next");
+    if (index === questions.length - 1) {
+      nextBtn.textContent = "Auswerten & Abschließen ✓";
+      nextBtn.className = "btn btn-success";
+    } else {
+      nextBtn.textContent = "Weiter →";
+      nextBtn.className = "btn btn-primary";
+    }
+  }
+
+  function selectOption(optIdx) {
+    userAnswers[currentQuestionIndex] = optIdx;
+    const cards = document.querySelectorAll(".option-card");
+    cards.forEach((card, idx) => {
+      if (idx === optIdx) {
+        card.classList.add("selected");
+      } else {
+        card.classList.remove("selected");
+      }
+    });
+  }
+
+  function nextQuestion() {
+    if (userAnswers[currentQuestionIndex] === null) {
+      if (!confirm("Du hast diese Frage noch nicht beantwortet. Möchtest du trotzdem fortfahren?")) {
+        return;
+      }
+    }
+
+    if (currentQuestionIndex < questions.length - 1) {
+      renderQuestion(currentQuestionIndex + 1);
+    } else {
+      finishQuiz();
+    }
+  }
+
+  function prevQuestion() {
+    if (currentQuestionIndex > 0) {
+      renderQuestion(currentQuestionIndex - 1);
+    }
+  }
+
+  function finishQuiz() {
+    // Calculate total points and percentage
+    let totalScore = 0;
+    const maxScore = questions.reduce((acc, q) => acc + q.points, 0);
+
+    questions.forEach((q, idx) => {
+      if (userAnswers[idx] === q.correct) {
+        totalScore += q.points;
+      }
+    });
+
+    const percentage = Math.round((totalScore / maxScore) * 100);
+
+    // Hide quiz, show result
+    document.getElementById("screen-quiz").style.display = "none";
+    document.getElementById("screen-result").style.display = "block";
+
+    // Set result metadata
+    document.getElementById("res-percent").textContent = `${percentage}%`;
+    document.getElementById("res-points").textContent = `${totalScore} von ${maxScore} Punkten`;
+    document.getElementById("res-name").textContent = studentData.name;
+    document.getElementById("res-class").textContent = studentData.schoolClass;
+    document.getElementById("res-date").textContent = studentData.date;
+
+    // Feedback rating
+    const badgeEl = document.getElementById("res-badge");
+    if (percentage >= 90) {
+      badgeEl.textContent = "Sehr gut (1) – Exzellentes Verständnis!";
+    } else if (percentage >= 75) {
+      badgeEl.textContent = "Gut (2) – Sehr solides Wissen!";
+    } else if (percentage >= 60) {
+      badgeEl.textContent = "Befriedigend (3) – Grundprinzipien verstanden.";
+    } else if (percentage >= 50) {
+      badgeEl.textContent = "Genügend (4) – Grundlagen wiederholen.";
+    } else {
+      badgeEl.textContent = "Nicht genügend (5) – Bitte Stoff nacharbeiten.";
+    }
+
+    // Render detailed review
+    const reviewList = document.getElementById("review-list");
+    reviewList.innerHTML = "";
+
+    questions.forEach((q, idx) => {
+      const isCorrect = userAnswers[idx] === q.correct;
+      const userSelectedText = userAnswers[idx] !== null ? q.options[userAnswers[idx]] : "Keine Antwort ausgewählt";
+      const correctText = q.options[q.correct];
+
+      const item = document.createElement("div");
+      item.className = `review-item ${isCorrect ? "correct" : "incorrect"}`;
+
+      item.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 4px;">
+          <span class="review-status ${isCorrect ? "status-correct" : "status-incorrect"}">
+            ${isCorrect ? `✓ Richtig (+${q.points} Pkt.)` : `✗ Falsch (0/${q.points} Pkt.)`}
+          </span>
+          <span style="font-size:0.8rem; color:#5c4b48; font-weight:600;">Frage ${idx + 1}</span>
+        </div>
+        <div class="review-q-title">${q.title}</div>
+        <div class="review-answer-row">
+          <strong>Deine Antwort:</strong> 
+          <span style="color: ${isCorrect ? '#16a34a' : '#dc2626'}; font-weight:600;">${userSelectedText}</span>
+        </div>
+        ${!isCorrect ? `
+          <div class="review-answer-row">
+            <strong>Richtige Lösung:</strong> 
+            <span style="color: #16a34a; font-weight:600;">${correctText}</span>
+          </div>
+        ` : ''}
+        <div class="review-explanation">
+          <strong>Erklärung:</strong> ${q.explanation}
+        </div>
+      `;
+
+      reviewList.appendChild(item);
+    });
+
+    // Scroll to top of results
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function downloadResultPDF() {
+    // Triggers browser print dialog formatted as official PDF report via @media print
+    window.print();
+  }
+
+  function restartQuiz() {
+    if (confirm("Möchtest du das Quiz wirklich von vorne beginnen? Deine Antworten werden zurückgesetzt.")) {
+      userAnswers = new Array(questions.length).fill(null);
+      document.getElementById("screen-result").style.display = "none";
+      document.getElementById("screen-start").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+</script>
+
+<style id="vallex-ci">
+/* Vallex Education – Corporate Design */
+@font-face{font-family:"Inter";src:url("../../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap;}
+@font-face{font-family:"Inter";src:url("../../fonts/inter-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF;}
+@font-face{font-family:"Gochi Hand";src:url("../../fonts/gochi-hand.woff2") format("woff2");font-display:swap;}
+:root{--primary:#251919;--primary-hover:#3a2a27;--primary-light:#fff1dc;--accent-e:#251919;--accent-v:#b86a00;--accent-a:#2e7d32;--success:#2e7d32;--error:#c62828;--bg:#fff8ef;--card-bg:#ffffff;--text:#251919;--text-muted:#5c4b48;--border:#ecdfd0;--border-focus:#ffb347;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--primary:#251919;--primary-hover:#3a2a27;--primary-light:#fff1dc;--accent-e:#251919;--accent-v:#b86a00;--accent-a:#2e7d32;--success:#2e7d32;--error:#c62828;--bg:#fff8ef;--card-bg:#ffffff;--text:#251919;--text-muted:#5c4b48;--border:#ecdfd0;--border-focus:#ffb347;color-scheme:light}}
+html{padding-top:60px}
+body{min-height:calc(100vh - 60px)}
+body,button,input,select,textarea{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important}
+h1,h2,h3{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;letter-spacing:-.02em}
+code,kbd,pre,samp,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace !important}
+.vx-leiste{position:fixed;top:0;left:0;right:0;height:60px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1rem;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ecdfd0;font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#251919}
+.vx-leiste a{color:#251919;text-decoration:none}
+.vx-marke{display:flex;align-items:center;gap:.55rem}
+.vx-marke img{width:38px;height:38px}
+.vx-marke strong{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1}
+.vx-marke span{display:block;font-family:"Gochi Hand",cursive;font-size:.85rem;letter-spacing:.12em;line-height:1}
+.vx-zurueck{font-weight:700;font-size:.95rem;padding:.45rem .9rem;border:2px solid #251919;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #ffb347;white-space:nowrap}
+.vx-zurueck:hover{box-shadow:4px 4px 0 #ffb347}
+@media print{.vx-leiste{display:none} html{padding-top:0}}
+
+</style>
+</body>
+</html>

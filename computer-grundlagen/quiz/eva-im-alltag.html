@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="author" content="Vallex Education"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">
+<header class="vx-leiste" aria-label="Vallex Education">
+  <a class="vx-marke" href="../../index.html" aria-label="Vallex Education – Startseite"><img src="../../bilder/logo-icon.png" alt="" width="38" height="38"><span><strong>Vallex</strong><span>EDUCATION</span></span></a>
+  <a class="vx-zurueck" href="../index.html">← Computer-Grundlagen</a>
+</header>
+<title>EVA-Quiz: EVA im Alltag</title>
+<link rel="icon" type="image/png" href="../../bilder/favicon.png">
+<style>
+/* Layout: eine schmale Spalte, ein Kärtchen pro Frage, Fortschritt oben. Farben E/V/A/S sind wie auf den Arbeitsblättern. */
+:root {
+  --bg:#fff1dc; --card:#ffffff; --ink:#251919; --mut:#5c4b48; --line:#ffe2b5;
+  --pri:#251919; --pri-ink:#ffffff; --pri-soft:#fff1dc;
+  --e:#5c4b48; --et:#fff1dc; --on-e:#ffffff;
+  --v:#b45309; --vt:#fef3c7; --on-v:#ffffff;
+  --a:#251919; --at:#d1fae5; --on-a:#ffffff;
+  --s:#5c4b48; --st:#fff1dc; --on-s:#ffffff;
+  --ok:#15803d; --okbg:#dcfce7; --bad:#b91c1c; --badbg:#fee2e2;
+  --font-display:"Bricolage Grotesque","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible","Segoe UI",Verdana,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#251919; --card:#251919; --ink:#fff1dc; --mut:#5c4b48; --line:#251919;
+    --pri:#5c4b48; --pri-ink:#251919; --pri-soft:#251919;
+    --e:#ffe2b5; --et:#251919; --on-e:#251919;
+    --v:#f2b560; --vt:#3b2d12; --on-v:#1a1204;
+    --a:#52d6a5; --at:#251919; --on-a:#04160f;
+    --s:#ffe2b5; --st:#251919; --on-s:#251919;
+    --ok:#5fe08a; --okbg:#12341f; --bad:#ff8f8f; --badbg:#43181b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#251919; --card:#251919; --ink:#fff1dc; --mut:#5c4b48; --line:#251919;
+  --pri:#5c4b48; --pri-ink:#251919; --pri-soft:#251919;
+  --e:#ffe2b5; --et:#251919; --on-e:#251919;
+  --v:#f2b560; --vt:#3b2d12; --on-v:#1a1204;
+  --a:#52d6a5; --at:#251919; --on-a:#04160f;
+  --s:#ffe2b5; --st:#251919; --on-s:#251919;
+  --ok:#5fe08a; --okbg:#12341f; --bad:#ff8f8f; --badbg:#43181b;
+  color-scheme: dark;
+}
+body { background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:18px; line-height:1.45; }
+* { box-sizing:border-box; }
+.wrap { max-width:640px; margin:0 auto; padding-inline:16px; padding-block:20px 40px; }
+h1,h2,h3 { font-family:var(--font-display); line-height:1.1; margin:0; text-wrap:balance; }
+p { margin:0; }
+button { font:inherit; color:inherit; cursor:pointer; }
+button:focus-visible, input:focus-visible { outline:3px solid var(--pri); outline-offset:2px; }
+
+/* Kopf */
+.top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.brand { font-family:var(--font-display); font-weight:800; font-size:1.25rem; display:flex; gap:2px; align-items:baseline; }
+.brand .l1{color:var(--e)} .brand .l2{color:var(--v)} .brand .l3{color:var(--a)}
+.brand small { font-family:var(--font-body); font-weight:700; color:var(--mut); font-size:.85rem; margin-left:8px; }
+.pts { font-weight:700; font-variant-numeric:tabular-nums; background:var(--pri-soft); border-radius:999px; padding:3px 12px; font-size:.95rem; white-space:nowrap; }
+.bar { display:grid; grid-template-columns:10fr 3fr 4fr; gap:5px; margin-bottom:16px; }
+.seg { height:8px; border-radius:99px; background:var(--line); overflow:hidden; }
+.seg i { display:block; height:100%; width:0; background:var(--pri); transition:width .25s; }
+.segnames { display:grid; grid-template-columns:10fr 3fr 4fr; gap:5px; font-size:.72rem; color:var(--mut); margin:-10px 0 16px; font-weight:700; }
+.segnames span.on { color:var(--ink); }
+
+/* Kärtchen */
+.card { background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:20px; }
+.kicker { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; font-weight:700; color:var(--mut); margin-bottom:6px; }
+.ask { font-size:1rem; color:var(--mut); margin-bottom:14px; }
+.item { background:var(--pri-soft); border-radius:12px; padding:16px; margin-bottom:16px; }
+.item .name { font-family:var(--font-display); font-weight:800; font-size:1.7rem; line-height:1.15; overflow-wrap:anywhere; }
+.item .hint { color:var(--mut); margin-top:4px; }
+
+/* Antworten */
+.opts { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+.opt { grid-column:span 2; display:flex; flex-direction:column; align-items:center; gap:2px; padding:12px 6px 10px; border-radius:12px; border:2px solid var(--line); background:var(--card); font-weight:700; min-height:76px; justify-content:center; touch-action:manipulation; }
+.opt.w3 { grid-column:span 3; }
+.opt .ch { font-family:var(--font-display); font-weight:800; font-size:1.55rem; line-height:1; padding:2px 10px; border-radius:8px; }
+.opt .wd { font-size:.82rem; color:var(--mut); font-weight:400; }
+.opt[data-k="E"] .ch{background:var(--e);color:var(--on-e)} .opt[data-k="V"] .ch{background:var(--v);color:var(--on-v)}
+.opt[data-k="A"] .ch{background:var(--a);color:var(--on-a)} .opt[data-k="EA"] .ch{background:linear-gradient(90deg,var(--e) 50%,var(--a) 50%);color:var(--on-e)}
+.opt[data-k="S"] .ch{background:var(--s);color:var(--on-s)}
+.opt:not(:disabled):hover { border-color:var(--pri); background:var(--pri-soft); }
+.opt:disabled { cursor:default; }
+.opt.right { border-color:var(--ok); background:var(--okbg); }
+.opt.wrong { border-color:var(--bad); background:var(--badbg); }
+.opt.dim { opacity:.55; }
+.tf { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.tf .opt { grid-column:auto; min-height:64px; font-size:1.1rem; }
+
+/* Feedback */
+.fb { margin-top:16px; border-radius:12px; padding:12px 14px; border:2px solid; }
+.fb.ok { background:var(--okbg); border-color:var(--ok); }
+.fb.no { background:var(--badbg); border-color:var(--bad); }
+.fb strong { display:block; font-family:var(--font-display); font-size:1.15rem; margin-bottom:2px; }
+.go { margin-top:14px; width:100%; }
+.btn { border:0; border-radius:12px; background:var(--pri); color:var(--pri-ink); font-weight:700; padding:14px 18px; font-size:1.05rem; touch-action:manipulation; }
+.btn:hover { filter:brightness(1.08); }
+.btn:disabled { opacity:.4; cursor:not-allowed; }
+.btn.ghost { background:transparent; color:var(--ink); border:2px solid var(--line); }
+.row { display:flex; gap:10px; margin-top:14px; }
+.row .btn { flex:1; }
+
+/* Puzzle */
+.tiles { display:grid; gap:10px; }
+.tile { display:grid; grid-template-columns:40px 1fr; gap:12px; align-items:center; text-align:left; padding:12px; border-radius:12px; border:2px solid var(--line); background:var(--card); min-height:64px; touch-action:manipulation; }
+.tile .num { width:36px; height:36px; border-radius:50%; border:2px dashed var(--line); display:grid; place-items:center; font-family:var(--font-display); font-weight:800; font-size:1.1rem; }
+.tile.picked { border-color:var(--pri); background:var(--pri-soft); }
+.tile.picked .num { background:var(--pri); color:var(--pri-ink); border:2px solid var(--pri); }
+.tile:disabled { cursor:default; }
+.tile.right { border-color:var(--ok); background:var(--okbg); } .tile.wrong { border-color:var(--bad); background:var(--badbg); }
+.tile .tag { display:inline-block; font-family:var(--font-display); font-weight:800; border-radius:6px; padding:0 8px; margin-right:6px; }
+.tag.E{background:var(--e);color:var(--on-e)} .tag.V{background:var(--v);color:var(--on-v)} .tag.A{background:var(--a);color:var(--on-a)}
+.order-good { margin-top:12px; display:grid; gap:6px; font-size:.95rem; }
+.order-good div { display:flex; gap:8px; align-items:baseline; }
+
+/* Start & Ergebnis */
+.hero h1 { font-size:clamp(2.2rem,9vw,3.1rem); }
+.hero h1 .l1{color:var(--e)} .hero h1 .l2{color:var(--v)} .hero h1 .l3{color:var(--a)}
+.hero p.lead { margin:10px 0 16px; color:var(--mut); }
+.flow3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:18px; }
+.flow3 div { border-radius:12px; padding:10px 8px; text-align:center; font-weight:700; border:2px solid; font-size:.82rem; overflow-wrap:anywhere; hyphens:auto; }
+.flow3 b { display:block; font-family:var(--font-display); font-size:1.8rem; line-height:1; }
+.flow3 .e{background:var(--et);border-color:var(--e)} .flow3 .e b{color:var(--e)}
+.flow3 .v{background:var(--vt);border-color:var(--v)} .flow3 .v b{color:var(--v)}
+.flow3 .a{background:var(--at);border-color:var(--a)} .flow3 .a b{color:var(--a)}
+.rounds { list-style:none; padding:0; margin:0 0 18px; display:grid; gap:6px; font-size:.98rem; }
+.rounds li { display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--line); padding-bottom:5px; }
+.rounds li span:last-child { color:var(--mut); white-space:nowrap; }
+label { display:block; font-weight:700; font-size:.95rem; margin-bottom:5px; }
+input[type=text] { width:100%; padding:12px 14px; border-radius:12px; border:2px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; margin-bottom:14px; }
+.score { text-align:center; padding:6px 0 14px; }
+.score .big { font-family:var(--font-display); font-weight:800; font-size:4.6rem; line-height:1; font-variant-numeric:tabular-nums; }
+.score .big small { font-size:1.8rem; color:var(--mut); }
+.score .lvl { font-family:var(--font-display); font-weight:800; font-size:1.5rem; margin-top:6px; color:var(--pri); }
+.who { text-align:center; color:var(--mut); font-size:.92rem; margin-bottom:12px; }
+.brk { display:grid; gap:8px; margin:14px 0 18px; }
+.brk .r { display:grid; grid-template-columns:1fr auto; gap:4px 10px; font-size:.95rem; }
+.brk .r .t { height:9px; border-radius:99px; background:var(--line); overflow:hidden; grid-column:1 / -1; }
+.brk .r .t i { display:block; height:100%; background:var(--pri); }
+.brk .r span:last-child { font-variant-numeric:tabular-nums; font-weight:700; }
+.rev { display:grid; gap:10px; margin-top:8px; }
+.rev .it { border:2px solid var(--line); border-radius:12px; padding:10px 12px; font-size:.95rem; }
+.rev .it b { display:block; }
+.rev .it span { color:var(--mut); }
+.hint-note { font-size:.9rem; color:var(--mut); text-align:center; margin-top:14px; }
+@media (max-width:380px) { body{font-size:17px} .item .name{font-size:1.45rem} .opt .wd{font-size:.76rem} }
+@media (prefers-reduced-motion: reduce) { .seg i { transition:none } }
+</style>
+
+<div class="wrap">
+  <section id="start" class="card hero">
+    <h1><span class="l1">E</span><span class="l2">V</span><span class="l3">A</span>-Quiz</h1>
+    <p class="lead">Wie gut kennst du das EVA-Prinzip? Es gibt 3 Runden und 20 Punkte. Du bekommst nach jeder Frage sofort eine Erklärung.</p>
+    <div class="flow3" aria-hidden="true">
+      <div class="e"><b>E</b>Eingabe</div><div class="v"><b>V</b>Verarbeitung</div><div class="a"><b>A</b>Ausgabe</div>
+    </div>
+    <ul class="rounds">
+      <li><span><b>Runde 1</b> · Zuordnen</span><span>10 Fragen</span></li>
+      <li><span><b>Runde 2</b> · Ablauf-Puzzle</span><span>3 Aufgaben</span></li>
+      <li><span><b>Runde 3</b> · Stimmt das?</span><span>4 Aussagen</span></li>
+    </ul>
+    <label for="nm">Dein Name</label>
+    <input id="nm" type="text" autocomplete="name" placeholder="z. B. Anna">
+    <button id="go" class="btn" style="width:100%" type="button">Quiz starten</button>
+    <p class="hint-note">Tipp: Du kannst auch die Tasten E, V, A, B (beides) und S drücken.</p>
+  </section>
+
+  <section id="game" hidden>
+    <div class="top"><div class="brand"><span class="l1">E</span><span class="l2">V</span><span class="l3">A</span><small id="count"></small></div><div class="pts" id="pts">0 / 20</div></div>
+    <div class="bar" aria-hidden="true"><div class="seg"><i id="s1"></i></div><div class="seg"><i id="s2"></i></div><div class="seg"><i id="s3"></i></div></div>
+    <div class="segnames" aria-hidden="true"><span id="n1">Zuordnen</span><span id="n2">Puzzle</span><span id="n3">Stimmt?</span></div>
+    <div id="stage" class="card"></div>
+  </section>
+
+  <section id="end" class="card" hidden></section>
+</div>
+
+<script>
+(function(){
+  var NAMES = {E:"Eingabe",V:"Verarbeitung",A:"Ausgabe",EA:"Eingabe und Ausgabe",S:"Speicherung"};
+  var R1 = [
+    {name:"Maus", hint:"zum Klicken und Zeigen", ans:"E", why:"Du gibst Klicks und Bewegungen in den Computer ein."},
+    {name:"Lautsprecher", hint:"spielt Musik ab", ans:"A", why:"Der Ton kommt aus dem Computer heraus."},
+    {name:"Prozessor (CPU)", hint:"das „Gehirn“ des Computers", ans:"V", why:"Der Prozessor rechnet, vergleicht und entscheidet."},
+    {name:"Handykamera", hint:"macht ein Foto", ans:"E", why:"Das Bild geht als Daten in das Handy hinein."},
+    {name:"Kassenbon", hint:"kommt nach dem Bezahlen heraus", ans:"A", why:"Der Bon ist das Ergebnis. Es kommt aus der Kasse heraus."},
+    {name:"Excel-Formel =A1*B1", hint:"steht in einer Zelle", ans:"V", why:"Die Formel rechnet etwas aus."},
+    {name:"Sprachansage vom Navi", hint:"„Bitte rechts abbiegen“", ans:"A", why:"Das Ergebnis wird hörbar. Es kommt heraus."},
+    {name:"Touchscreen am Bestellterminal", hint:"du tippst an und siehst die Speisekarte", ans:"EA", why:"Antippen ist Eingabe. Das Bild zeigen ist Ausgabe. Der Touchscreen kann beides."},
+    {name:"USB-Stick", hint:"Dateien mitnehmen", ans:"S", why:"Auf dem Stick bleiben Daten dauerhaft gespeichert. Das ist Speicherung (S)."},
+    {name:"Arbeitsspeicher (RAM)", hint:"der Notizzettel während der Arbeit", ans:"V", why:"Der RAM hält Daten bereit, während der Computer rechnet. Beim Ausschalten sind sie weg. Dauerhaft speichern SSD, USB-Stick und Cloud."}
+  ];
+  var R2 = [
+    {title:"Pizza online bestellen", steps:[
+      {k:"E", t:"Du wählst eine Pizza und tippst deine Adresse ein."},
+      {k:"V", t:"Die App rechnet den Preis aus und prüft die Zahlung."},
+      {k:"A", t:"Auf dem Handy erscheint die Bestätigung."}]},
+    {title:"Sprachnachricht schicken", steps:[
+      {k:"E", t:"Du sprichst in das Mikrofon."},
+      {k:"V", t:"Das Handy macht aus deiner Stimme Daten und schickt sie ab."},
+      {k:"A", t:"Dein Freund hört die Nachricht über den Lautsprecher."}]},
+    {title:"Noten in Excel", steps:[
+      {k:"E", t:"Du tippst die Noten in die Tabelle."},
+      {k:"V", t:"Excel rechnet den Durchschnitt aus."},
+      {k:"A", t:"Der Durchschnitt erscheint am Bildschirm."}]}
+  ];
+  var R3 = [
+    {t:"Der Arbeitsspeicher (RAM) behält alle Daten, auch wenn der Computer ausgeschaltet ist.", ans:false, why:"RAM ist wie ein Notizzettel. Beim Ausschalten sind die Daten weg. Dauerhaft speichern SSD, USB-Stick und Cloud."},
+    {t:"Ein Touchscreen ist Eingabe und Ausgabe zugleich.", ans:true, why:"Antippen ist Eingabe, das Bild zeigen ist Ausgabe."},
+    {t:"Wenn ich auf „Drucken“ klicke, ist dieser Klick die Ausgabe.", ans:false, why:"Der Klick ist die Eingabe. Erst der Ausdruck auf Papier ist die Ausgabe."},
+    {t:"Auch ein Getränkeautomat arbeitet nach dem EVA-Prinzip.", ans:true, why:"Münze und Taste sind Eingabe. Der Automat prüft den Preis (Verarbeitung). Das Getränk kommt heraus (Ausgabe)."}
+  ];
+  var STEPS = [];
+  R1.forEach(function(x){STEPS.push({kind:"sort",r:0,d:x})});
+  R2.forEach(function(x){STEPS.push({kind:"order",r:1,d:x})});
+  R3.forEach(function(x){STEPS.push({kind:"tf",r:2,d:x})});
+  var MAX = [10,6,4], ROUND_NAMES = ["Zuordnen","Ablauf-Puzzle","Stimmt das?"];
+
+  var $ = function(id){return document.getElementById(id)};
+  var st = {i:0, score:[0,0,0], log:[], locked:false, picks:[], tiles:[], name:""};
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function total(){return st.score[0]+st.score[1]+st.score[2]}
+  function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+
+  function start(){
+    st = {i:0, score:[0,0,0], log:[], locked:false, picks:[], tiles:[], name:($("nm").value||"").trim()};
+    $("start").hidden=true; $("end").hidden=true; $("game").hidden=false;
+    show();
+  }
+  function progress(){
+    var cnt=[0,0,0]; for(var k=0;k<st.i;k++) cnt[STEPS[k].r]++;
+    var tot=[R1.length,R2.length,R3.length];
+    for(var r=0;r<3;r++){ $("s"+(r+1)).style.width=(cnt[r]/tot[r]*100)+"%"; }
+    var cur=STEPS[st.i]?STEPS[st.i].r:2;
+    for(var q=0;q<3;q++){ $("n"+(q+1)).className = q===cur?"on":""; }
+    $("pts").textContent=total()+" / 20";
+    $("count").textContent="Frage "+Math.min(st.i+1,STEPS.length)+" von "+STEPS.length;
+  }
+  function optBtn(k,label,wide){
+    var w={E:"Eingabe",V:"Verarbeitung",A:"Ausgabe",EA:"beides",S:"Speichern"}[k];
+    var ch={E:"E",V:"V",A:"A",EA:"E+A",S:"S"}[k];
+    return '<button type="button" class="opt'+(wide?' w3':'')+'" data-k="'+k+'" aria-label="'+esc(NAMES[k])+'"><span class="ch">'+ch+'</span><span class="wd">'+w+'</span></button>';
+  }
+  function show(){
+    var s=STEPS[st.i]; st.locked=false; st.picks=[]; progress();
+    var h="";
+    if(s.kind==="sort"){
+      h='<div class="kicker">Runde 1 · Zuordnen</div><p class="ask">Zu welchem Schritt gehört das?</p>'+
+        '<div class="item"><div class="name">'+esc(s.d.name)+'</div><div class="hint">'+esc(s.d.hint)+'</div></div>'+
+        '<div class="opts">'+optBtn("E")+optBtn("V")+optBtn("A")+optBtn("EA",0,1).replace('class="opt"','class="opt w3"')+optBtn("S",0,1)+'</div><div id="fb"></div>';
+    } else if(s.kind==="order"){
+      st.tiles=shuffle(s.d.steps); var tries=0;
+      while(tries<20 && st.tiles.every(function(t,i){return t===s.d.steps[i]})){st.tiles=shuffle(s.d.steps);tries++}
+      h='<div class="kicker">Runde 2 · Ablauf-Puzzle</div><p class="ask">Tippe die Schritte so an, wie sie nacheinander passieren.</p>'+
+        '<div class="item"><div class="name">'+esc(s.d.title)+'</div></div><div class="tiles" id="tiles"></div>'+
+        '<div class="row"><button type="button" class="btn ghost" id="undo">Zurück</button><button type="button" class="btn" id="check" disabled>Prüfen</button></div><div id="fb"></div>';
+    } else {
+      h='<div class="kicker">Runde 3 · Stimmt das?</div><p class="ask">Lies die Aussage. Stimmt sie?</p>'+
+        '<div class="item"><div class="name" style="font-size:1.35rem">'+esc(s.d.t)+'</div></div>'+
+        '<div class="tf"><button type="button" class="opt" data-v="1"><span class="ch" style="background:var(--a);color:var(--on-a)">✓</span><span class="wd" style="font-size:1rem;color:var(--ink);font-weight:700">Stimmt</span></button>'+
+        '<button type="button" class="opt" data-v="0"><span class="ch" style="background:var(--bad);color:var(--card)">✗</span><span class="wd" style="font-size:1rem;color:var(--ink);font-weight:700">Stimmt nicht</span></button></div><div id="fb"></div>';
+    }
+    $("stage").innerHTML=h;
+    if(s.kind==="sort"){ [].forEach.call($("stage").querySelectorAll(".opt"),function(b){b.onclick=function(){answerSort(b.getAttribute("data-k"))}}); }
+    else if(s.kind==="order"){ drawTiles(); $("undo").onclick=undo; $("check").onclick=checkOrder; }
+    else { [].forEach.call($("stage").querySelectorAll(".opt"),function(b){b.onclick=function(){answerTF(b.getAttribute("data-v")==="1")}}); }
+  }
+  function feedback(ok,msg,extra){
+    var last=st.i===STEPS.length-1;
+    var h='<div class="fb '+(ok?'ok':'no')+'" role="status"><strong>'+(ok?"Richtig!":(extra||"Nicht ganz."))+'</strong>'+esc(msg)+'</div>'+
+      '<button type="button" class="btn go" id="next">'+(last?"Ergebnis ansehen":"Weiter")+'</button>';
+    $("fb").innerHTML=h; $("next").onclick=next; $("next").focus({preventScroll:false});
+    $("pts").textContent=total()+" / 20";
+  }
+  function answerSort(k){
+    if(st.locked) return; st.locked=true; var s=STEPS[st.i].d, ok=(k===s.ans);
+    if(ok) st.score[0]++;
+    [].forEach.call($("stage").querySelectorAll(".opt"),function(b){
+      var bk=b.getAttribute("data-k"); b.disabled=true;
+      if(bk===s.ans) b.classList.add("right"); else if(bk===k) b.classList.add("wrong"); else b.classList.add("dim");
+    });
+    st.log.push({r:0,ok:ok,q:s.name,a:NAMES[s.ans]+" ("+(s.ans==="EA"?"E + A":s.ans)+")",why:s.why});
+    feedback(ok, ok? s.why : "Richtig wäre: "+NAMES[s.ans]+". "+s.why, "Nicht ganz.");
+  }
+  function drawTiles(){
+    var s=STEPS[st.i].d, box=$("tiles"); box.innerHTML="";
+    st.tiles.forEach(function(t,idx){
+      var pos=st.picks.indexOf(idx);
+      var b=document.createElement("button"); b.type="button"; b.className="tile"+(pos>=0?" picked":"");
+      b.innerHTML='<span class="num">'+(pos>=0?(pos+1):"")+'</span><span>'+esc(t.t)+'</span>';
+      b.disabled=st.locked||pos>=0;
+      b.onclick=function(){ if(st.locked) return; st.picks.push(idx); drawTiles(); };
+      box.appendChild(b);
+    });
+    $("check").disabled = st.picks.length!==3 || st.locked;
+    $("undo").disabled = st.picks.length===0 || st.locked;
+  }
+  function undo(){ if(st.locked) return; st.picks.pop(); drawTiles(); }
+  function checkOrder(){
+    if(st.locked||st.picks.length!==3) return; st.locked=true;
+    var s=STEPS[st.i].d, correct=0;
+    st.picks.forEach(function(idx,pos){ if(st.tiles[idx]===s.steps[pos]) correct++; });
+    var pts = correct===3?2:(correct===1?1:0);
+    st.score[1]+=pts;
+    var box=$("tiles"); box.innerHTML="";
+    st.picks.forEach(function(idx,pos){
+      var t=st.tiles[idx], good=(t===s.steps[pos]);
+      var b=document.createElement("button"); b.type="button"; b.className="tile "+(good?"right":"wrong"); b.disabled=true;
+      b.innerHTML='<span class="num" style="border-style:solid">'+(pos+1)+'</span><span>'+esc(t.t)+'</span>';
+      box.appendChild(b);
+    });
+    $("check").disabled=true; $("undo").disabled=true;
+    var order='<div class="order-good"><b>So ist es richtig:</b>'+s.steps.map(function(t){return '<div><span class="tag '+t.k+'" style="border-radius:6px;padding:0 8px;font-family:var(--font-display);font-weight:800">'+t.k+'</span><span>'+esc(t.t)+'</span></div>'}).join("")+'</div>';
+    st.log.push({r:1,ok:pts===2,q:s.title,a:"E → V → A",why:"Erst kommt die Eingabe, dann die Verarbeitung, dann die Ausgabe.",pts:pts});
+    feedback(pts===2, pts===2?"Alle drei Schritte stehen an der richtigen Stelle.":(pts===1?"Ein Schritt war richtig (1 Punkt).":"Die Reihenfolge stimmt nicht."), "Nicht ganz.");
+    $("fb").insertAdjacentHTML("afterbegin",order);
+    // Reihenfolge der Elemente: Erklärung zuerst, dann der Weiter-Knopf
+    var nx=$("next"); nx.parentNode.appendChild(nx);
+  }
+  function answerTF(v){
+    if(st.locked) return; st.locked=true; var s=STEPS[st.i].d, ok=(v===s.ans);
+    if(ok) st.score[2]++;
+    [].forEach.call($("stage").querySelectorAll(".opt"),function(b){
+      var bv=b.getAttribute("data-v")==="1"; b.disabled=true;
+      if(bv===s.ans) b.classList.add("right"); else if(bv===v) b.classList.add("wrong"); else b.classList.add("dim");
+    });
+    st.log.push({r:2,ok:ok,q:s.t,a:s.ans?"Stimmt":"Stimmt nicht",why:s.why});
+    feedback(ok, s.why, "Nicht ganz.");
+  }
+  function next(){ st.i++; if(st.i>=STEPS.length) finish(); else { show(); window.scrollTo(0,0); } }
+  function level(p){
+    if(p>=18) return "EVA-Profi";
+    if(p>=15) return "EVA-Kenner:in";
+    if(p>=10) return "Auf gutem Weg";
+    return "Schau noch einmal ins Merkblatt";
+  }
+  function finish(){
+    progress(); $("game").hidden=true; var e=$("end"); e.hidden=false;
+    var p=total(), d=new Date().toLocaleDateString("de-AT",{day:"2-digit",month:"2-digit",year:"numeric"});
+    var bad=st.log.filter(function(x){return !x.ok});
+    var h='<div class="kicker" style="text-align:center">Dein Ergebnis</div>'+
+      '<div class="score"><div class="big">'+p+'<small> / 20</small></div><div class="lvl">'+level(p)+'</div></div>'+
+      '<div class="who">'+(st.name?esc(st.name)+' · ':'')+d+'</div><div class="brk">';
+    for(var r=0;r<3;r++){ h+='<div class="r"><span>Runde '+(r+1)+' · '+ROUND_NAMES[r]+'</span><span>'+st.score[r]+' / '+MAX[r]+'</span><div class="t"><i style="width:'+(st.score[r]/MAX[r]*100)+'%"></i></div></div>'; }
+    h+='</div>';
+    if(bad.length){
+      h+='<h3 style="font-size:1.2rem">Das kannst du noch üben</h3><div class="rev">'+bad.map(function(x){return '<div class="it"><b>'+esc(x.q)+'</b>Richtig: '+esc(x.a)+'<br><span>'+esc(x.why)+'</span></div>'}).join("")+'</div>';
+    } else {
+      h+='<h3 style="font-size:1.2rem">Alles richtig. Stark!</h3>';
+    }
+    h+='<div class="row"><button type="button" class="btn" id="again">Noch einmal spielen</button></div><p class="hint-note">Willst du dein Ergebnis zeigen? Mach einen Screenshot.</p>';
+    e.innerHTML=h; $("again").onclick=function(){ e.hidden=true; $("start").hidden=false; window.scrollTo(0,0); };
+    window.scrollTo(0,0);
+  }
+  $("go").onclick=start;
+  $("nm").addEventListener("keydown",function(ev){ if(ev.key==="Enter"){ev.preventDefault();start()} });
+  document.addEventListener("keydown",function(ev){
+    if($("game").hidden || ev.target.tagName==="INPUT" || ev.ctrlKey||ev.metaKey||ev.altKey) return;
+    var s=STEPS[st.i]; if(!s) return;
+    var k=ev.key.toLowerCase();
+    if(s.kind==="sort" && !st.locked){ var m={e:"E",v:"V",a:"A",b:"EA",s:"S"}; if(m[k]) answerSort(m[k]); }
+    if(s.kind==="tf" && !st.locked){ if(k==="j"||k==="1") answerTF(true); if(k==="n"||k==="0") answerTF(false); }
+  });
+})();
+</script>
+<style id="vallex-ci">
+/* Vallex Education – Corporate Design */
+@font-face{font-family:"Inter";src:url("../../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap;}
+@font-face{font-family:"Inter";src:url("../../fonts/inter-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF;}
+@font-face{font-family:"Gochi Hand";src:url("../../fonts/gochi-hand.woff2") format("woff2");font-display:swap;}
+:root{--bg:#fff8ef;--card:#ffffff;--ink:#251919;--mut:#5c4b48;--line:#ecdfd0;--pri:#251919;--pri-ink:#ffffff;--pri-soft:#fff1dc;--e:#251919;--et:#f3e6df;--on-e:#ffffff;--v:#b86a00;--vt:#ffe2b5;--on-v:#ffffff;--a:#2e7d32;--at:#e3f3e4;--on-a:#ffffff;--s:#1b6f6f;--st:#d9fbfb;--on-s:#ffffff;--ok:#2e7d32;--okbg:#e3f3e4;--bad:#c62828;--badbg:#fde4e4;--font-display:'Inter', system-ui, sans-serif;--font-body:'Inter', system-ui, sans-serif;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#fff8ef;--card:#ffffff;--ink:#251919;--mut:#5c4b48;--line:#ecdfd0;--pri:#251919;--pri-ink:#ffffff;--pri-soft:#fff1dc;--e:#251919;--et:#f3e6df;--on-e:#ffffff;--v:#b86a00;--vt:#ffe2b5;--on-v:#ffffff;--a:#2e7d32;--at:#e3f3e4;--on-a:#ffffff;--s:#1b6f6f;--st:#d9fbfb;--on-s:#ffffff;--ok:#2e7d32;--okbg:#e3f3e4;--bad:#c62828;--badbg:#fde4e4;--font-display:'Inter', system-ui, sans-serif;--font-body:'Inter', system-ui, sans-serif;color-scheme:light}}
+html{padding-top:60px}
+body{min-height:calc(100vh - 60px)}
+body,button,input,select,textarea{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important}
+h1,h2,h3{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;letter-spacing:-.02em}
+code,kbd,pre,samp,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace !important}
+.vx-leiste{position:fixed;top:0;left:0;right:0;height:60px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1rem;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ecdfd0;font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#251919}
+.vx-leiste a{color:#251919;text-decoration:none}
+.vx-marke{display:flex;align-items:center;gap:.55rem}
+.vx-marke img{width:38px;height:38px}
+.vx-marke strong{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1}
+.vx-marke span{display:block;font-family:"Gochi Hand",cursive;font-size:.85rem;letter-spacing:.12em;line-height:1}
+.vx-zurueck{font-weight:700;font-size:.95rem;padding:.45rem .9rem;border:2px solid #251919;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #ffb347;white-space:nowrap}
+.vx-zurueck:hover{box-shadow:4px 4px 0 #ffb347}
+@media print{.vx-leiste{display:none} html{padding-top:0}}
+
+</style>
+</body></html>
