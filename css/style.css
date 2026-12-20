@@ -349,3 +349,59 @@ a.thema:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--vx
 .sa-banner-text span { font-size: .95rem; }
 .sa-banner-los { margin-left: auto; flex: none; font-weight: 800; background: #fff; border: 2px solid var(--vx-dunkel); border-radius: 999px; padding: .4rem .9rem; }
 @media (max-width: 560px) { .sa-banner { flex-wrap: wrap; } .sa-banner-los { margin-left: 0; } }
+
+/* ==========================================================
+   Erweiterung Dezember 2026: neue Bereiche und Übersicht
+   ========================================================== */
+/* Navigation: alle Bereiche, auf kleinen Bildschirmen wischbar */
+.kopfzeile nav { min-width: 0; }
+.navi { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.navi::-webkit-scrollbar { display: none; }
+.navi a { white-space: nowrap; padding: .45rem .75rem; font-size: .92rem; }
+.navi a[aria-current="page"] { background: var(--vx-dunkel); color: var(--vx-weiss); }
+@media (max-width: 1100px) {
+  .kopfzeile .container { flex-wrap: wrap; row-gap: 0; padding: .4rem 0 .2rem; }
+  .kopfzeile nav { width: 100%; }
+  .navi { padding-bottom: .4rem; }
+}
+@media (max-width: 560px) {
+  .navi { display: flex; }
+  .kopfzeile .container { min-height: 60px; }
+  .marke img { width: 40px; height: 40px; }
+}
+
+/* Klassenstufe */
+.klasse-tag { display: inline-block; font-family: var(--schrift-hand); font-size: 1.05rem; line-height: 1.3; background: var(--vx-tuerkis); border: 1.5px solid var(--vx-dunkel); border-radius: 9px; padding: 0 .6rem; transform: rotate(-2deg); white-space: nowrap; }
+.themen-hero .klasse-tag { margin-bottom: .35rem; }
+.thema-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; margin-bottom: 1.2rem; }
+.thema-kopf .thema-icon { margin-bottom: 0; }
+.thema-kopf .klasse-tag { font-size: .98rem; margin-top: .3rem; }
+
+/* Gruppen auf der Startseite */
+.gruppe-titel { display: flex; align-items: center; gap: 1rem; font-size: 1.05rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 1.2rem; color: var(--vx-text-leise); }
+.gruppe-titel::after { content: ""; flex: 1; height: 2px; background: var(--vx-linie); }
+.themen + .gruppe-titel { margin-top: 2.8rem; }
+.hero-kompakt { padding: clamp(2.4rem, 6vw, 4.5rem) 0 clamp(2.6rem, 6vw, 4.5rem); }
+.hero-kompakt .hero-bild { width: min(100%, 360px); }
+.sa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.sa-grid .sa-banner-icon { font-weight: 900; font-size: 1.5rem; }
+@media (max-width: 900px) { .sa-grid { grid-template-columns: 1fr; } }
+
+/* Dateityp PowerPoint */
+.t-pptx { background: #c43e1c; }
+
+/* Quiz-Übersicht */
+.suche { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.6rem; }
+.suche input { flex: 1 1 320px; font: inherit; padding: .75rem 1rem; border: 2px solid var(--vx-dunkel); border-radius: 14px; background: var(--vx-weiss); box-shadow: 4px 4px 0 var(--vx-orange); }
+.suche input:focus { outline: none; box-shadow: 5px 5px 0 var(--vx-dunkel); }
+#qtreffer { font-family: var(--schrift-hand); font-size: 1.2rem; }
+.thema-icon.klein { width: 48px; height: 48px; border-radius: 14px; margin: 0; flex: none; }
+.thema-icon.klein svg { width: 26px; height: 26px; }
+.quiz-gruppe .ut-kopf { align-items: center; }
+.quiz-gruppe h2 a { text-decoration: none; border-bottom: 3px solid var(--vx-orange); }
+.quiz-raster { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+@media (max-width: 560px) { .quiz-raster { grid-template-columns: 1fr; } }
+.mehr-link { white-space: nowrap; }
+.thema-fuss .zaehler { font-size: .8rem; }
+@media (max-width: 900px) { .hero-kompakt .hero-bild { width: min(55%, 240px); } }
+@media (max-width: 1100px) { .navi { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 2rem; } }
