@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Mario Valle">
+<title>Klassen-Millionär · Quizshow für die 2. Klasse HLW</title>
+<link rel="icon" type="image/png" href="../../bilder/favicon.png">
+<style>
+:root{--bg1:#251919;--bg2:#251919;--gold:#f2b134;--gold2:#ffd77a;--ink:#fff1dc;--mut:#ffe2b5;--ok:#1fb56a;--bad:#e5484d;--sel:#ff9f1c;--panel:rgba(255,255,255,.07);--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);overflow-x:hidden;
+ background:radial-gradient(900px 600px at 20% 0%,#3a2a9a55,transparent 60%),radial-gradient(900px 700px at 100% 100%,#8a2fbf44,transparent 60%),linear-gradient(160deg,var(--bg1),var(--bg2))}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 120px 90px,#fff8,transparent),radial-gradient(2px 2px at 220px 40px,#fff9,transparent),radial-gradient(1px 1px at 300px 160px,#fff,transparent);background-size:340px 220px;animation:tw 8s linear infinite}
+@keyframes tw{from{background-position:0 0}to{background-position:-340px 220px}}
+.scr{display:none;min-height:100%;padding:18px;position:relative}
+.scr.on{display:block;animation:fade .4s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:14px;padding:12px 22px;font-weight:800;color:#2b1d00;background:linear-gradient(#ffd77a,#f2b134);box-shadow:0 5px 0 #a8730a;transition:transform .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a8730a}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.red{background:linear-gradient(#ff7a7e,#e5484d);color:#fff;box-shadow:0 5px 0 #8f1f23}
+.btn.green{background:linear-gradient(#52e39a,#1fb56a);color:#042b17;box-shadow:0 5px 0 #0f6a3a}
+.btn[disabled]{opacity:.4;pointer-events:none}
+/* Start */
+.setup{max-width:860px;margin:0 auto;padding-top:8px}
+.logo{text-align:center;margin:10px 0 18px}
+.logo h1{font-size:clamp(2.2rem,6vw,4rem);margin:0;letter-spacing:.5px;background:linear-gradient(#fff,#ffd77a 60%,#f2b134);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 6px 30px #f2b13455}
+.logo p{margin:4px 0 0;color:var(--mut);font-size:1.1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(6px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+label.l{display:block;font-weight:700;font-size:.9rem;color:var(--mut);margin:0 0 6px}
+textarea,select,input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:#251919;color:var(--ink);font:inherit}
+textarea{min-height:150px;resize:vertical}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem;color:var(--mut);margin:0}
+kbd{background:#251919;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:1px 8px;color:var(--ink);font-family:Consolas,monospace}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+/* Spiel */
+.game{display:grid;grid-template-columns:1fr 260px;gap:18px;max-width:1280px;margin:0 auto;min-height:calc(100vh - 36px)}
+@media (max-width:900px){.game{grid-template-columns:1fr}.ladder{order:-1}}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.team{font-weight:800;font-size:1.15rem;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.won{margin-left:auto;font-weight:900;font-size:1.25rem;color:var(--gold2)}
+.jokers{display:flex;gap:10px}
+.jk{width:74px;height:54px;border-radius:50%/50%;border:2px solid var(--gold);background:linear-gradient(#251919,#251919);color:var(--gold2);font-weight:900;font-size:1rem;display:grid;place-items:center;position:relative;transition:transform .15s}
+.jk:hover:not([disabled]){transform:scale(1.08)}
+.jk small{position:absolute;bottom:-18px;font-size:.62rem;font-weight:700;color:var(--mut);white-space:nowrap}
+.jk.used{opacity:.35;pointer-events:none}.jk.used::after{content:"✕";position:absolute;font-size:2.4rem;color:var(--bad);font-weight:900}
+.snd{display:flex;gap:8px;align-items:center}
+.snd button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-size:1.2rem}
+.snd input{width:90px;accent-color:var(--gold)}
+.timerbar{height:10px;border-radius:999px;background:#251919;overflow:hidden;margin:6px 0 14px;border:1px solid var(--line);display:none}
+.timerbar.on{display:block}
+.timerbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--gold),var(--bad));background-size:300% 100%;transition:width 1s linear}
+.timerbar.low{animation:blink .6s infinite}@keyframes blink{50%{opacity:.4}}
+.lvl{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-weight:700;margin:20px 0 8px}
+.lvl b{color:var(--gold2);font-size:1.15rem}
+.qbox{position:relative;background:linear-gradient(#251919,#251919);border:3px solid var(--gold);border-radius:22px;padding:clamp(18px,3vw,34px);text-align:center;font-size:clamp(1.25rem,2.8vw,2.1rem);font-weight:700;line-height:1.25;min-height:120px;display:grid;place-items:center;box-shadow:0 0 40px #5a3fff44,inset 0 0 30px #0006;animation:zoom .5s both}
+@keyframes zoom{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media (max-width:640px){.ans{grid-template-columns:1fr}}
+.a{display:flex;gap:14px;align-items:center;text-align:left;padding:clamp(12px,1.8vw,20px) 20px;border-radius:999px;border:3px solid var(--gold);background:linear-gradient(#251919,#251919);color:var(--ink);font-size:clamp(1.05rem,2.1vw,1.55rem);font-weight:600;transition:all .18s;animation:zoom .5s both}
+.a:nth-child(2){animation-delay:.1s}.a:nth-child(3){animation-delay:.2s}.a:nth-child(4){animation-delay:.3s}
+.a .k{color:var(--sel);font-weight:900;flex:none}
+.a:hover:not([disabled]){background:linear-gradient(#5c4b48,#251919);transform:scale(1.015)}
+.a.sel{background:linear-gradient(#ffb84d,#ff8a00);color:#2b1500;border-color:#fff}.a.sel .k{color:#2b1500}
+.a.lock{animation:pulse .5s infinite alternate}@keyframes pulse{to{filter:brightness(1.35)}}
+.a.ok{background:linear-gradient(#52e39a,#1fb56a);color:#042b17;border-color:#fff;animation:win .4s 3}.a.ok .k{color:#042b17}
+@keyframes win{50%{transform:scale(1.04);filter:brightness(1.3)}}
+.a.bad{background:linear-gradient(#ff7a7e,#c92b30);color:#fff;border-color:#fff}.a.bad .k{color:#fff}
+.a.gone{visibility:hidden}
+.a[disabled]{cursor:default}
+.bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:20px;min-height:56px}
+.msg{text-align:center;font-size:1.15rem;margin-top:14px;min-height:1.6em;color:var(--gold2);font-weight:700}
+.fun{text-align:center;color:var(--mut);margin-top:6px;font-size:1.02rem}
+/* Joker-Panel */
+.panel{margin-top:16px;border-radius:20px;border:2px solid var(--gold);background:#120e5aee;padding:18px;display:none;animation:zoom .3s both}
+.panel.on{display:block;position:fixed;left:50%;top:50%;width:min(680px,92vw);z-index:40;box-shadow:0 0 0 100vmax rgba(5,6,30,.6),0 20px 60px #000a;animation:pin .3s both}
+@keyframes pin{from{opacity:0;transform:translate(-50%,-46%) scale(.95)}to{opacity:1;transform:translate(-50%,-50%)}}
+.panel h3{margin:0 0 12px;color:var(--gold2)}
+.aud{display:flex;gap:14px;align-items:flex-end;height:160px;justify-content:center}
+.aud div{flex:1;max-width:90px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-weight:800}
+.aud i{display:block;width:100%;border-radius:10px 10px 0 0;background:linear-gradient(#ffd77a,#f2b134);height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.tel{font-size:1.2rem;line-height:1.5}
+/* Leiter */
+.ladder{list-style:none;margin:0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;gap:5px;align-self:start}
+.ladder li{display:flex;justify-content:space-between;padding:6px 12px;border-radius:10px;font-weight:800;color:var(--sel);font-variant-numeric:tabular-nums}
+.ladder li.safe{color:#fff}
+.ladder li.done{opacity:.4}
+.ladder li.cur{background:linear-gradient(#ffb84d,#ff8a00);color:#2b1500;transform:scale(1.04);box-shadow:0 0 22px #ff9f1c88}
+.ladder li span:first-child{opacity:.8;font-weight:700}
+@media (max-width:900px){.ladder{flex-direction:row;overflow-x:auto}.ladder li{flex:none;flex-direction:column;align-items:center;font-size:.82rem}}
+/* Ende */
+.end{max-width:760px;margin:0 auto;text-align:center;padding-top:20px}
+.end .big{font-size:clamp(2.6rem,8vw,5rem);font-weight:900;color:var(--gold2);margin:6px 0}
+table.sb{width:100%;border-collapse:collapse;margin:14px 0;text-align:left}
+table.sb td,table.sb th{padding:10px 14px;border-bottom:1px solid var(--line)}
+table.sb th{color:var(--mut);font-size:.85rem;text-transform:uppercase;letter-spacing:.5px}
+table.sb tr.me td{color:var(--gold2);font-weight:800}
+.medal{font-size:1.4rem}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:14px 0}
+@media print{.stars,#cf{display:none}}
+</style>
+</head>
+<body>
+<header class="vx-leiste" aria-label="Vallex Education">
+  <a class="vx-marke" href="../../index.html" aria-label="Vallex Education – Startseite"><img src="../../bilder/logo-icon.png" alt="" width="38" height="38"><span><strong>Vallex</strong><span>EDUCATION</span></span></a>
+  <a class="vx-zurueck" href="../index.html">← Excel</a>
+</header>
+
+<div class="stars"></div><canvas id="cf"></canvas>
+
+<!-- START -->
+<div class="scr on" id="s0"><div class="setup">
+  <div class="logo"><h1>🎩 Klassen-Millionär</h1><p>Die Quizshow für die ganze Klasse · 15 Fragen · 4 Joker · 1.000.000 € Spielgeld</p></div>
+  <div class="grid2">
+    <div class="card"><label class="l" for="teams">Teams (ein Name pro Zeile, bis zu 8)</label>
+      <textarea id="teams">Team Rot
+Team Blau
+Team Grün
+Team Gelb</textarea>
+      <div style="height:12px"></div>
+      <label class="l" for="tl">Zeit pro Frage</label>
+      <select id="tl"><option value="0">ohne Zeitlimit</option><option value="30">30 Sekunden</option><option value="45">45 Sekunden</option><option value="60">60 Sekunden</option><option value="90">90 Sekunden</option></select>
+      <div class="row" style="margin-top:14px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="snd" checked style="accent-color:#f2b134;width:20px;height:20px"> Ton an</label></div>
+    </div>
+    <div class="card"><label class="l">Bedienung (auch per Tastatur)</label>
+      <div class="keys"><kbd>A</kbd><span>bis <kbd>D</kbd> Antwort auswählen</span><kbd>Enter</kbd><span>Bestätigen („Ja, endgültig“ / „Weiter“)</span><kbd>Esc</kbd><span>Abbrechen / „Nein“</span><kbd>1</kbd><span>50:50 · <kbd>2</kbd> Publikum · <kbd>3</kbd> Telefon · <kbd>4</kbd> Tauschen</span><kbd>M</kbd><span>Ton an/aus</span></div>
+      <p style="color:var(--mut);margin:14px 0 0;font-size:.92rem">Jedes Team spielt eine Runde, bis es eine Frage falsch beantwortet oder aussteigt. Fällt ein Team durch, behält es die letzte Sicherheitsstufe (500 € oder 16.000 €). Danach kommt das nächste Team.</p>
+    </div>
+  </div>
+  <div style="text-align:center;margin:22px 0 6px"><button class="btn" id="go" style="font-size:1.3rem;padding:16px 40px">Show starten ▶</button></div>
+  <footer>Quizshow von Mario Valle · 2. Klasse HLW · Alle Töne werden im Browser erzeugt</footer>
+</div></div>
+
+<!-- SPIEL -->
+<div class="scr" id="s1"><div class="game">
+  <div>
+    <div class="top">
+      <span class="team" id="tn">Team</span>
+      <div class="jokers" id="jk" style="margin-bottom:18px">
+        <button class="jk" data-j="5050" title="50:50 (Taste 1)">50:50<small>Taste 1</small></button>
+        <button class="jk" data-j="pub" title="Publikum (Taste 2)">📊<small>Publikum</small></button>
+        <button class="jk" data-j="tel" title="Telefon (Taste 3)">📞<small>Telefon</small></button>
+        <button class="jk" data-j="swap" title="Frage tauschen (Taste 4)">🔄<small>Tauschen</small></button>
+      </div>
+      <div class="snd"><button id="mt" title="Ton an/aus (M)">🔊</button><input type="range" id="vol" min="0" max="100" value="60" aria-label="Lautstärke"></div>
+      <span class="won" id="won">0 €</span>
+    </div>
+    <div class="timerbar" id="tb"><i id="tbi"></i></div>
+    <div class="lvl"><span id="lvn">Frage 1 von 15</span><b id="lva">50 €</b></div>
+    <div class="qbox" id="qb">…</div>
+    <div class="ans" id="ans"></div>
+    <div class="msg" id="msg"></div>
+    <div class="fun" id="fun"></div>
+    <div class="bar" id="bar"></div>
+    <div class="panel" id="pn"></div>
+  </div>
+  <ol class="ladder" id="ld"></ol>
+</div></div>
+
+<!-- ENDE -->
+<div class="scr" id="s2"><div class="end">
+  <div style="font-size:3rem" id="eic">🏆</div>
+  <h2 id="eh" style="margin:0">Ergebnis</h2>
+  <div class="big" id="ea">0 €</div>
+  <p id="et" style="color:var(--mut);font-size:1.15rem;margin:0"></p>
+  <div class="card" style="margin-top:18px"><b>Zwischenstand</b><table class="sb" id="sb"></table></div>
+  <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="nx">Nächstes Team ▶</button><button class="btn sec" id="rs">Neu einrichten</button></div>
+</div></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const FAST=/fast/.test(location.search);
+const AM=[50,100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,500000,1000000];
+const eur=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const guaranteed=n=>n>10?AM[9]:n>5?AM[4]:0;           // bei falscher Antwort auf Frage n
+const walk=n=>n<=1?0:AM[n-2];                          // beim Aussteigen vor Frage n
+
+/* ---------- Fragen: [Stufe, Frage, [richtig, falsch, falsch, falsch], Zusatz] ---------- */
+const D=[
+[1,'Wofür steht die Abkürzung „PC“?',['Personal Computer','Private Cloud','Power Charger','Pocket Computer'],'Der erste IBM-PC kam 1981 auf den Markt.'],
+[1,'Wie heißt die Hauptstadt von Österreich?',['Wien','Graz','Salzburg','Linz'],'Wien hat rund zwei Millionen Einwohner:innen.'],
+[2,'Welches Tier ist im Logo des Browsers Firefox zu sehen?',['Fuchs','Wolf','Katze','Drache'],'Mit „Feuerfuchs“ ist eigentlich der Rote Panda gemeint, gezeichnet wird aber ein Fuchs.'],
+[2,'Mit welcher Tastenkombination kopierst du markierten Text?',['Strg + C','Strg + V','Strg + X','Strg + P'],'Einfügen geht mit Strg + V, Ausschneiden mit Strg + X.'],
+[3,'Was ist ein „Selfie“?',['Ein Foto von sich selbst','Ein Foto von einem Haustier','Ein Foto vom Essen','Ein Foto vom Sonnenuntergang'],'„Selfie“ wurde 2013 zum Wort des Jahres der Oxford Dictionaries gewählt.'],
+[3,'Wie viele Bundesländer hat Österreich?',['9','7','8','10'],'Wien ist gleichzeitig Stadt und Bundesland.'],
+[4,'Wofür steht „WLAN“?',['Wireless Local Area Network','World Large Area Net','Wide Light Access Node','Web Link And Network'],'Auf Deutsch: drahtloses lokales Netzwerk.'],
+[4,'Welches Programm gehört NICHT zu Microsoft Office?',['Photoshop','Word','Excel','PowerPoint'],'Photoshop gehört zur Firma Adobe.'],
+[5,'Wie nennt man betrügerische Nachrichten, mit denen jemand an deine Passwörter kommen will?',['Phishing','Streaming','Mobbing','Chatting'],'Das Wort kommt von „fishing“ – Angeln nach Passwörtern.'],
+[5,'Welche Dateiendung hat eine moderne Excel-Datei?',['.xlsx','.docx','.pptx','.mp3'],'Das x am Ende steht für XML.'],
+[6,'Wofür steht „USB“?',['Universal Serial Bus','United System Board','Ultra Speed Byte','Unique Storage Box'],'USB wurde Mitte der 1990er-Jahre entwickelt, um viele verschiedene Anschlüsse zu ersetzen.'],
+[6,'Womit beginnt in Excel jede Formel normalerweise?',['=','#','?','&'],'Ohne das Gleichheitszeichen ist es nur Text. Einfach ausprobieren!'],
+[7,'Was ist ein „Bit“?',['Die kleinste Informationseinheit (0 oder 1)','Ein Bauteil für den Ton','Ein Speicherchip mit 8 GB','Ein Programm zum Zeichnen'],'Bit kommt von „binary digit“, also Binärziffer.'],
+[7,'Welches Land ist der Fläche nach das größte der Erde?',['Russland','Kanada','China','USA'],'Russland reicht über 11 Zeitzonen.'],
+[8,'Wie viele Bit hat ein Byte?',['8','2','4','16'],'Mit 8 Bit lassen sich 256 verschiedene Werte darstellen.'],
+[8,'Welcher Planet ist der Sonne am nächsten?',['Merkur','Venus','Mars','Erde'],'Ein Jahr dauert auf dem Merkur nur etwa 88 Erdentage.'],
+[9,'Wie nennt man ein Programm, das Schadsoftware erkennt und entfernt?',['Virenscanner','Browser','Tabellenkalkulation','Bildschirmschoner'],'Ein Virenscanner ist wie ein Türsteher: Er kennt die bekannten Störenfriede.'],
+[9,'Wie viele Sekunden hat eine Stunde?',['3.600','360','1.200','6.000'],'60 Minuten mal 60 Sekunden.'],
+[10,'Was bedeutet „Zwei-Faktor-Authentifizierung“?',['Anmeldung mit zwei Nachweisen, z. B. Passwort und Code','Ein doppelt so langes Passwort','Zwei Personen teilen sich ein Konto','Das Passwort wird zweimal getippt'],'Selbst wenn jemand dein Passwort kennt, fehlt ihm der zweite Faktor.'],
+[10,'Wer gilt als Erfinder des World Wide Web?',['Tim Berners-Lee','Bill Gates','Steve Jobs','Mark Zuckerberg'],'Er entwickelte die Idee 1989 am Forschungszentrum CERN.'],
+[11,'In welchem Jahr kam das erste iPhone auf den Markt?',['2007','2003','2005','2010'],'Vorgestellt wurde es im Jänner 2007, verkauft ab Juni 2007.'],
+[11,'Wie heißt die Hauptstadt von Australien?',['Canberra','Sydney','Melbourne','Perth'],'Canberra wurde als Kompromiss zwischen Sydney und Melbourne gebaut.'],
+[12,'Wie viele Spalten hat ein Excel-Tabellenblatt maximal?',['16.384','256','1.024','65.536'],'Die letzte Spalte heißt XFD.'],
+[12,'Welches chemische Symbol hat Gold?',['Au','Ag','Go','Gd'],'Au kommt vom lateinischen „aurum“.'],
+[13,'Was bedeutet das „S“ in HTTPS?',['Secure – die Verbindung ist verschlüsselt','Speed','Search','Social'],'Seriös heißt das aber nicht automatisch: Auch Betrugsseiten können HTTPS nutzen.'],
+[13,'Wie heißt der höchste Berg Österreichs?',['Großglockner','Wildspitze','Piz Buin','Dachstein'],'Der Großglockner ist 3.798 Meter hoch.'],
+[14,'Wie heißt in Excel die Spalte direkt nach der Spalte Z?',['AA','ZA','AZ','A1'],'Danach geht es mit AB, AC, AD … weiter.'],
+[14,'Wie viele Herzen hat ein Oktopus?',['3','1','2','5'],'Zwei pumpen Blut durch die Kiemen, eines durch den Körper – und sein Blut ist blau.'],
+[15,'Wie heißt die Zahl 10 hoch 100 (eine 1 mit 100 Nullen)?',['Googol','Googolplex','Terabit','Megazahl'],'Der Name der Suchmaschine Google leitet sich von diesem Wort ab.'],
+[15,'Wie viele Tasten hat ein Standard-Klavier?',['88','76','96','100'],'52 weiße und 36 schwarze Tasten.']
+].map((r,i)=>({id:i,lv:r[0],q:r[1],a:r[2],f:r[3]}));
+
+/* ---------- Ton (alles im Browser erzeugt) ---------- */
+let ac=null,master=null,vol=.6,muted=false,drone=null;
+function A(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=muted?0:vol;master.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+const N=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,dt,d,type='sine',g=.18,f2=null){if(muted)return;const c=A(),t0=c.currentTime+dt,o=c.createOscillator(),e=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);e.gain.setValueAtTime(.0001,t0);e.gain.exponentialRampToValueAtTime(g,t0+.02);e.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(e);e.connect(master);o.start(t0);o.stop(t0+d+.05)}
+function noise(dt,d,f1,f2,g=.2){if(muted)return;const c=A(),t0=c.currentTime+dt,len=Math.floor(c.sampleRate*d),b=c.createBuffer(1,len,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<len;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),fl=c.createBiquadFilter(),e=c.createGain();s.buffer=b;fl.type='bandpass';fl.Q.value=4;fl.frequency.setValueAtTime(f1,t0);fl.frequency.exponentialRampToValueAtTime(f2,t0+d);e.gain.setValueAtTime(g,t0);e.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(fl);fl.connect(e);e.connect(master);s.start(t0)}
+const S={
+ start(){[60,64,67,72,76,79].forEach((m,i)=>tone(N(m),i*.11,.5,'triangle',.18));tone(N(48),0,1.2,'sawtooth',.08)},
+ whoosh(){noise(0,.7,300,3500,.25);tone(N(43),0,.6,'sine',.2,N(55))},
+ click(){tone(900,0,.06,'square',.06)},
+ dronePlay(){S.droneStop();let k=0;const seq=[45,45,48,45,46,45,50,45];const f=()=>{tone(N(seq[k%seq.length]),0,.5,'triangle',.1);tone(N(seq[k%seq.length]-12),0,.5,'sine',.1);k++};f();drone=setInterval(f,FAST?150:520)},
+ droneStop(){if(drone){clearInterval(drone);drone=null}},
+ lock(){tone(N(36),0,1.2,'sine',.35,N(30));for(let i=0;i<14;i++)tone(N(52+i),i*.17,.22,'sawtooth',.06+i*.004)},
+ ok(big){[60,64,67,72].forEach((m,i)=>{tone(N(m),i*.09,.55,'triangle',.2);tone(N(m+12),i*.09+.02,.4,'sine',.1)});tone(N(76),.4,1,'triangle',.22);tone(N(79),.4,1,'sine',.12);if(big){[67,72,76,79,84].forEach((m,i)=>tone(N(m),.9+i*.1,.7,'triangle',.2))}},
+ bad(){tone(300,0,1.4,'sawtooth',.2,70);[55,54,53,50].forEach((m,i)=>tone(N(m),.2+i*.38,.45,'sawtooth',.12))},
+ joker(){[72,76,79,84,88].forEach((m,i)=>tone(N(m),i*.07,.3,'sine',.14))},
+ tick(){tone(1200,0,.04,'square',.05)},
+ buzz(){tone(120,0,.8,'sawtooth',.25)},
+ win(){for(let r=0;r<3;r++)[60,64,67,72,76,79,84].forEach((m,i)=>{tone(N(m),r*.9+i*.08,.6,'triangle',.18);tone(N(m-12),r*.9+i*.08,.6,'sawtooth',.05)});noise(0,2.5,2000,6000,.08)}
+};
+function setMute(m){muted=m;$('#mt').textContent=m?'🔇':'🔊';if(master)master.gain.value=m?0:vol;if(m)S.droneStop()}
+$('#mt').onclick=()=>{setMute(!muted)};
+$('#vol').oninput=e=>{vol=e.target.value/100;if(master)master.gain.value=muted?0:vol};
+
+/* ---------- Spielzustand ---------- */
+let teams=[],ti=0,scores={},used=new Set(),G=null,TL=0,tmr=null,tleft=0;
+function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+$('#go').onclick=()=>{
+  teams=$('#teams').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8);if(!teams.length)teams=['Die Klasse'];
+  TL=+$('#tl').value;scores={};teams.forEach(t=>scores[t]=null);ti=0;used=new Set();
+  setMute(!$('#snd').checked);A();S.start();startRun();show('s1')};
+function startRun(){
+  G={lv:1,jk:{'5050':1,pub:1,tel:1,swap:1},q:null,opts:[],sel:-1,state:'idle',gone:[]};
+  $('#tn').textContent='🎙️ '+teams[ti];buildLadder();$$('.jk').forEach(b=>b.classList.remove('used'));
+  setTimeout(loadQ,FAST?10:900)}
+function buildLadder(){$('#ld').innerHTML=AM.map((a,i)=>`<li data-i="${i+1}" class="${(i===4||i===9)?'safe':''}"><span>${i+1}</span><span>${eur(a)}</span></li>`).join('');ladderMark()}
+function ladderMark(){$$('#ld li').forEach(li=>{const i=+li.dataset.i;li.classList.toggle('cur',i===G.lv);li.classList.toggle('done',i<G.lv)});$('#won').textContent=eur(walk(G.lv));$('#lvn').textContent=`Frage ${G.lv} von 15`;$('#lva').textContent=eur(AM[G.lv-1])}
+function chooseQ(lv,not){let pool=D.filter(d=>d.lv===lv&&d.id!==not&&!used.has(d.id));if(!pool.length){D.filter(d=>d.lv===lv).forEach(d=>used.delete(d.id));pool=D.filter(d=>d.lv===lv&&d.id!==not)}return pick(pool)}
+function loadQ(q){
+  G.q=q||chooseQ(G.lv);used.add(G.q.id);G.opts=shuffle(G.q.a.map((t,i)=>({t,ok:i===0})));G.sel=-1;G.gone=[];G.state='ask';
+  $('#qb').textContent=G.q.q;$('#qb').style.animation='none';void $('#qb').offsetWidth;$('#qb').style.animation='';
+  $('#ans').innerHTML=G.opts.map((o,i)=>`<button class="a" data-i="${i}"><span class="k">${'ABCD'[i]}:</span><span>${o.t}</span></button>`).join('');
+  $$('.a').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+  $('#msg').textContent='';$('#fun').textContent='';closePanel();ladderMark();S.whoosh();setTimeout(S.dronePlay,FAST?0:700);startTimer();setBar([]);
+  $$('.jk').forEach(b=>b.disabled=false)}
+function setBar(list){const bar=$('#bar');bar.innerHTML='';list.forEach(x=>{const b=document.createElement('button');b.className='btn '+(x.c||'');b.textContent=x.l;b.onclick=x.f;bar.appendChild(b)});G.bar=list}
+function choose(i){if(G.state!=='ask'||G.gone.includes(i))return;G.sel=i;S.click();$$('.a').forEach((b,j)=>b.classList.toggle('sel',j===i));
+  $('#msg').textContent='Ist das Ihre endgültige Antwort?';setBar([{l:'Ja, endgültig',c:'green',f:lockIn},{l:'Nein',c:'sec',f:()=>{G.sel=-1;$$('.a').forEach(b=>b.classList.remove('sel'));$('#msg').textContent='';setBar([])}}]);
+  if(!muted&&!drone)S.dronePlay()}
+function lockIn(){if(G.sel<0||G.state!=='ask')return;G.state='lock';stopTimer();S.droneStop();closePanel();setBar([]);$('#msg').textContent='Die Antwort wird eingeloggt …';$$('.jk').forEach(b=>b.disabled=true);
+  $$('.a')[G.sel].classList.add('lock');S.lock();setTimeout(reveal,FAST?30:2900)}
+const PRAISE=['Richtig! Applaus!','Das war souverän!','Stark – weiter so!','Genau so geht das!','Das Publikum tobt!'];
+function reveal(){const ok=G.opts[G.sel].ok;G.state='reveal';
+  $$('.a').forEach((b,i)=>{b.classList.remove('sel','lock');if(G.opts[i].ok)b.classList.add('ok');else if(i===G.sel)b.classList.add('bad')});
+  $('#fun').textContent=G.q.f;
+  if(ok){const last=G.lv===15;S[last?'win':'ok'](G.lv>=5);burst(last?200:G.lv>=5?70:30);$('#msg').textContent=last?'🎉 EINE MILLION! Unglaublich!':pick(PRAISE)+' Jetzt '+eur(AM[G.lv-1])+' sicher'+((G.lv===5||G.lv===10)?' (Sicherheitsstufe!)':'')+'.';
+    if(last)setBar([{l:'Zur Auswertung ▶',f:()=>finish('win')}]);else setBar([{l:'Weiter ▶',f:()=>{G.lv++;loadQ()}}])}
+  else{S.bad();$('#msg').textContent='Leider falsch. Die richtige Antwort ist grün markiert.';setBar([{l:'Zur Auswertung ▶',f:()=>finish('lose')}])}}
+function finish(how,amount){let a=amount;if(a==null)a=how==='win'?AM[14]:guaranteed(G.lv);scores[teams[ti]]=Math.max(scores[teams[ti]]||0,a);G.end={how,a};S.droneStop();stopTimer();
+  $('#eic').textContent=how==='win'?'🏆':how==='walk'?'🚶':a>=16000?'🎉':a>0?'👏':'😅';
+  $('#eh').textContent=how==='win'?'Klassen-Millionär!':how==='walk'?'Ausgestiegen – mit Gewinn!':'Das war’s für '+teams[ti];
+  $('#ea').textContent=eur(a);
+  $('#et').textContent=how==='walk'?`${teams[ti]} nimmt ${eur(a)} mit.`:how==='lose'?`${teams[ti]} scheitert bei Frage ${G.lv} und behält die Sicherheitsstufe.`:`${teams[ti]} hat alle 15 Fragen geschafft!`;
+  const rows=Object.entries(scores).sort((x,y)=>(y[1]??-1)-(x[1]??-1));const med=['🥇','🥈','🥉'];
+  $('#sb').innerHTML='<tr><th></th><th>Team</th><th>Bestes Ergebnis</th></tr>'+rows.map(([t,s],i)=>`<tr class="${t===teams[ti]?'me':''}"><td class="medal">${s==null?'':med[i]||''}</td><td>${t}</td><td>${s==null?'noch nicht gespielt':eur(s)}</td></tr>`).join('');
+  const nxt=teams[(ti+1)%teams.length];$('#nx').textContent=teams.length>1?`Nächstes Team: ${nxt} ▶`:'Nochmal spielen ▶';
+  if(how==='win'){S.win();burst(260)}else if(a>=16000){burst(120)}
+  show('s2')}
+$('#nx').onclick=()=>{ti=(ti+1)%teams.length;startRun();show('s1')};
+$('#rs').onclick=()=>{S.droneStop();show('s0')};
+
+/* ---------- Aussteigen ---------- */
+function walkAsk(){if(G.state!=='ask')return;const a=walk(G.lv);$('#msg').textContent=`Wirklich aussteigen und ${eur(a)} mitnehmen?`;setBar([{l:'Ja, aussteigen',c:'red',f:()=>{finish('walk',a)}},{l:'Nein, weiterspielen',c:'sec',f:()=>{$('#msg').textContent='';if(G.sel>=0)choose(G.sel);else setBar([])}}])}
+/* Aussteigen-Button */
+(function(){const b=document.createElement('button');b.className='btn sec';b.id='wk';b.textContent='🚪 Aussteigen';b.style.cssText='margin-left:6px';b.onclick=walkAsk;$('.top').insertBefore(b,$('.snd'))})();
+
+/* ---------- Joker ---------- */
+function closePanel(){$('#pn').classList.remove('on');$('#pn').innerHTML='';clearInterval(G&&G.telT)}
+function remaining(){return G.opts.map((o,i)=>i).filter(i=>!G.gone.includes(i))}
+function useJoker(j){if(!G||G.state!=='ask'||!G.jk[j])return;G.jk[j]=0;$(`.jk[data-j="${j}"]`).classList.add('used');S.joker();
+  if(j==='5050'){const wrong=shuffle(remaining().filter(i=>!G.opts[i].ok)).slice(0,2);G.gone.push(...wrong);$$('.a').forEach((b,i)=>b.classList.toggle('gone',G.gone.includes(i)));if(G.gone.includes(G.sel)){G.sel=-1;$$('.a').forEach(b=>b.classList.remove('sel'));setBar([])}}
+  if(j==='pub'){const rem=remaining(),acc=Math.max(.35,.88-G.lv*.04),pc=Math.round(acc*100+(Math.random()*14-7)),right=G.opts.findIndex(o=>o.ok);let rest=100-pc;const w=rem.filter(i=>i!==right).map(()=>Math.random()+.2),sw=w.reduce((a,b)=>a+b,0);const v={};v[right]=pc;let k=0,sum=pc;rem.filter(i=>i!==right).forEach((i,n,arr)=>{const x=n===arr.length-1?100-sum:Math.round(rest*w[n]/sw);v[i]=x;sum+=x});
+    $('#pn').innerHTML='<h3>📊 Das Publikum stimmt ab</h3><div class="aud">'+[0,1,2,3].map(i=>G.gone.includes(i)?'<div></div>':`<div><span>${v[i]}%</span><i data-h="${v[i]}"></i><span style="color:var(--sel)">${'ABCD'[i]}</span></div>`).join('')+'</div><div style="text-align:center;margin-top:12px"><button class="btn sec" id="pc">Schließen</button></div>';openPanel();setTimeout(()=>$$('.aud i').forEach(e=>e.style.height=e.dataset.h*1.2+'px'),60);$('#pc').onclick=closePanel}
+  if(j==='tel'){const rem=remaining(),right=G.opts.findIndex(o=>o.ok),ok=Math.random()<Math.max(.45,.9-G.lv*.04);const letter=ok?right:pick(rem.filter(i=>i!==right));const who=pick(['Oma Hilde','Onkel Franz','dein:e Banknachbar:in','der Hausmeister','Tante Gerda','ein berühmter Influencer','die Direktorin']);const sure=ok?60+Math.floor(Math.random()*35):40+Math.floor(Math.random()*30);
+    const line=pick([`„Hmm … lass mich nachdenken … ich würde ${'ABCD'[letter]} sagen. Bin mir zu ${sure} Prozent sicher.“`,`„Das hatten wir doch letztens! Ich glaube, es ist ${'ABCD'[letter]}.“`,`„Puh, schwierig. Mein Bauchgefühl sagt ${'ABCD'[letter]}.“`,`„Moment, ich google … äh, ich meine: ich weiß es! ${'ABCD'[letter]}!“`]);
+    let left=FAST?2:30;$('#pn').innerHTML=`<h3>📞 Du rufst an: ${who}</h3><div class="tel" id="tt">⏳ Verbindung wird aufgebaut …</div><div style="margin-top:10px;color:var(--mut)">Tipp: Die Klasse darf zusätzlich laut mitdiskutieren! Noch <b id="tc">${left}</b> s</div><div style="text-align:center;margin-top:12px"><button class="btn sec" id="pc">Auflegen</button></div>`;openPanel();$('#pc').onclick=closePanel;
+    setTimeout(()=>{const t=$('#tt');if(t)t.textContent=line},FAST?50:1800);G.telT=setInterval(()=>{left--;const e=$('#tc');if(e)e.textContent=Math.max(0,left);if(left<=0){clearInterval(G.telT)}},1000)}
+  if(j==='swap'){const nq=chooseQ(G.lv,G.q.id);G.opts=shuffle(nq.a.map((t,i)=>({t,ok:i===0})));G.q=nq;used.add(nq.id);G.sel=-1;G.gone=[];$('#qb').textContent=nq.q;$('#ans').innerHTML=G.opts.map((o,i)=>`<button class="a" data-i="${i}"><span class="k">${'ABCD'[i]}:</span><span>${o.t}</span></button>`).join('');$$('.a').forEach(b=>b.onclick=()=>choose(+b.dataset.i));$('#msg').textContent='Neue Frage!';setBar([])}}
+function openPanel(){$('#pn').classList.add('on')}
+$$('.jk').forEach(b=>b.onclick=()=>useJoker(b.dataset.j));
+
+/* ---------- Zeitlimit ---------- */
+function startTimer(){stopTimer();const tb=$('#tb');if(!TL){tb.classList.remove('on','low');return}tleft=TL;tb.classList.add('on');tb.classList.remove('low');$('#tbi').style.transition='none';$('#tbi').style.width='100%';void tb.offsetWidth;$('#tbi').style.transition='';
+  tmr=setInterval(()=>{tleft--;$('#tbi').style.width=Math.max(0,tleft/TL*100)+'%';if(tleft<=10&&tleft>0){tb.classList.add('low');S.tick()}if(tleft<=0){stopTimer();timeUp()}},1000)}
+function stopTimer(){if(tmr){clearInterval(tmr);tmr=null}$('#tb').classList.remove('low')}
+function timeUp(){if(G.state!=='ask')return;S.droneStop();S.buzz();G.state='reveal';$$('.a').forEach((b,i)=>{if(G.opts[i].ok)b.classList.add('ok')});$('#msg').textContent='⏰ Die Zeit ist abgelaufen!';$('#fun').textContent=G.q.f;closePanel();$$('.jk').forEach(b=>b.disabled=true);setBar([{l:'Zur Auswertung ▶',f:()=>finish('lose')}])}
+
+/* ---------- Tastatur ---------- */
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.id!=='vol')return;const k=e.key;
+  if(k.toLowerCase()==='m'){setMute(!muted);return}
+  if(!$('#s1').classList.contains('on'))return;
+  const ai='abcd'.indexOf(k.toLowerCase());if(ai>=0&&k.length===1){choose(ai);return}
+  if(k==='1')useJoker('5050');if(k==='2')useJoker('pub');if(k==='3')useJoker('tel');if(k==='4')useJoker('swap');
+  if(k==='Enter'||k===' '){if(G.bar&&G.bar.length){e.preventDefault();G.bar[0].f()}}
+  if(k==='Escape'){closePanel();const sec=G.bar&&G.bar.find(x=>x.c==='sec');if(sec)sec.f()}});
+
+/* ---------- Konfetti ---------- */
+const cv=$('#cf'),cx=cv.getContext('2d');let parts=[],raf=0;
+function sz(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',sz);sz();
+function burst(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#f2b134','#ffd77a','#ff9f1c','#52e39a','#7b6bff','#fff'];for(let i=0;i<n;i++)parts.push({x:innerWidth*(.2+Math.random()*.6),y:innerHeight*.3,vx:(Math.random()-.5)*12,vy:-Math.random()*11-2,g:.22,s:6+Math.random()*7,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.35,life:110+Math.random()*60});if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life>0&&p.y<cv.height+30);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s/1.6);cx.restore()});raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+</script>
+<style id="vallex-ci">
+/* Vallex Education – Corporate Design */
+@font-face{font-family:"Inter";src:url("../../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap;}
+@font-face{font-family:"Inter";src:url("../../fonts/inter-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF;}
+@font-face{font-family:"Gochi Hand";src:url("../../fonts/gochi-hand.woff2") format("woff2");font-display:swap;}
+:root{--bg1:#1d1312;--bg2:#3d2622;--gold:#ffb347;--gold2:#ffe2b5;--ink:#fff8ef;--mut:#e9dcd0;--sel:#ffb347;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg1:#1d1312;--bg2:#3d2622;--gold:#ffb347;--gold2:#ffe2b5;--ink:#fff8ef;--mut:#e9dcd0;--sel:#ffb347;color-scheme:light}}
+html{padding-top:60px}
+body{min-height:calc(100vh - 60px)}
+body,button,input,select,textarea{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important}
+h1,h2,h3{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;letter-spacing:-.02em}
+code,kbd,pre,samp,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace !important}
+.vx-leiste{position:fixed;top:0;left:0;right:0;height:60px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1rem;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ecdfd0;font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#251919}
+.vx-leiste a{color:#251919;text-decoration:none}
+.vx-marke{display:flex;align-items:center;gap:.55rem}
+.vx-marke img{width:38px;height:38px}
+.vx-marke strong{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1}
+.vx-marke span{display:block;font-family:"Gochi Hand",cursive;font-size:.85rem;letter-spacing:.12em;line-height:1}
+.vx-zurueck{font-weight:700;font-size:.95rem;padding:.45rem .9rem;border:2px solid #251919;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #ffb347;white-space:nowrap}
+.vx-zurueck:hover{box-shadow:4px 4px 0 #ffb347}
+@media print{.vx-leiste{display:none} html{padding-top:0}}
+
+</style>
+</body>
+</html>
