@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vallex Education">
+<title>Quiz: Der Geschäftsbrief – Vallex Education</title>
+<meta name="theme-color" content="#ffb347">
+<link rel="icon" type="image/png" href="../../bilder/favicon.png">
+<style>
+@font-face{font-family:"Inter";src:url("../../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215;}
+@font-face{font-family:"Inter";src:url("../../fonts/inter-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Gochi Hand";src:url("../../fonts/gochi-hand.woff2") format("woff2");font-display:swap;}
+:root{--d:#251919;--o:#ffb347;--oh:#ffe2b5;--t:#9cf6f6;--r:#f5c7c7;--c:#fff8ef;--w:#fff;--m:#5c4b48;--l:#ecdfd0;--ok:#2e7d32;--okbg:#e3f3e4;--bad:#c62828;--badbg:#fde4e4;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{padding-top:60px}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--c);color:var(--d);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:calc(100vh - 60px)}
+body::before{content:"";position:fixed;inset:60px 0 0;z-index:-1;background-image:radial-gradient(rgba(37,25,25,.08) 1.2px,transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(to bottom,#000 10%,transparent 60%)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--d);outline-offset:3px;border-radius:8px}
+.vx-leiste{position:fixed;top:0;left:0;right:0;height:60px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1rem;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--l)}
+.vx-leiste a{color:var(--d);text-decoration:none}
+.vx-marke{display:flex;align-items:center;gap:.55rem}
+.vx-marke img{width:38px;height:38px}
+.vx-marke strong{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1}
+.vx-marke span{display:block;font-family:"Gochi Hand",cursive;font-size:.85rem;letter-spacing:.12em;line-height:1}
+.vx-zurueck{font-weight:700;font-size:.95rem;padding:.45rem .9rem;border:2px solid var(--d);border-radius:999px;background:#fff;box-shadow:3px 3px 0 var(--o);white-space:nowrap}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 56px}
+.card{background:var(--w);border:2px solid var(--d);border-radius:20px;box-shadow:6px 6px 0 var(--d);padding:clamp(20px,4vw,32px)}
+.hand{font-family:"Gochi Hand",cursive;font-weight:400}
+.ueber{font-family:"Gochi Hand",cursive;font-size:1.3rem;display:inline-block;transform:rotate(-2deg)}
+.ueber::before{content:"✎ ";color:var(--o)}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:.3rem 0 .7rem}
+.lead{color:var(--m);margin-bottom:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.3rem}
+.chips span{font-size:.85rem;font-weight:700;background:var(--c);border:1px solid var(--l);border-radius:999px;padding:.2rem .75rem}
+label{display:block;font-weight:700;font-size:.95rem;margin-bottom:.35rem}
+input[type=text]{width:100%;font:inherit;padding:.75rem .9rem;border:2px solid var(--l);border-radius:12px;background:var(--c);margin-bottom:1.2rem}
+input[type=text]:focus{border-color:var(--d);outline:none}
+.modi{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.knopf{display:block;width:100%;border:2px solid var(--d);border-radius:14px;padding:.85rem 1rem;font-weight:800;text-align:center;background:var(--w);transition:transform .15s,box-shadow .15s}
+.knopf small{display:block;font-weight:500;font-size:.85rem;color:var(--m)}
+.knopf.haupt{background:var(--d);color:#fff;box-shadow:4px 4px 0 var(--o)}
+.knopf.haupt small{color:#e9dcd0}
+.knopf:hover{transform:translate(-2px,-2px)}
+.knopf.haupt:hover{box-shadow:6px 6px 0 var(--o)}
+.tipp{font-family:"Gochi Hand",cursive;font-size:1.1rem;text-align:center;margin-top:1rem;color:var(--m)}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:.6rem}
+.pts{background:var(--oh);border:1.5px solid var(--d);border-radius:999px;padding:.1rem .8rem;font-size:.95rem}
+.bar{height:12px;border-radius:99px;background:var(--l);overflow:hidden;margin-bottom:1rem;border:1.5px solid var(--d)}
+.bar i{display:block;height:100%;width:0;background:var(--o);transition:width .3s}
+.frage{font-size:clamp(1.2rem,4vw,1.5rem);font-weight:800;line-height:1.3;margin-bottom:1.1rem}
+.opts{display:grid;gap:.7rem}
+.opt{display:flex;align-items:center;gap:.9rem;text-align:left;padding:.8rem .9rem;border:2px solid var(--d);border-radius:14px;background:var(--w);font-weight:600;min-height:60px;transition:transform .12s,background .12s}
+.opt:not(:disabled):hover{background:var(--oh);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--d)}
+.opt .l{flex:none;width:36px;height:36px;border-radius:50%;background:var(--d);color:var(--o);display:grid;place-items:center;font-weight:900}
+.opt:disabled{cursor:default}
+.opt.richtig{background:var(--okbg);border-color:var(--ok)} .opt.richtig .l{background:var(--ok);color:#fff}
+.opt.falsch{background:var(--badbg);border-color:var(--bad)} .opt.falsch .l{background:var(--bad);color:#fff}
+.opt.blass{opacity:.5}
+.fb{margin-top:1rem;border:2px solid;border-radius:14px;padding:.85rem 1rem}
+.fb.ok{background:var(--okbg);border-color:var(--ok)} .fb.no{background:var(--badbg);border-color:var(--bad)}
+.fb strong{display:block;font-size:1.1rem}
+.weiter{margin-top:1rem}
+.score{text-align:center;margin:.6rem 0 1rem}
+.score .gross{font-size:4rem;font-weight:900;line-height:1;letter-spacing:-.04em}
+.score .gross small{font-size:1.6rem;color:var(--m)}
+.score .stufe{display:inline-block;margin-top:.6rem;font-family:"Gochi Hand",cursive;font-size:1.5rem;background:var(--o);border:2px solid var(--d);border-radius:12px;padding:.1rem .8rem;transform:rotate(-2deg)}
+.wer{text-align:center;color:var(--m);font-size:.95rem}
+.rueck{display:grid;gap:.6rem;margin:1.2rem 0}
+.it{border:2px solid var(--l);border-left-width:7px;border-radius:12px;padding:.6rem .85rem;font-size:.95rem}
+.it.ok{border-left-color:var(--ok)} .it.no{border-left-color:var(--bad)}
+.it b{display:block} .it span{color:var(--m)}
+.knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media(max-width:560px){.modi,.knoepfe{grid-template-columns:1fr}.vx-marke strong{font-size:1rem}body{font-size:17px}}
+@media print{.vx-leiste,#start,#spiel,.knoepfe{display:none!important}html{padding-top:0}.card{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="vx-leiste" aria-label="Vallex Education">
+  <a class="vx-marke" href="../../index.html" aria-label="Vallex Education – Startseite"><img src="../../bilder/logo-icon.png" alt="" width="38" height="38"><span><strong>Vallex</strong><span>EDUCATION</span></span></a>
+  <a class="vx-zurueck" href="../index.html">← Geschäftsbrief</a>
+</header>
+<main class="wrap">
+<section id="start" class="card">
+  <span class="ueber">Quiz</span>
+  <h1>Quiz: Der Geschäftsbrief</h1>
+  <p class="lead">Bestandteile des Geschäftsbriefs, ihre Reihenfolge und die wichtigsten Maße für Blatt und Kuvert.</p>
+  <div class="chips"><span id="anz"></span><span>sofort Rückmeldung</span><span>mit Erklärung</span><span>so oft du willst</span></div>
+  <label for="nm">Dein Name (freiwillig)</label>
+  <input id="nm" type="text" autocomplete="off" maxlength="60" placeholder="z. B. Anna">
+  <div class="modi">
+    <button class="knopf haupt" id="kurz" type="button">Kurz-Quiz<small id="kurzinfo"></small></button>
+    <button class="knopf" id="alle" type="button">Alle Fragen<small id="alleinfo"></small></button>
+  </div>
+  <p class="tipp">Tipp: Antworte mit den Tasten 1 bis 4 oder A bis D, weiter mit Enter.</p>
+</section>
+<section id="spiel" hidden>
+  <div class="top"><span id="zaehler"></span><span class="pts" id="punkte"></span></div>
+  <div class="bar"><i id="fort"></i></div>
+  <div class="card">
+    <p class="frage" id="frage" aria-live="polite"></p>
+    <div class="opts" id="opts"></div>
+    <div id="fb" class="fb" hidden></div>
+    <button class="knopf haupt weiter" id="weiter" type="button" hidden>Weiter →</button>
+  </div>
+</section>
+<section id="ende" class="card" hidden></section>
+</main>
+<script>
+"use strict";
+const FRAGEN = [
+{
+"q": "Wie schreibst du die Betreffangabe?",
+"o": [
+"Kurz und fett, ohne das Wort „Betreff“",
+"Mit dem Wort „Betreff:“ davor",
+"Ganz in Großbuchstaben am Briefende",
+"Als langen Satz in Kursivschrift"
+],
+"r": 0,
+"e": "Der Betreff fasst den Inhalt kurz zusammen und wird fett geschrieben – das Wort „Betreff“ steht nicht dabei."
+},
+{
+"q": "Welches Beispiel ist ein Beförderungsvermerk?",
+"o": [
+"Einschreiben",
+"Mit freundlichen Grüßen",
+"Ihr Zeichen",
+"Anlage"
+],
+"r": 0,
+"e": "Der Beförderungsvermerk sagt, wie der Brief verschickt wird, z. B. „Einschreiben“. Er steht über der Anschrift."
+},
+{
+"q": "Was ist die Grußformel?",
+"o": [
+"„Mit freundlichen Grüßen“",
+"„Sehr geehrte Damen und Herren“",
+"„Einschreiben“",
+"„Ihre Nachricht vom“"
+],
+"r": 0,
+"e": "Die Grußformel ist der höfliche Abschiedsgruß am Ende des Textes."
+},
+{
+"q": "Worauf weist der Beilagenvermerk hin?",
+"o": [
+"Auf beigefügte Dokumente",
+"Auf die Versandart",
+"Auf den Bearbeiter",
+"Auf das Datum"
+],
+"r": 0,
+"e": "Der Beilagenvermerk steht am Briefende und nennt die Beilagen (z. B. „Anlage“)."
+},
+{
+"q": "Was gibt der Verteilervermerk an?",
+"o": [
+"Wer eine Kopie des Briefes erhält",
+"Wer den Brief geschrieben hat",
+"Wie viel der Brief kostet",
+"Wann der Brief ankommt"
+],
+"r": 0,
+"e": "Der Verteilervermerk nennt weitere Personen oder Stellen, die eine Kopie bekommen."
+},
+{
+"q": "Was ist die „Wiederholung der Unterschrift“?",
+"o": [
+"Der maschinengeschriebene Name unter der handschriftlichen Unterschrift",
+"Eine zweite handschriftliche Unterschrift",
+"Die Unterschrift des Empfängers",
+"Der Name im Briefkopf"
+],
+"r": 0,
+"e": "So kann man den Namen auch lesen, wenn die Unterschrift schwer lesbar ist."
+},
+{
+"q": "Was sind „fremde Bezugszeichen“?",
+"o": [
+"Angaben wie „Ihr Zeichen“ oder „Ihre Nachricht vom“",
+"Die Telefonnummer des Absenders",
+"Das Logo der Firma",
+"Die Grußformel"
+],
+"r": 0,
+"e": "Sie verweisen auf ein früheres Schreiben oder Zeichen des Empfängers."
+},
+{
+"q": "Was steht NICHT im Bezugszeichenblock?",
+"o": [
+"Die Grußformel",
+"Das Datum",
+"Der Name der Bearbeiterin oder des Bearbeiters",
+"Die Telefon-Durchwahl"
+],
+"r": 0,
+"e": "Im Bezugszeichenblock stehen Datum, Zeichen, Bearbeiter/in, Telefon und E-Mail."
+},
+{
+"q": "Du kennst die Person nicht, an die du schreibst. Welche Briefanrede passt?",
+"o": [
+"Sehr geehrte Damen und Herren",
+"Hallo zusammen",
+"Liebe Firma",
+"Servus"
+],
+"r": 0,
+"e": "Ist der Name bekannt, schreibst du „Sehr geehrte Frau …“ oder „Sehr geehrter Herr …“."
+},
+{
+"q": "Was ist die Firmierung?",
+"o": [
+"Die offizielle Unternehmensbezeichnung zwischen Grußformel und Unterschrift",
+"Das Logo im Briefkopf",
+"Die Adresse des Empfängers",
+"Der Betreff"
+],
+"r": 0,
+"e": "Die Firmierung zeigt, dass im Namen des Unternehmens unterschrieben wird."
+},
+{
+"q": "Wie groß ist ein A4-Blatt?",
+"o": [
+"210 × 297 mm",
+"200 × 300 mm",
+"148 × 210 mm",
+"297 × 420 mm"
+],
+"r": 0,
+"e": "A4 = 210 × 297 mm. Die Hälfte davon ist A5."
+},
+{
+"q": "Wie groß ist das Fenster eines Fensterkuverts (außer C4)?",
+"o": [
+"45 × 90 mm",
+"55 × 90 mm",
+"30 × 60 mm",
+"90 × 110 mm"
+],
+"r": 0,
+"e": "Beim C4-Kuvert ist das Fenster 55 × 90 mm groß, bei den anderen 45 × 90 mm."
+},
+{
+"q": "Bis wie weit vom oberen Blattrand reicht der Platz für den Briefkopf?",
+"o": [
+"bis 45 mm",
+"bis 10 mm",
+"bis 100 mm",
+"bis 150 mm"
+],
+"r": 0,
+"e": "Der Absender (Briefkopf) hat bis 45 mm vom oberen Blattrand Platz."
+},
+{
+"q": "Wo steht beim Fensterkuvert die erste Zeile der Empfängeranschrift?",
+"o": [
+"55 mm vom oberen Blattrand",
+"20 mm vom oberen Blattrand",
+"105 mm vom oberen Blattrand",
+"150 mm vom oberen Blattrand"
+],
+"r": 0,
+"e": "Die Anschrift liegt zwischen 55 mm und 85 mm vom oberen Blattrand – genau im Fenster."
+},
+{
+"q": "Wo liegt die Faltmarke für ein DL-Kuvert (C5/6)?",
+"o": [
+"105 mm vom oberen Blattrand",
+"148,5 mm vom oberen Blattrand",
+"45 mm vom oberen Blattrand",
+"210 mm vom oberen Blattrand"
+],
+"r": 0,
+"e": "Bei 105 mm wird gefaltet. 148,5 mm ist die Loch- bzw. Faltmarke für das C5-Kuvert."
+},
+{
+"q": "Wie viel Platz lässt du für die handschriftliche Unterschrift?",
+"o": [
+"3 bis 4 Leerzeilen",
+"Keine Leerzeile",
+"10 Leerzeilen",
+"Eine halbe Seite"
+],
+"r": 0,
+"e": "Zwischen Grußformel bzw. Firmierung und dem maschinengeschriebenen Namen bleiben 3 bis 4 Leerzeilen."
+}
+];
+const KURZ = 10;
+const L = ["A","B","C","D"];
+const $ = id => document.getElementById(id);
+let S = null;
+function mische(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+$("anz").textContent = FRAGEN.length + " Fragen";
+$("kurzinfo").textContent = Math.min(KURZ,FRAGEN.length) + " zufällige Fragen";
+$("alleinfo").textContent = FRAGEN.length + " Fragen";
+function start(n){
+  S = {name:$("nm").value.trim(), liste:mische(FRAGEN.map((_,i)=>i)).slice(0,n), i:0, p:0, wahl:[]};
+  $("start").hidden = true; $("ende").hidden = true; $("spiel").hidden = false; zeige();
+}
+function zeige(){
+  const f = FRAGEN[S.liste[S.i]];
+  S.opt = f.o.length === 2 ? f.o.map((t,k)=>({t,k})) : mische(f.o.map((t,k)=>({t,k})));
+  $("zaehler").textContent = "Frage " + (S.i+1) + " von " + S.liste.length;
+  $("punkte").textContent = S.p + " richtig";
+  $("fort").style.width = (S.i / S.liste.length * 100) + "%";
+  $("frage").textContent = f.q;
+  const box = $("opts"); box.innerHTML = "";
+  S.opt.forEach((o,k)=>{
+    const b = document.createElement("button"); b.type = "button"; b.className = "opt";
+    const l = document.createElement("span"); l.className = "l"; l.textContent = L[k];
+    const t = document.createElement("span"); t.textContent = o.t;
+    b.append(l,t); b.onclick = () => antwort(k); box.appendChild(b);
+  });
+  $("fb").hidden = true; $("weiter").hidden = true; S.offen = true;
+  box.firstChild.focus({preventScroll:true});
+}
+function antwort(k){
+  if(!S.offen) return; S.offen = false;
+  const f = FRAGEN[S.liste[S.i]], ok = S.opt[k].k === f.r;
+  if(ok) S.p++;
+  S.wahl.push({q:f.q, ok, richtig:f.o[f.r], e:f.e});
+  [...$("opts").children].forEach((b,j)=>{
+    b.disabled = true;
+    if(S.opt[j].k === f.r) b.classList.add("richtig");
+    else if(j === k) b.classList.add("falsch"); else b.classList.add("blass");
+  });
+  const fb = $("fb"); fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = ""; const s = document.createElement("strong");
+  s.textContent = ok ? "Richtig! ✓" : "Leider falsch. Richtig ist: " + f.o[f.r];
+  const p = document.createElement("p"); p.textContent = f.e || "";
+  fb.append(s,p);
+  $("punkte").textContent = S.p + " richtig";
+  const w = $("weiter"); w.hidden = false; w.textContent = S.i+1 < S.liste.length ? "Weiter →" : "Zum Ergebnis →"; w.focus({preventScroll:true});
+}
+function weiter(){ S.i++; if(S.i < S.liste.length) zeige(); else ende(); }
+function ende(){
+  $("spiel").hidden = true; const e = $("ende"); e.hidden = false;
+  const pr = Math.round(S.p / S.liste.length * 100);
+  const stufe = pr >= 90 ? "Ausgezeichnet!" : pr >= 75 ? "Sehr gut gemacht!" : pr >= 50 ? "Gut – weiter üben!" : "Noch einmal probieren!";
+  e.innerHTML = '<span class="ueber">Geschafft</span><h1>Dein Ergebnis</h1><div class="score"><div class="gross"></div><div class="stufe"></div></div><p class="wer"></p><div class="rueck"></div><div class="knoepfe"><button class="knopf haupt" type="button" id="nochmal">Noch einmal</button><a class="knopf" href="../index.html" style="text-decoration:none">Zurück zum Bereich</a></div>';
+  e.querySelector(".gross").innerHTML = S.p + '<small> / ' + S.liste.length + '</small>';
+  e.querySelector(".stufe").textContent = stufe + " (" + pr + " %)";
+  e.querySelector(".wer").textContent = (S.name ? S.name + " · " : "") + new Date().toLocaleDateString("de-AT") + " · " + document.title.replace(" – Vallex Education","");
+  const r = e.querySelector(".rueck");
+  S.wahl.forEach((w,i)=>{ const d = document.createElement("div"); d.className = "it " + (w.ok ? "ok" : "no");
+    const b = document.createElement("b"); b.textContent = (w.ok ? "✓ " : "✗ ") + (i+1) + ". " + w.q;
+    const s = document.createElement("span"); s.textContent = "Richtig: " + w.richtig + (w.e ? " – " + w.e : "");
+    d.append(b,s); r.appendChild(d); });
+  $("nochmal").onclick = () => { e.hidden = true; $("start").hidden = false; window.scrollTo(0,0); };
+  window.scrollTo(0,0);
+}
+$("kurz").onclick = () => start(Math.min(KURZ, FRAGEN.length));
+$("alle").onclick = () => start(FRAGEN.length);
+$("weiter").onclick = weiter;
+document.addEventListener("keydown", ev => {
+  if($("spiel").hidden) return;
+  const m = {"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3}[ev.key.toLowerCase()];
+  if(m !== undefined && S.offen && m < S.opt.length){ ev.preventDefault(); antwort(m); }
+  else if(ev.key === "Enter" && !S.offen && document.activeElement !== $("weiter")){ ev.preventDefault(); weiter(); }
+});
+</script>
+</body>
+</html>
