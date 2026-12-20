@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Vallex Education">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA-Wiederholungsquiz</title>
+<link rel="icon" type="image/png" href="../../bilder/favicon.png">
+<style>
+:root{--bg:#fff1dc;--card:#fff;--ink:#251919;--mut:#5c4b48;--line:#ffe2b5;--pri:#251919;--pi:#fff;--soft:#fff1dc;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--acc:#f28c28}
+@media (prefers-color-scheme:dark){:root{--bg:#251919;--card:#251919;--ink:#fff1dc;--mut:#5c4b48;--line:#251919;--pri:#5c4b48;--pi:#251919;--soft:#251919;--ok:#5fe08a;--okbg:#12341f;--bad:#ff8f8f;--badbg:#43181b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.45 "Segoe UI",Arial,sans-serif}
+main{max-width:780px;margin:0 auto;padding:20px 16px 48px}
+h1{margin:0;color:var(--pri);font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.15}
+h2{font-size:1.2rem;margin:22px 0 8px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.mut{color:var(--mut)}
+input{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--pri);color:var(--pi);font-weight:700;padding:14px;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.top{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-bottom:8px;font-size:.95rem}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.tag{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 14px;font-size:.85rem;font-weight:700;margin-bottom:10px}
+.q{font-size:clamp(1.25rem,4vw,1.6rem);font-weight:700;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:14px;min-height:64px;font-weight:600;text-align:left}
+.opt:not(:disabled):hover{border-color:var(--pri);background:var(--soft)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:16px;border:2px solid;border-radius:12px;padding:14px 16px}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.score{text-align:center;font-size:4rem;font-weight:800;color:var(--pri);line-height:1.1}
+.row{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 3.5em;gap:10px;align-items:center;margin:6px 0;font-size:.95rem}
+.row .bar{margin:0}
+.it{border:2px solid var(--line);border-left:6px solid var(--bad);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:.95rem}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="vx-leiste" aria-label="Vallex Education">
+  <a class="vx-marke" href="../../index.html" aria-label="Vallex Education – Startseite"><img src="../../bilder/logo-icon.png" alt="" width="38" height="38"><span><strong>Vallex</strong><span>EDUCATION</span></span></a>
+  <a class="vx-zurueck" href="../index.html">← Fit für die Schularbeit</a>
+</header>
+
+<main>
+<section id="start" class="card">
+  <h1>SA-Wiederholungsquiz</h1>
+  <p class="mut">24 Fragen aus dem ganzen Stoff. Richtige Antworten in Serie bringen Extrapunkte. Arbeite allein.</p>
+  <label for="nm"><b>Dein Name</b></label>
+  <input id="nm" autocomplete="off" placeholder="z. B. Anna">
+  <button class="btn" id="go" type="button">Quiz starten</button>
+</section>
+<section id="game" hidden>
+  <div class="top"><span id="count"></span><span id="streak"></span><span id="pts"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="card" id="stage"></div>
+</section>
+<section id="end" class="card" hidden></section>
+</main>
+<script>
+"use strict";
+var C=["Computer & Hardware","Betriebssystem & Dateien","Speichergrößen","Word: Schrift","Word: Absätze"];
+// m = Auswahl (erste Antwort ist richtig), w = wahr/falsch, z = Zahl eintippen, r = Reihenfolge
+var Q=[
+{c:0,t:"m",q:"Was davon ist Software?",a:["Excel","Maus","SSD","Drucker"],e:"Software sind Programme. Hardware kann man angreifen."},
+{c:0,t:"m",q:"Welches Gerät ist Eingabe UND Ausgabe zugleich?",a:["Touchscreen","Tastatur","Lautsprecher","Scanner"],e:"Der Touchscreen zeigt etwas an und nimmt deine Berührung auf."},
+{c:0,t:"r",q:"Du tippst ein „A“. Bring die Schritte nach EVA in die richtige Reihenfolge.",a:["Tastatur: Eingabe","Prozessor: Verarbeitung","Bildschirm: Ausgabe"],e:"Eingabe → Verarbeitung → Ausgabe."},
+{c:0,t:"w",q:"Wenn der Strom ausfällt, bleiben die Daten im Arbeitsspeicher (RAM) erhalten.",a:false,e:"Der RAM ist flüchtig: Strom weg, alles weg."},
+{c:0,t:"m",q:"Wo sitzt der Prozessor auf dem Mainboard?",a:["Im CPU-Sockel","Im RAM-Steckplatz","Im PCIe-Steckplatz","Am SATA-Anschluss"],e:"Der Prozessor (CPU) sitzt im CPU-Sockel."},
+{c:0,t:"m",q:"Wo steckst du das Netzwerkkabel zum Router an?",a:["LAN","HDMI","USB-C","Grüne Audio-Buchse"],e:"LAN ist der Netzwerkanschluss."},
+{c:1,t:"m",q:"Was ist die Hauptaufgabe des Betriebssystems?",a:["Es verbindet Benutzer:in, Programme und Hardware","Es schreibt Briefe","Es kühlt den Prozessor","Es vergrößert den Speicher"],e:"Ohne Betriebssystem kann man den Computer nicht bedienen."},
+{c:1,t:"w",q:"Android ist ein Betriebssystem.",a:true,e:"Android läuft auf vielen Smartphones und Tablets."},
+{c:1,t:"m",q:"Mit welchen Tasten sperrst du deinen PC?",a:["Windows + L","Windows + E","Windows + D","Alt + F4"],e:"L wie „locken“ (sperren)."},
+{c:1,t:"m",q:"Mit welchen Tasten öffnest du den Datei-Explorer?",a:["Windows + E","Windows + L","Strg + E","Alt + Tab"],e:"E wie Explorer."},
+{c:1,t:"w",q:"Wenn ich eine Datei kopiere, ist sie danach nur mehr am neuen Ort.",a:false,e:"Beim Kopieren bleibt das Original. Beim Verschieben nicht."},
+{c:2,t:"z",q:"Wie viele Bit hat 1 Byte?",a:8,e:"1 Byte = 8 Bit."},
+{c:2,t:"z",q:"Rechne um: 3 GB = ? MB",a:3000,e:"Größer → kleiner: mal 1000."},
+{c:2,t:"r",q:"Ordne von klein nach groß.",a:["KB","MB","GB","TB"],e:"Jede Stufe ist 1000-mal so groß."},
+{c:2,t:"z",q:"Ein Foto hat 4 MB. Wie viele Fotos passen auf 2 GB?",a:500,e:"2 GB = 2000 MB und 2000 : 4 = 500."},
+{c:3,t:"m",q:"Was machst du ZUERST, wenn du ein Wort fett formatieren willst?",a:["Das Wort markieren","Speichern","Enter drücken","Das Dokument drucken"],e:"Immer zuerst markieren, dann formatieren."},
+{c:3,t:"m",q:"Wie muss bei H2O die 2 formatiert werden?",a:["Tiefgestellt","Hochgestellt","Durchgestrichen","Kapitälchen"],e:"H₂O: Nur die 2 wird tiefgestellt."},
+{c:3,t:"m",q:"Mit welcher Tastenkombination öffnest du das Dialogfeld Schriftart?",a:["Strg + D","Strg + S","Strg + A","Strg + Z"],e:"Strg + D öffnet das Dialogfeld Schriftart."},
+{c:4,t:"m",q:"Bei welcher Ausrichtung sind linker und rechter Rand gerade?",a:["Blocksatz","Zentriert","Linksbündig","Rechtsbündig"],e:"Blocksatz wirkt wie in einer Zeitung."},
+{c:4,t:"m",q:"Die erste Zeile beginnt links, alle weiteren sind eingerückt. Das ist ein …",a:["hängender Einzug","Erstzeileneinzug","Einzug rechts","Zeilenabstand"],e:"Der hängende Einzug passt gut für ein Lexikon."},
+{c:4,t:"w",q:"Abstände zwischen Absätzen macht man am besten mit leeren Absätzen.",a:false,e:"Verwende „Abstand vor“ und „Abstand nach“."},
+{c:4,t:"m",q:"Wie kommt ein Listenpunkt eine Ebene tiefer?",a:["Tabulatortaste","Zweimal Enter","Leertaste","Entf"],e:"Tab: tiefer. Umschalt + Tab: wieder höher."},
+{c:4,t:"m",q:"Wann nimmst du eine Nummerierung statt Aufzählungszeichen?",a:["Wenn die Reihenfolge wichtig ist","Wenn der Text bunt sein soll","Bei nur einem Wort","Bei Überschriften"],e:"Zum Beispiel bei Arbeitsschritten oder einem Programm."},
+{c:4,t:"w",q:"Schattiere ich nur ein markiertes Wort, wird nur dieses Wort farbig.",a:true,e:"Ist der ganze Absatz markiert, wird der ganze Absatz schattiert."}
+];
+var $=function(i){return document.getElementById(i)};
+var list,i,pts,streak,best,wrong,stat,done,practice;
+function mix(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function start(qs,isPractice){list=mix(qs);practice=!!isPractice;i=0;pts=0;streak=0;best=0;wrong=[];stat=C.map(function(){return[0,0]});$("start").hidden=true;$("end").hidden=true;$("game").hidden=false;show()}
+function head(){$("count").textContent="Frage "+(i+1)+" von "+list.length;$("pts").textContent=pts+" Punkte";$("streak").textContent=streak>1?"🔥 "+streak+" in Serie":"";$("prog").style.width=(i/list.length*100)+"%"}
+function show(){
+  var q=list[i],s=$("stage");done=false;head();s.innerHTML="";
+  s.append(el("span","tag",C[q.c]),el("div","q",q.q));
+  var box=el("div","opts");
+  if(q.t==="m"||q.t==="w"){
+    var o=q.t==="m"?mix(q.a.map(function(x,k){return{x:x,ok:k===0}})):[{x:"Wahr",ok:q.a},{x:"Falsch",ok:!q.a}];
+    o.forEach(function(v,k){var b=el("button","opt",(k+1)+")  "+v.x);b.type="button";b.dataset.ok=v.ok?1:0;
+      b.onclick=function(){box.querySelectorAll("button").forEach(function(x){x.disabled=true;if(x.dataset.ok==="1")x.classList.add("right")});if(!v.ok)b.classList.add("wrong");answer(v.ok)};box.append(b)});
+    s.append(box);
+  }else if(q.t==="z"){
+    var f=el("form"),n=el("input"),b=el("button","btn","Prüfen");n.inputMode="numeric";n.autocomplete="off";n.setAttribute("aria-label","Deine Zahl");n.placeholder="Zahl eintippen";f.append(n,b);
+    f.onsubmit=function(ev){ev.preventDefault();var v=n.value.replace(/[\s.]/g,"");if(done||!v)return;n.disabled=true;b.disabled=true;answer(Number(v)===q.a)};s.append(f);n.focus();
+  }else{
+    var picked=[],order=mix(q.a);while(order.join()===q.a.join())order=mix(q.a);
+    s.append(el("p","mut","Tippe die Felder nacheinander an."));
+    var re=el("button","btn ghost","Neu beginnen");re.type="button";
+    order.forEach(function(x){var b=el("button","opt",x);b.type="button";
+      b.onclick=function(){picked.push(x);b.disabled=true;b.textContent=picked.length+".  "+x;
+        if(picked.length===q.a.length){re.remove();var ok=picked.join()===q.a.join();box.querySelectorAll("button").forEach(function(y){y.classList.add(ok?"right":"wrong")});answer(ok)}};box.append(b)});
+    re.onclick=show;s.append(box,re);
+  }
+}
+function solution(q){return q.t==="m"?q.a[0]:q.t==="w"?(q.a?"Wahr":"Falsch"):q.t==="z"?String(q.a):q.a.join(" → ")}
+function answer(ok){
+  if(done)return;done=true;var q=list[i];stat[q.c][1]++;
+  if(ok){streak++;best=Math.max(best,streak);pts+=100+Math.min(streak-1,5)*20;stat[q.c][0]++}else{streak=0;wrong.push(q)}
+  head();
+  var f=el("div","fb "+(ok?"ok":"no"));f.setAttribute("role","status");
+  f.append(el("strong","",ok?["Richtig! 🎉","Super! ⭐","Genau! 👍"][i%3]:"Leider nein. Richtig ist: "+solution(q)),el("div","",q.e));
+  var n=el("button","btn",i+1<list.length?"Weiter":"Zum Ergebnis");n.type="button";n.onclick=function(){i++;i<list.length?show():finish()};
+  $("stage").append(f,n);n.focus();
+}
+function finish(){
+  $("game").hidden=true;var e=$("end");e.hidden=false;e.innerHTML="";
+  var right=list.length-wrong.length,p=right/list.length,name=$("nm").value.trim();
+  e.append(el("h1","",(p>=.875?"🏆 Word- und PC-Profi!":p>=.625?"💪 Schon richtig gut!":p>=.5?"🙂 Guter Anfang!":"📚 Da geht noch was!")),el("div","score",right+" / "+list.length),
+    el("p","mut",(name?name+" · ":"")+pts+" Punkte · längste Serie: "+best+(practice?" · Übungsrunde":"")),el("h2","","Das kannst du schon"));
+  stat.forEach(function(s,k){if(!s[1])return;var r=el("div","row"),b=el("div","bar"),x=el("i");x.style.width=(s[0]/s[1]*100)+"%";b.append(x);r.append(el("span","",C[k]),b,el("span","",s[0]+"/"+s[1]));e.append(r)});
+  if(wrong.length){e.append(el("h2","","Das schau dir noch an"));wrong.forEach(function(q){var d=el("div","it");d.append(el("b","",q.q),el("div","","Richtig: "+solution(q)),el("div","mut",q.e));e.append(d)});
+    var w=wrong.slice(),b=el("button","btn","Nur die falschen Fragen üben");b.type="button";b.onclick=function(){start(w,true)};e.append(b)}
+  var a=el("button","btn ghost","Alles noch einmal");a.type="button";a.onclick=function(){start(Q)};e.append(a);window.scrollTo(0,0);
+}
+$("go").onclick=function(){start(Q)};
+document.addEventListener("keydown",function(ev){if($("game").hidden||done||ev.target.tagName==="INPUT")return;var q=list[i];if(q.t!=="m"&&q.t!=="w")return;var b=$("stage").querySelectorAll(".opt")[Number(ev.key)-1];if(b)b.click()});
+</script>
+<style id="vallex-ci">
+/* Vallex Education – Corporate Design */
+@font-face{font-family:"Inter";src:url("../../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap;}
+@font-face{font-family:"Inter";src:url("../../fonts/inter-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF;}
+@font-face{font-family:"Gochi Hand";src:url("../../fonts/gochi-hand.woff2") format("woff2");font-display:swap;}
+:root{--bg:#fff8ef;--card:#ffffff;--ink:#251919;--mut:#5c4b48;--line:#ecdfd0;--pri:#251919;--pi:#ffffff;--soft:#fff1dc;--ok:#2e7d32;--okbg:#e3f3e4;--bad:#c62828;--badbg:#fde4e4;--acc:#ffb347;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#fff8ef;--card:#ffffff;--ink:#251919;--mut:#5c4b48;--line:#ecdfd0;--pri:#251919;--pi:#ffffff;--soft:#fff1dc;--ok:#2e7d32;--okbg:#e3f3e4;--bad:#c62828;--badbg:#fde4e4;--acc:#ffb347;color-scheme:light}}
+html{padding-top:60px}
+body{min-height:calc(100vh - 60px)}
+body,button,input,select,textarea{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important}
+h1,h2,h3{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;letter-spacing:-.02em}
+code,kbd,pre,samp,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace !important}
+.vx-leiste{position:fixed;top:0;left:0;right:0;height:60px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1rem;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ecdfd0;font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#251919}
+.vx-leiste a{color:#251919;text-decoration:none}
+.vx-marke{display:flex;align-items:center;gap:.55rem}
+.vx-marke img{width:38px;height:38px}
+.vx-marke strong{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1}
+.vx-marke span{display:block;font-family:"Gochi Hand",cursive;font-size:.85rem;letter-spacing:.12em;line-height:1}
+.vx-zurueck{font-weight:700;font-size:.95rem;padding:.45rem .9rem;border:2px solid #251919;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #ffb347;white-space:nowrap}
+.vx-zurueck:hover{box-shadow:4px 4px 0 #ffb347}
+@media print{.vx-leiste{display:none} html{padding-top:0}}
+
+</style>
+</body>
+</html>
