@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vallex Education – Lernseiten, Übungen und Quiz</title>
-  <meta name="description" content="Lernseiten, Übungen und Quiz zu Word, Excel und Computer-Grundlagen.">
+  <meta name="description" content="Lernseiten, Übungen und Quiz zu Word, Excel, PowerPoint, Computer-Grundlagen, Bewerbung und Geschäftsbrief.">
+  <meta name="author" content="Vallex Education">
   <meta name="theme-color" content="#ffb347">
   <link rel="icon" type="image/png" href="bilder/favicon.png">
-  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-
   <header class="kopfzeile">
     <div class="container">
       <a class="marke" href="./" aria-label="Vallex Education – Startseite">
@@ -21,27 +21,30 @@
       </a>
       <nav aria-label="Hauptnavigation">
         <ul class="navi">
-          <li><a href="#themen">Themen</a></li>
-          <li><a href="#so-gehts">So funktioniert’s</a></li>
+          <li><a href="word/">Word</a></li>
+          <li><a href="excel/">Excel</a></li>
+          <li><a href="praesentation/">PowerPoint</a></li>
+          <li><a href="computer-grundlagen/">Computer</a></li>
+          <li><a href="bewerbung/">Bewerbung</a></li>
+          <li><a href="geschaeftsbrief/">Geschäftsbrief</a></li>
+          <li><a href="quiz/">Alle Quiz</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="inhalt">
-    <!-- ========== Hero ========== -->
-    <section class="hero">
+    <section class="hero hero-kompakt">
       <div class="container">
         <div>
           <span class="hero-label"><i aria-hidden="true"></i> Digitale Grundkompetenzen</span>
           <h1>Lernen. Üben.<br><span class="hand">Verstehen.</span></h1>
-          <p class="intro">Hier findest du Lernseiten, Übungen und Quiz zu Word, Excel und Computer-Grundlagen. Lerne in deinem Tempo und teste dein Wissen, so oft du willst.</p>
+          <p class="intro">Lernseiten, Übungen und Quiz zu Word, Excel, PowerPoint, Computer-Grundlagen, Bewerbung und Geschäftsbrief. Lerne in deinem Tempo und teste dein Wissen, so oft du willst.</p>
           <div class="knoepfe">
             <a class="knopf knopf-haupt" href="#themen">Themen entdecken <span aria-hidden="true">→</span></a>
-            <a class="knopf knopf-neben" href="#so-gehts">So funktioniert’s</a>
+            <a class="knopf knopf-neben" href="quiz/">Alle 19 Quiz</a>
           </div>
         </div>
-
         <div class="hero-bild" aria-hidden="true">
           <div class="kreis"></div>
           <img src="bilder/logo.png" alt="" width="1200" height="1200">
@@ -51,84 +54,100 @@
       </div>
     </section>
 
-    <!-- ========== Themen ========== -->
     <section class="abschnitt abschnitt-weiss" id="themen" aria-labelledby="themen-titel">
       <div class="container">
         <div class="kopf">
           <span class="ueberzeile">Unsere Themen</span>
           <h2 id="themen-titel">Wähle dein Thema</h2>
-          <p>Zu jedem Hauptthema findest du Quiz zum Selbsttesten und Übungsdateien zum Herunterladen, geordnet nach Unterthemen.</p>
+          <p>Zu jedem Thema findest du Quiz zum Selbsttesten und Übungen zum Herunterladen, geordnet nach Unterthemen.</p>
         </div>
 
-        <a class="sa-banner" href="schularbeit/" style="margin-top:0"><span class="sa-banner-icon" aria-hidden="true">★</span><span class="sa-banner-text"><strong>Neu: Fit für die Schularbeit</strong><span>1. Klasse · Word und Computer-Grundlagen – 11 Stationen mit Bildern, Spielen und Quiz</span></span><span class="sa-banner-los">Los geht’s →</span></a>
-        <div style="height:.9rem"></div>
-        <a class="sa-banner" href="excel/schularbeit.html" style="margin-top:0"><span class="sa-banner-icon" aria-hidden="true">★</span><span class="sa-banner-text"><strong>Neu: Fit für die Excel-Schularbeit</strong><span>2. Klasse · Excel – 11 Stationen mit Formel-Trainer, Prozent-Trainer, Übung im Schularbeits-Format und Quiz</span></span><span class="sa-banner-los">Los geht’s →</span></a>
-        <div style="height:1.5rem"></div>
+        <h3 class="gruppe-titel"><span>Office-Programme</span></h3>
         <div class="themen">
-          <!-- Word -->
           <a class="thema" href="word/">
-            <div class="thema-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none" stroke="#251919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h11l7 7v19H8z"/><path d="M19 3v7h7"/><path d="M12 16h10M12 20.5h10M12 25h6"/></svg>
-            </div>
+            <div class="thema-kopf"><div class="thema-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#251919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h11l7 7v19H8z"/><path d="M19 3v7h7"/><path d="M12 16h10M12 20.5h10M12 25h6"/></svg></div><span class="klasse-tag">1. Klasse</span></div>
             <h3>Word</h3>
             <p>Texte schreiben, gestalten und professionell strukturieren.</p>
-            <ul class="themen-liste" aria-label="Unterthemen"><li>Erste Schritte</li><li>Schrift</li><li>Absätze</li><li>Aufzählungen &amp; Tabulatoren</li><li>Dateimanagement</li></ul>
-            <div class="thema-fuss"><span class="zaehler">6 Quiz · 17 Übungen</span><span class="mehr-link">Öffnen →</span></div>
+            <ul class="themen-liste" aria-label="Unterthemen"><li>Erste Schritte</li><li>Schrift</li><li>Absätze</li><li>Tabulatoren</li><li>Bilder</li></ul>
+            <div class="thema-fuss"><span class="zaehler">6 Quiz · 21 Downloads</span><span class="mehr-link">Öffnen →</span></div>
           </a>
-
-          <!-- Excel -->
           <a class="thema" href="excel/">
-            <div class="thema-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none" stroke="#251919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M4 12h24M4 19.5h24M13 5v22M20.5 5v22"/></svg>
-            </div>
+            <div class="thema-kopf"><div class="thema-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#251919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M4 12h24M4 19.5h24M13 5v22M20.5 5v22"/></svg></div><span class="klasse-tag">2. Klasse</span></div>
             <h3>Excel</h3>
             <p>Mit Tabellen rechnen, Daten auswerten und darstellen.</p>
             <ul class="themen-liste" aria-label="Unterthemen"><li>Formeln</li><li>Zellbezüge</li><li>Formatieren</li><li>Diagramme</li><li>Listen</li></ul>
-            <div class="thema-fuss"><span class="zaehler">Lernwelt · 3 Quiz · 27 Übungen</span><span class="mehr-link">Öffnen →</span></div>
+            <div class="thema-fuss"><span class="zaehler">Lernwelt · 4 Quiz · 34 Downloads</span><span class="mehr-link">Öffnen →</span></div>
           </a>
+          <a class="thema" href="praesentation/">
+            <div class="thema-kopf"><div class="thema-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#251919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="24" height="16" rx="2.5"/><path d="M16 21v6M11 28h10"/><path d="M9 16l4-4 3 3 6-6"/></svg></div><span class="klasse-tag">1. und 2. Klasse</span></div>
+            <h3>PowerPoint</h3>
+            <p>Gute Folien gestalten und sicher präsentieren.</p>
+            <ul class="themen-liste" aria-label="Unterthemen"><li>Gute Folien</li><li>Steckbrief</li><li>Mindmap</li></ul>
+            <div class="thema-fuss"><span class="zaehler">1 Quiz · 5 Downloads</span><span class="mehr-link">Öffnen →</span></div>
+          </a>
+        </div>
 
-          <!-- Computer-Grundlagen -->
+        <h3 class="gruppe-titel"><span>Grundlagen und Beruf</span></h3>
+        <div class="themen">
           <a class="thema" href="computer-grundlagen/">
-            <div class="thema-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none" stroke="#251919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="25" height="17" rx="2.5"/><path d="M12 27h8M16 22v5"/><path d="M11 13.5l3 3 6-6"/></svg>
-            </div>
+            <div class="thema-kopf"><div class="thema-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#251919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="25" height="17" rx="2.5"/><path d="M12 27h8M16 22v5"/><path d="M11 13.5l3 3 6-6"/></svg></div><span class="klasse-tag">1. Klasse</span></div>
             <h3>Computer-Grundlagen</h3>
-            <p>Verstehen, wie ein Computer aufgebaut ist und wie er funktioniert.</p>
-            <ul class="themen-liste" aria-label="Unterthemen"><li>Hardware &amp; Software</li><li>Betriebssystem</li><li>Motherboard</li><li>Computer-Check</li></ul>
-            <div class="thema-fuss"><span class="zaehler">3 Quiz · 4 Übungen</span><span class="mehr-link">Öffnen →</span></div>
+            <p>Wie ein Computer aufgebaut ist und wie er arbeitet.</p>
+            <ul class="themen-liste" aria-label="Unterthemen"><li>Hardware</li><li>EVA-Prinzip</li><li>Betriebssystem</li><li>Motherboard</li></ul>
+            <div class="thema-fuss"><span class="zaehler">5 Quiz · 6 Downloads</span><span class="mehr-link">Öffnen →</span></div>
+          </a>
+          <a class="thema" href="bewerbung/">
+            <div class="thema-kopf"><div class="thema-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#251919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="20" height="26" rx="2.5"/><circle cx="16" cy="11" r="3.5"/><path d="M10.5 20c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5M11 24.5h10"/></svg></div><span class="klasse-tag">Fachschule und 1. Klasse</span></div>
+            <h3>Bewerbung und Lebenslauf</h3>
+            <p>Deinen Lebenslauf in Word oder Canva gestalten.</p>
+            <ul class="themen-liste" aria-label="Unterthemen"><li>Lebenslauf-Wissen</li><li>Word</li><li>Canva</li></ul>
+            <div class="thema-fuss"><span class="zaehler">1 Quiz · 5 Downloads</span><span class="mehr-link">Öffnen →</span></div>
+          </a>
+          <a class="thema" href="geschaeftsbrief/">
+            <div class="thema-kopf"><div class="thema-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#251919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="25" height="18" rx="2.5"/><path d="M4.5 8.5l11.5 9 11.5-9"/></svg></div><span class="klasse-tag">2. Klasse</span></div>
+            <h3>Geschäftsbrief</h3>
+            <p>Bestandteile, Reihenfolge und Maße für Blatt und Kuvert.</p>
+            <ul class="themen-liste" aria-label="Unterthemen"><li>Bestandteile</li><li>Brief und Kuvert</li></ul>
+            <div class="thema-fuss"><span class="zaehler">1 Quiz · 3 Downloads</span><span class="mehr-link">Öffnen →</span></div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ========== So funktioniert's ========== -->
-    <section class="abschnitt" id="so-gehts" aria-labelledby="so-titel">
+    <section class="abschnitt" id="schularbeit" aria-labelledby="sa-titel">
+      <div class="container">
+        <div class="kopf">
+          <span class="ueberzeile">Vor der Schularbeit</span>
+          <h2 id="sa-titel">Fit für die Schularbeit</h2>
+          <p>Alles Wichtige in Stationen: lesen, ausprobieren, üben – mit Lernpass und Abschluss-Quiz.</p>
+        </div>
+        <div class="sa-grid">
+          <a class="sa-banner" href="schularbeit/"><span class="sa-banner-icon" aria-hidden="true">1</span><span class="sa-banner-text"><strong>1. Klasse · Word und Computer</strong><span>11 Stationen, Wiederholungsquiz und Probe-Schularbeit</span></span><span class="sa-banner-los">Los →</span></a>
+          <a class="sa-banner" href="excel/schularbeit.html"><span class="sa-banner-icon" aria-hidden="true">2</span><span class="sa-banner-text"><strong>2. Klasse · Excel</strong><span>11 Stationen mit Formel- und Prozent-Trainer</span></span><span class="sa-banner-los">Los →</span></a>
+        </div>
+        <a class="lernwelt-band" href="quiz/" style="margin:1.8rem 0 0">
+          <span class="lw-label hand">Alle Quiz</span>
+          <span class="lw-text"><strong>Alle 19 Quiz auf einen Blick</strong><span>Nach Thema geordnet und mit Suche – such dir dein Quiz aus.</span></span>
+          <span class="lw-pfeil" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt-weiss" id="so-gehts" aria-labelledby="so-titel">
       <div class="container">
         <div class="kopf">
           <span class="ueberzeile">In drei Schritten</span>
           <h2 id="so-titel">So lernst du hier</h2>
         </div>
         <ol class="schritte">
-          <li class="schritt">
-            <h3>Lesen</h3>
-            <p>Auf den Merkblättern und in der Excel-Lernwelt wird das Thema kurz und verständlich erklärt.</p>
-            <span class="hand">Das Wichtigste auf einen Blick</span>
-          </li>
-          <li class="schritt">
-            <h3>Üben</h3>
-            <p>Lade die Übungsdateien herunter und wende das Gelernte direkt am Computer an.</p>
-            <span class="hand">Ausprobieren erlaubt!</span>
-          </li>
-          <li class="schritt">
-            <h3>Testen</h3>
-            <p>Im Quiz siehst du sofort, was du schon kannst und was du wiederholen solltest.</p>
-            <span class="hand">So oft du willst</span>
-          </li>
+          <li class="schritt"><h3>Lesen</h3><p>Merkblätter, Folien und die Excel-Lernwelt erklären das Thema kurz und verständlich.</p><span class="hand">Das Wichtigste auf einen Blick</span></li>
+          <li class="schritt"><h3>Üben</h3><p>Lade die Übungen herunter und wende das Gelernte direkt am Computer an.</p><span class="hand">Ausprobieren erlaubt!</span></li>
+          <li class="schritt"><h3>Testen</h3><p>Im Quiz siehst du sofort, was du schon kannst und was du wiederholen solltest.</p><span class="hand">So oft du willst</span></li>
         </ol>
       </div>
     </section>
 
-    <section class="abschnitt" style="padding-top:0" aria-label="Tipp">
+    <section class="abschnitt" aria-label="Tipp">
       <div class="container">
         <div class="band">
           <img src="bilder/logo-icon.png" alt="" width="96" height="96">
